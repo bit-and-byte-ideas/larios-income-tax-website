@@ -14,7 +14,7 @@ The English site shows the San Diego office on the contact page. The Spanish sit
 
 ## Technology Stack
 
-- React 19 and TypeScript 6, built with Vite 8
+- React 19 and TypeScript 7, built with Vite 8
 - react-router 8 for client-side routing
 - Vitest with Testing Library (unit tests) and Playwright (end-to-end tests)
 - ESLint flat config, commitlint and the pre-commit framework

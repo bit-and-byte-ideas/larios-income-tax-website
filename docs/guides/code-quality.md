@@ -15,6 +15,16 @@ and by hand while you work. All of them call the scripts in `package.json`.
 ESLint uses `@eslint/js` recommended, `typescript-eslint` recommended, `eslint-plugin-react-hooks` and the
 `eslint-plugin-react-refresh` Vite preset. Rules are not type-aware.
 
+typescript-eslint does not support TypeScript 7.0, so `package.json` installs two TypeScript packages:
+
+- `@typescript/native` (`npm:typescript@~7.0.2`) is TypeScript 7. Its `tsc` runs `pnpm typecheck` and `pnpm build`.
+- `typescript` (`npm:@typescript/typescript6@~6.0.2`) is the TypeScript 6 JavaScript API. typescript-eslint loads
+  it as its `typescript` peer dependency.
+
+Keep both until typescript-eslint supports TypeScript 7. `pnpm peers check` reports `@typescript/native` 7.0.2 as an
+unmet optional peer of `@typescript-eslint/typescript-estree`, which wants 7.1 for its experimental `tsgo` backend.
+The project does not use that backend, so the warning is expected.
+
 ## TypeScript Rules
 
 The TypeScript configuration is strict in ways that matter day to day:

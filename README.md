@@ -76,7 +76,7 @@ See [CI and Deployment Workflows](docs/guides/ci-cd.md), [Azure Deployment](docs
 
 ## Technology Stack
 
-- React 19 and TypeScript 6, built with Vite 8
+- React 19 and TypeScript 7, built with Vite 8
 - react-router 8
 - Vitest, Testing Library and Playwright
 - ESLint, commitlint and pre-commit
