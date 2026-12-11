@@ -13,6 +13,11 @@ Vite + React 19 + TypeScript, based on the `frontend-react-template` repository 
 template). Routing uses `react-router`. Package manager is **pnpm** (managed via Corepack — `corepack enable pnpm`
 if missing).
 
+TypeScript 7 (the native `tsc`) is installed as `@typescript/native` (`npm:typescript@~7.0.2`) and runs `tsc -b`.
+The `typescript` entry is an alias for `@typescript/typescript6`, the TypeScript 6 JavaScript API, because
+typescript-eslint does not support TypeScript 7.0 and resolves its `typescript` peer from it. Keep both entries until
+typescript-eslint supports TypeScript 7.
+
 ## Commands
 
 - `pnpm dev` — start the Vite dev server with HMR (English at `/`, Spanish at `/es/`).
