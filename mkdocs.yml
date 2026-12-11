@@ -1,5 +1,5 @@
 site_name: Larios Income Tax Website
-site_description: Angular-based web application for Larios Income Tax services
+site_description: React + Vite website for Larios Income Tax services
 site_author: Larios Income Tax Team
 repo_url: https://github.com/bit-and-byte-ideas/larios-income-tax-website
 edit_uri: edit/main/docs/
@@ -7,26 +7,29 @@ edit_uri: edit/main/docs/
 nav:
   - Home: index.md
   - Getting Started:
-      - Installation: getting-started/installation.md
+      - Prerequisites and Quick Start: getting-started/index.md
       - Local Development: getting-started/development.md
       - Environment Configuration: getting-started/environment.md
   - Architecture:
+      - Overview: architecture/index.md
       - Project Structure: architecture/project-structure.md
       - Internationalization (i18n): architecture/i18n.md
-      - Module Structure: architecture/module-structure.md
   - Features:
       - Overview: features/index.md
       - Services Catalog: features/services.md
-      - Theme System: features/themes.md
+      - Contact Page: features/contact.md
+      - SEO: features/seo.md
+      - Styling and Themes: features/themes.md
   - Guides:
       - Adding a Service: guides/adding-services.md
       - Adding Translations: guides/adding-translations.md
-      - Production Build: guides/production-build.md
+      - Testing: guides/testing.md
       - Code Quality: guides/code-quality.md
-      - Pre-commit Setup: guides/pre-commit.md
-      - CI/CD Pipeline: guides/ci-cd.md
+      - CI and Deployment Workflows: guides/ci-cd.md
       - Azure Deployment: guides/azure-deployment.md
-      - Deployment Checklist: guides/azure-checklist.md
+  - Reference:
+      - Commands: reference/commands.md
+      - Azure Configuration: reference/azure-config.md
   - Project Information:
       - About This Project: project-info.md
   - Style Guides:
@@ -70,5 +73,5 @@ extra:
   project:
     name: Larios Income Tax Website
     type: website
-    framework: Angular 21.0.4
+    framework: React 19 + Vite
     deployment: Azure Static Web Apps

@@ -64,12 +64,13 @@ When changing TS config, edit the appropriate referenced file, not the root.
 Flat config (`eslint.config.js`) extends `@eslint/js` recommended, `typescript-eslint` recommended,
 `eslint-plugin-react-hooks` flat recommended, and `eslint-plugin-react-refresh`'s `vite` preset. `dist` is globally
 ignored. Rules are **not** type-aware by default; if turning on `recommendedTypeChecked`, wire
-`parserOptions.project` to both tsconfigs as shown in `README.md`. `react-refresh/only-export-components` means a
-`.tsx` file exports only components: put helpers and constants in a `.ts` module.
+`parserOptions.project` to the tsconfigs as shown in `docs/guides/code-quality.md`.
+`react-refresh/only-export-components` means a `.tsx` file exports only components: put helpers and constants in a
+`.ts` module.
 
 ## React Compiler
 
-Not enabled. See `README.md` if/when adding it.
+Not enabled. See `docs/guides/code-quality.md` if/when adding it.
 
 ## Architecture
 

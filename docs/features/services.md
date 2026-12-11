@@ -1,207 +1,83 @@
 # Services Catalog
 
-The Larios Income Tax website features a centralized services catalog with 9 services
-covering tax preparation, immigration, translations, and more.
+The services catalog in `src/shared/constants/services.constants.ts` is the single source of truth for the services the
+business offers. The text for each service lives in the message catalogs, so every service is available in both
+languages.
 
-## Services Overview
+## Services
 
-All services are defined in a single source of truth: `src/app/shared/constants/services.constants.ts`
+| Service               | ID                     | Duration    | Featured on home |
+| --------------------- | ---------------------- | ----------- | ---------------- |
+| Tax Preparation       | `tax-preparation`      | 50 min      | Yes              |
+| Immigration Services  | `immigration-services` | 50 min      | Yes              |
+| Translations          | `translations`         | 1 hr 50 min | Yes              |
+| E-File & Rapid Refund | `e-file-rapid-refund`  | 30 min      | No               |
+| Dual Citizenship      | `dual-citizenship`     | 1 hr        | No               |
+| U.S. Citizenship      | `us-citizenship`       | 1 hr        | No               |
+| Global Entry/Sentri   | `global-entry-sentri`  | 45 min      | No               |
+| ITINs                 | `itins`                | 40 min      | No               |
+| Tourist Visas         | `tourist-visas`        | 45 min      | No               |
 
-### Featured Services (Home Page)
+Durations are shown in English here. Every service carries the consultation label "Free Consultation"
+(`services.freeConsultation`).
 
-These three services are prominently displayed on the home page:
+## Data Model
 
-1. **Tax Preparation** - Expert tax preparation for individuals and businesses with maximum refund guarantee
-2. **Immigration Services** - Comprehensive immigration assistance including visas, green cards, and family petitions
-3. **Translations** - Certified translation services for legal, immigration, and official documents
+Each entry in `BUSINESS_SERVICES` holds only what is not text:
 
-### All Services (Services Page)
+| Field      | Purpose                                                                  |
+| ---------- | ------------------------------------------------------------------------ |
+| `id`       | Kebab-case identifier. It is also the URL segment and the key prefix.    |
+| `image`    | Path under `public/`, for example `/assets/images/tax-preparation.avif`. |
+| `duration` | A duration key, such as `services.duration.50min`.                       |
+| `featured` | `true` shows the service on the home page.                               |
 
-Complete list of 9 services accessible at `/services`:
-
-| Service               | Duration    | Featured | Category              |
-| --------------------- | ----------- | -------- | --------------------- |
-| Tax Preparation       | 50 min      | Yes      | Tax                   |
-| Immigration Services  | 50 min      | Yes      | Immigration           |
-| Translations          | 1 hr 50 min | Yes      | Professional Services |
-| E-File & Rapid Refund | 30 min      | No       | Tax                   |
-| Dual Citizenship      | 1 hr        | No       | Immigration           |
-| U.S. Citizenship      | 1 hr        | No       | Immigration           |
-| Global Entry/Sentri   | 45 min      | No       | Travel                |
-| ITINs                 | 40 min      | No       | Tax                   |
-| Tourist Visas         | 45 min      | No       | Immigration           |
-
-## Service Model
-
-Each service follows this TypeScript interface:
-
-```typescript
-interface Service {
-  id: string; // Unique identifier (kebab-case)
-  title: string; // Display title
-  image: string; // Path to service image
-  duration: string; // Service duration (e.g., "1 hr")
-  consultation: string; // Consultation info (usually "Free Consultation")
-  featured: boolean; // Display on home page?
-  briefDescription: string; // 1-2 sentence summary for services list
-  description: string; // 3-5 sentence detailed description for detail page
-}
-```
-
-## Service Content
-
-### Brief Description vs. Full Description
-
-**Brief Description** (`briefDescription`):
-
-- Displayed on `/services` page in service cards
-- 1-2 concise sentences giving quick overview
-- Example: "Expert tax preparation for individuals and businesses with maximum refund guarantee."
-
-**Full Description** (`description`):
-
-- Displayed on individual service detail pages (e.g., `/services/tax-preparation`)
-- 3-5 sentences with comprehensive details
-- Explains specific benefits, process steps, and value propositions
-
-## Service Images
-
-Service images are stored in `public/assets/images/`:
-
-- **Format**: AVIF (optimal compression)
-- **Placeholder**: `/assets/images/larios_tax_logo_transparent.avif` for services without custom images
-- **Path Format**: `/assets/images/service-name.avif`
-
-### Current Service Images
-
-```text
-public/assets/images/
-├── tax-preparation.avif
-├── immigration-services.avif
-├── transaltion-services.avif        # Note: typo in filename (historical)
-├── e-file-rapid-refund.avif
-├── larios_tax_logo_transparent.avif  # Placeholder
-└── ...
-```
-
-## Helper Functions
-
-Three utility functions are available in `services.constants.ts`:
-
-### getAllServices()
-
-Returns all 9 services:
+The text comes from three message keys per service: `services.<id>.title`, `services.<id>.brief` (services list) and
+`services.<id>.description` (detail page). The helpers resolve everything into the `Service` model
+(`src/shared/models/service.model.ts`) for one locale:
 
 ```typescript
-const allServices = getAllServices(); // Service[]
+import { getAllServices, getFeaturedServices, getServiceById } from './services.constants';
+
+getAllServices('es-MX'); // all nine services with Spanish text
+getFeaturedServices('en-US'); // tax-preparation, immigration-services, translations
+getServiceById('itins', 'es-MX'); // one service, or undefined when the id is unknown
 ```
 
-### getFeaturedServices()
+The `id` type is derived from the English message keys. A new `id` therefore fails `pnpm typecheck` until its keys exist.
 
-Returns only services with `featured: true` (3 services):
+## Where Services Appear
 
-```typescript
-const featured = getFeaturedServices(); // Service[]
-```
+- **Home:** `getFeaturedServices(locale)`, showing the three featured services.
+- **Services page:** `getAllServices(locale)`, as a grid of cards: two columns above 1024px, one column at 1024px and below.
+- **Service detail page:** `getServiceById(id, locale)`, with the full description under "About This Service".
+  An unknown id shows an error message.
 
-Used on home page to display the 3-card overview section.
+## Images
 
-### getServiceById(id: string)
+Most services use their own image. Services without one use the logo placeholder,
+`/assets/images/larios_tax_logo_transparent.avif`. Files live in `public/assets/images/`.
 
-Returns a specific service or undefined:
+!!! note
+    The translations image is named `transaltion-services.avif`. The misspelling is in the file name and in the
+    catalog entry. Rename both together if you fix it.
 
-```typescript
-const service = getServiceById('tax-preparation'); // Service | undefined
-```
+## SEO Metadata
 
-Used on service detail pages to fetch content based on route parameter.
+Each service detail page has its own `<title>` and description, from the `SERVICE_METADATA` record in
+`src/features/services/pages/ServiceDetailPage.tsx`. A service without an entry uses its title and its localized
+description.
 
-## Internationalization (i18n)
+!!! warning
+    `SERVICE_METADATA` is English only, and every service page sets `og:locale` to `en_US`. Spanish service pages
+    therefore show English titles and descriptions to search engines. Localizing this record is a known gap.
 
-All service fields are marked for translation using `$localize`:
+## Online Booking
 
-```typescript
-{
-  id: 'tax-preparation',
-  title: $localize`:Services|Tax Preparation service title:Tax Preparation`,
-  image: '/assets/images/tax-preparation.avif',
-  duration: $localize`:Services|Service duration:50 min`,
-  consultation: $localize`:Services|Free consultation label:Free Consultation`,
-  featured: true,
-  briefDescription: $localize`:Services|Tax Preparation brief description:Expert tax preparation...`,
-  description: $localize`:Services|Tax Preparation full description:Our professional tax preparation...`,
-}
-```
+Online booking is temporarily disabled. The booking route is not mounted in `src/App.tsx`, and the header omits the
+booking link. Service detail pages are reached through `/services` and `/services/:id`.
 
-Format: `` $localize`:Services|<Field Name>:<English text>` ``
+## Next Steps
 
-When you add a new service, the `add-business-service` skill will guide you through:
-
-1. Adding the service object with proper `$localize` wrapping
-2. Extracting translation strings (`npm run extract-i18n`)
-3. Adding Spanish translations to `messages.es-MX.xlf`
-
-See [Adding a New Service](../guides/adding-services.md) for step-by-step instructions.
-
-## User Navigation Flow
-
-Users can access services through multiple paths:
-
-1. **Home page**: Click on any featured service card → navigates to `/services/:id`
-2. **Services page** (`/services`): Click any service card → navigates to `/services/:id`
-3. **Direct URL**: Navigate to `/services/service-id` for detail page
-
-## Pages Using Services
-
-### Home Page (`/`)
-
-- **Component**: `src/app/features/home/components/services-overview/`
-- **Data**: `getFeaturedServices()` (3 services)
-- **Layout**: 3 cards in a row (responsive grid)
-
-### Services Page (`/services`)
-
-- **Component**: `src/app/features/services/pages/services-page/`
-- **Data**: `getAllServices()` (9 services)
-- **Layout**: 2 columns on desktop, 1 on mobile
-
-### Service Detail Page (`/services/:id`)
-
-- **Component**: `src/app/features/services/pages/service-detail-page/`
-- **Data**: `getServiceById(id)` (1 service based on route parameter)
-- **Layout**: Full-page detail view with image, description, and contact CTA
-
-## Testing Services
-
-Services are tested in multiple spec files:
-
-- `home.component.spec.ts` — Verifies featured services display
-- `services-page.component.spec.ts` — Checks all services render correctly
-- `service-detail-page.component.spec.ts` — Tests dynamic service loading by ID
-
-When adding a new service, update test expectations if they hardcode service counts:
-
-```typescript
-// Example: if test expects 3 services and you add a 4th featured service
-expect(services.length).toBe(4); // Update from 3 to 4
-```
-
-## Future API Integration
-
-The current static array in `services.constants.ts` can be easily replaced with API data:
-
-```typescript
-// Future implementation example
-export async function getAllServices(): Promise<Service[]> {
-  const response = await fetch('/api/services');
-  return response.json();
-}
-```
-
-No component changes would be needed — they already use the helper functions.
-
-## Related
-
-- [Adding a New Service](../guides/adding-services.md) — Step-by-step guide
-- [Internationalization](../architecture/i18n.md) — Translation workflow
-- `CLAUDE.md` in the project root — Technical reference for services management
+- [Adding a Service](../guides/adding-services.md): the full checklist for a new entry
+- [Contact Page](contact.md): where visitors go after reading about a service

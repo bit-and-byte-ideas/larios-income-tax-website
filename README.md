@@ -1,182 +1,106 @@
 # Larios Income Tax Website
 
-An Angular-based web application for Larios Income Tax services, migrated from the original Wix site at [lariosincometax.com](https://www.lariosincometax.com/).
+A bilingual (English and Spanish) website for Larios Income Tax and Immigration, covering tax preparation, immigration
+services and translations. It is a React 19 + Vite single-page app, deployed to Azure Static Web Apps.
 
 **Business:** Larios Income Tax | **Location:** 3317 El Cajon Blvd, San Diego, CA 92104 | **Phone:** +1 (619) 972-3350
 
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) 24
+- [pnpm](https://pnpm.io/), pinned by the `packageManager` field in `package.json`. Enable it with
+  `corepack enable pnpm`.
+- [pre-commit](https://pre-commit.com/) for the git hooks: `brew install pre-commit` or `pipx install pre-commit`
+
 ## Quick Start
 
-### Prerequisites
-
-- Node.js 20.x or higher
-- npm 10.x or higher
-
-### Installation & Development
-
 ```bash
-# Clone and install
-git clone <repository-url>
+git clone https://github.com/bit-and-byte-ideas/larios-income-tax-website.git
 cd larios-income-tax-website
-npm install
-
-# Start development server (English)
-npm start
-# or explicitly: npm run start:en
-# Navigate to http://localhost:4200
-
-# To test Spanish locale
-npm run start:es
-# Navigate to http://localhost:4200/es/
+pnpm install
+pre-commit install --hook-type pre-commit --hook-type commit-msg
+pnpm dev
 ```
 
-### Common Commands
+Open <http://localhost:5173/> for English and <http://localhost:5173/es/> for Spanish.
 
-| Command                           | Purpose                         |
-| --------------------------------- | ------------------------------- |
-| `npm start` or `npm run start:en` | Development server (English)    |
-| `npm run start:es`                | Development server (Spanish)    |
-| `npm run build:i18n`              | Production build (both locales) |
-| `npm run build:en`                | Production build (English only) |
-| `npm run build:es`                | Production build (Spanish only) |
-| `npm test`                        | Run unit tests                  |
-| `npm run extract-i18n`            | Extract translatable strings    |
-| `npm run format`                  | Format code with Prettier       |
-| `npm run lint:md:fix`             | Fix markdown linting issues     |
+## Commands
 
-For detailed development workflow, see [Local Development](docs/getting-started/development.md).
+| Command                | What it does                                                      |
+| ---------------------- | ----------------------------------------------------------------- |
+| `pnpm dev`             | Start the Vite dev server with HMR.                               |
+| `pnpm build`           | Type-check (`tsc -b`) and build the production bundle to `dist/`. |
+| `pnpm preview`         | Serve the built `dist/` locally with the production headers.      |
+| `pnpm lint`            | Run ESLint across the repository.                                 |
+| `pnpm typecheck`       | Type-check only (`tsc -b`).                                       |
+| `pnpm test`            | Run the Vitest unit suite once.                                   |
+| `pnpm test:watch`      | Run Vitest in watch mode.                                         |
+| `pnpm test:e2e`        | Run the Playwright end-to-end suite against the build.            |
+| `pnpm test:e2e:report` | Open the last Playwright HTML report.                             |
 
-## Azure Deployment
+The full list, with setup and variant commands, is in [Commands](docs/reference/commands.md).
 
-This project deploys to Azure Static Web Apps. The Azure infrastructure itself is managed in the
-separate `platform-foundation` repository; this repo only builds and deploys the application:
+## Testing
 
-- **Development**: Automatic deployment from `main` branch (with approval)
-- **Production**: Automatic deployment from GitHub Releases (with approval)
+- **Unit tests** use Vitest, jsdom and Testing Library. Test files sit next to the code as `*.test.ts(x)` under `src/`.
+- **End-to-end tests** use Playwright. They run against the production build on port 4173 and cover Chromium, Pixel 7
+  and iPhone 14 viewports. Install the browsers once with `pnpm exec playwright install --with-deps chromium webkit`,
+  then run `pnpm build && pnpm test:e2e`. Set `E2E_BASE_URL` to test a deployed site.
 
-### Quick Deploy
+See [Testing](docs/guides/testing.md) for details.
 
-1. Add the `AZURE_STATIC_WEB_APPS_API_TOKEN` environment secret to the `dev` and `prod` GitHub
-   environments (token comes from the Static Web Apps provisioned by `platform-foundation`)
-2. Push to main branch or create a release
-3. Approve deployment in GitHub Actions
+## Internationalization
 
-See [Azure Deployment](docs/guides/azure-deployment.md) for details.
+One build serves both languages. The URL selects the language: `/` is English (en-US) and `/es/` is Spanish (es-MX).
+Text lives in `src/i18n/messages.en.ts` and `src/i18n/messages.es.ts`. The Spanish catalog is typed against the English
+keys, so a missing translation fails `pnpm typecheck`. The contact page shows the San Diego office in English and the
+Tijuana office in Spanish.
+
+See [Internationalization](docs/architecture/i18n.md) and [Adding Translations](docs/guides/adding-translations.md).
+
+## Deployment
+
+The site deploys to [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/) through two GitHub
+Actions workflows:
+
+| Workflow              | Trigger                                                   | GitHub environment |
+| --------------------- | --------------------------------------------------------- | ------------------ |
+| `deploy-app-dev.yml`  | every push to `main`, or manually                         | `dev`              |
+| `deploy-app-prod.yml` | a GitHub release is published, or manually for a `v*` tag | `prod`             |
+
+Each GitHub environment needs the secret `AZURE_STATIC_WEB_APPS_API_TOKEN` (its Static Web App's deployment token) and
+the variable `SITE_URL`. Azure resources, DNS and custom domains are managed in `bit-and-byte-ideas/platform-foundation`.
+
+See [CI and Deployment Workflows](docs/guides/ci-cd.md), [Azure Deployment](docs/guides/azure-deployment.md) and
+[Azure Configuration](docs/reference/azure-config.md).
 
 ## Technology Stack
 
-- **Framework:** Angular 21.0.4
-- **Language:** TypeScript
-- **Deployment:** Azure Static Web Apps
-- **Node Version:** 20 LTS
+- React 19 and TypeScript 6, built with Vite 8
+- react-router 8
+- Vitest, Testing Library and Playwright
+- ESLint, commitlint and pre-commit
+- Azure Static Web Apps
 
 ## Documentation
 
-Comprehensive technical documentation is available in the `/docs` directory:
+The documentation is a TechDocs site in [`docs/`](docs/index.md), built with MkDocs. Start with:
 
-### Getting Started
+- [Getting Started](docs/getting-started/index.md): prerequisites and the quick start
+- [Architecture](docs/architecture/index.md): how the app is built
+- [Features](docs/features/index.md): pages, the services catalog, the contact page and SEO
+- [Guides](docs/guides/adding-services.md): adding services and translations, testing, code quality and deployment
+- [Reference](docs/reference/commands.md): commands and Azure configuration
 
-- [Installation](docs/getting-started/installation.md) - Setup and prerequisites
-- [Local Development](docs/getting-started/development.md) - Development server and workflow
-- [Environment Configuration](docs/getting-started/environment.md) - Configuration guide
-
-### Architecture & Features
-
-- [Project Structure](docs/architecture/project-structure.md) - Directory organization
-- [Internationalization (i18n)](docs/architecture/i18n.md) - Bilingual English/Spanish setup
-- [Features](docs/features/index.md) - Detailed feature documentation
-- [Services Catalog](docs/features/services.md) - Service listing and management
-- [Theme System](docs/features/themes.md) - Color scheme customization
-
-### Guides & Deployment
-
-- [Adding a New Service](docs/guides/adding-services.md) - Service catalog workflow
-- [Adding Translations](docs/guides/adding-translations.md) - i18n workflow
-- [Production Build](docs/guides/production-build.md) - Building for production
-- [Code Quality](docs/guides/code-quality.md) - Standards and linting
-- [Azure Deployment](docs/guides/azure-deployment.md) - Application deployment setup
-
-**View locally:**
-
-```bash
-pip install mkdocs-techdocs-core
-mkdocs serve  # Open http://localhost:8000
-```
-
-## Theme System
-
-Toggle between color schemes instantly without code changes:
-
-```javascript
-// Switch to Professional Theme (modern blue/green)
-document.documentElement.setAttribute('data-theme', 'professional');
-
-// Switch to Luxury Theme (elegant black/gold)
-document.documentElement.setAttribute('data-theme', 'luxury');
-
-// Switch to Classic Theme (warm beige/tan)
-document.documentElement.setAttribute('data-theme', 'classic');
-```
-
-See [Theme Documentation](docs/THEMES.md) for complete guide and implementation details.
-
-## Features
-
-- **Landing Page** - Parallax hero section, services overview, contact form
-- **Services** - Four service offerings with detailed descriptions
-- **Book Online** - Service booking interface with dynamic detail pages
-- **Contact** - Bilingual contact pages (English/Spanish) with Google Maps integration
-- **Responsive Design** - Mobile-first approach with warm, professional aesthetic
-- **Internationalization** - Location-based English/Spanish content
-- **Multi-Theme System** - Toggle between Classic (beige/tan), Professional (blue/green),
-  and Luxury (black/gold) color schemes
-
-## Project Structure
-
-```text
-src/
-├── app/
-│   ├── shared/         # Header, Footer, SafePipe, constants
-│   ├── features/       # Home, Services, Book Online, Contact
-│   │   ├── home/       # Hero, ServicesOverview, ContactSection
-│   │   ├── services/   # ServicesPage
-│   │   ├── book-online/# BookOnlinePage, ServiceDetailPage
-│   │   └── contact/    # ContactPage (bilingual)
-│   └── app.ts          # Root component
-├── environments/       # Environment configurations
-└── styles.css          # Global styles with CSS variables
-```
-
-See [Architecture](docs/architecture.md) for detailed organization and patterns.
-
-## Code Quality & CI/CD
-
-- **Pre-commit hooks** enforce formatting and linting on every commit
-- **GitHub Actions** run on PRs: linting, tests, build verification
-- **Automated deployment** to Azure Static Web Apps on main branch and releases
-
-See [Code Quality](docs/code-quality.md) and [CI/CD Pipeline](docs/ci-cd.md) for details.
+To preview the documentation locally, install `mkdocs-techdocs-core` and run `mkdocs serve`. See
+[TechDocs Setup](TECHDOCS_SETUP.md).
 
 ## Contributing
 
-This project uses automated code quality tools:
-
-- Pre-commit hooks (Prettier, markdownlint)
-- Unit tests with Vitest
-- See [Code Quality Guide](docs/guides/code-quality.md)
-- AI development guidelines: [CLAUDE.md](CLAUDE.md)
-
-### Using Claude Code
-
-Custom skills for common workflows:
-
-```bash
-/add-business-service    # Add a new service to the catalog
-/add-translation         # Add translatable strings
-/check-missing-translations  # Audit translation coverage
-```
-
-See [CLAUDE.md](CLAUDE.md) for detailed skill instructions.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). commitlint checks them through a
+git hook. The pre-commit hooks run ESLint on staged files, `pnpm typecheck` and `pnpm test`. Do not bypass them with
+`--no-verify`. See [Code Quality](docs/guides/code-quality.md).
 
 ## License
 
-See [LICENSE](LICENSE) file for details.
+Released under the MIT License. See [LICENSE](LICENSE).

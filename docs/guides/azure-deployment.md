@@ -1,110 +1,55 @@
-# Azure Deployment Guide
+# Azure Deployment
 
-This guide covers how the Larios Income Tax website is deployed to Azure Static Web Apps (SWA).
+The site is hosted on Azure Static Web Apps. This repository builds the app and uploads `dist/`. Azure resources, DNS and
+custom domains are managed in the `bit-and-byte-ideas/platform-foundation` repository.
 
-## Ownership
+## How a Deploy Works
 
-| Concern                                                                               | Owned by                                     |
-| ------------------------------------------------------------------------------------- | -------------------------------------------- |
-| Azure infrastructure (SWA resources, resource groups, custom domain, monitoring, IAM) | `platform-foundation` repository             |
-| Building and deploying the application                                                | This repository (GitHub Actions workflows)   |
-| SWA routing and security headers                                                      | This repository (`staticwebapp.config.json`) |
+1. The workflow installs dependencies, runs lint, build and tests, and builds the app into `dist/`.
+2. The deploy step uploads `dist/` to the Static Web App with `skip_app_build: true`, so Azure does not build again.
+3. The app's `staticwebapp.config.json` (copied from `public/` into `dist/`) applies the headers and routing. See
+   [Azure Configuration](../reference/azure-config.md).
 
-This repository no longer contains any infrastructure code. To change or recreate the Static Web Apps,
-custom domain, or Azure permissions, make the change in `platform-foundation`.
+## One-Time Setup per Environment
 
-## Prerequisites
+Do this for `dev` and for `prod`:
 
-- The dev and prod Static Web Apps exist (provisioned by `platform-foundation`)
-- Admin access to this GitHub repository
-- Node.js 20+ for local builds
+1. Provision the Static Web App in `platform-foundation` and copy its deployment token.
+2. In the repository, go to **Settings > Environments** and create the environment.
+3. Add the secret `AZURE_STATIC_WEB_APPS_API_TOKEN` with the deployment token. Keep it in the environment, not at the
+   repository level.
+4. Add the variable `SITE_URL` with the public URL, for example `https://lariosincometax.com`.
+5. On `prod` only, add required reviewers.
 
-## Step 1: GitHub Environments
+The team's "Creating a new website" guide in the Confluence Guidance Documents has the full checklist.
 
-Create protected environments for the deployment approval gate (Settings → Environments):
+## Deploying
 
-- `dev` — add required reviewers; optionally restrict deployment branch to `main`
-- `prod` — add required reviewers (recommend 2+); optionally restrict deployment branch to `main`
+| Environment | How                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------ |
+| Dev         | Push to `main`, which runs automatically. Or run `deploy-app-dev` manually.                |
+| Prod        | Publish a GitHub release with a `v*` tag. Or run `deploy-app-prod` manually with that tag. |
 
-## Step 2: Add the Deployment Token
+## Checklist After a Deploy
 
-Each environment needs the deployment token of its Static Web App as an **environment secret**:
-
-- Settings → Environments → `dev` / `prod` → Secrets
-- Secret name: `AZURE_STATIC_WEB_APPS_API_TOKEN`
-- Value: the API key of the matching Static Web App, provided by `platform-foundation`, or from the
-  Azure Portal (Static Web App → Overview → Manage deployment token)
-
-Use an environment secret, not a repository secret, so dev and prod tokens stay separate. Rotate the
-token by updating this secret whenever the Static Web App's API key changes.
-
-No Azure service principals, OIDC credentials, or repository variables are needed by this repo —
-the deploy workflows authenticate to Static Web Apps with the deployment token only.
-
-## Step 3: Deploy
-
-### Development
-
-Merging to `main` triggers `deploy-app-dev.yaml`, which builds both locales and deploys to the dev
-Static Web App after `dev` environment approval.
-
-### Production
-
-1. Ensure dev is working properly
-1. Create a git tag:
-
-   ```bash
-   git tag -a v1.0.0 -m "First production release"
-   git push origin v1.0.0
-   ```
-
-1. Create a GitHub Release from the tag (Repository → Releases → "Create a new release" → Publish)
-1. Approve the `prod` environment gate when `deploy-app-prod.yaml` prompts
-
-## Step 4: Verify
-
-1. Open the Static Web App URL (shown in the Azure Portal or the `platform-foundation` outputs)
-1. Confirm both locales load (`/` and `/es/`) and deep links resolve (SPA fallback)
-1. Check deployment history in GitHub Actions and the Azure Portal
-
-## Custom Domain
-
-The custom domain (`www.lariosincometax.com`), DNS records, and SSL are managed in
-`platform-foundation`. Nothing needs to change in this repository.
+- [ ] The home page loads at `/` and `/es/`.
+- [ ] The contact page shows the San Diego office at `/contact` and the Tijuana office at `/es/contact`.
+- [ ] A missing image returns 404 (for example, `/assets/images/missing.avif`).
+- [ ] An unknown page such as `/no-such-page` shows "Page not found".
+- [ ] Response headers include the Content Security Policy and `X-Frame-Options`. Check them with
+  `curl -I https://<site>/`.
+- [ ] On dev only: `X-Robots-Tag: noindex, nofollow` is present.
 
 ## Troubleshooting
 
-### Deployment Fails
+- **The deploy step fails with an authentication error.** The `AZURE_STATIC_WEB_APPS_API_TOKEN` in that environment is
+  missing or belongs to a different Static Web App. Dev and prod have different tokens.
+- **A valid page shows "Page not found".** Check that the route exists in `src/App.tsx`. Check the production build
+  locally with `pnpm build && pnpm preview`.
+- **The contact map is blank.** The map URL is not from `https://www.google.com`, so the page shows `about:blank`
+  instead of the embed. See [Contact Page](../features/contact.md).
 
-1. Check the Actions logs for the specific error
-1. Verify `AZURE_STATIC_WEB_APPS_API_TOKEN` is set under Settings → Environments (`dev` / `prod`)
-1. Verify the token matches the target Static Web App (a recreated SWA has a new token)
-1. Confirm the Static Web App exists in Azure
+## Next Steps
 
-### Application Routing Issues
-
-Verify `staticwebapp.config.json` exists in the repository root and is copied into the build output
-by the deploy workflow.
-
-### Custom Domain Not Working
-
-```bash
-# Check DNS propagation
-dig www.lariosincometax.com
-```
-
-Domain configuration is managed in `platform-foundation`; check validation and SSL status in the
-Azure Portal (can take up to 10 minutes).
-
-## Security Checklist
-
-- [ ] `AZURE_STATIC_WEB_APPS_API_TOKEN` stored as an environment secret under each environment
-- [ ] Production environment requires multiple approvers
-- [ ] HTTPS enforced (automatic with Static Web Apps)
-- [ ] Security headers configured in `staticwebapp.config.json`
-
-## Additional Resources
-
-- [Azure Static Web Apps Documentation](https://docs.microsoft.com/azure/static-web-apps/)
-- [CI/CD Pipeline](ci-cd.md)
-- [Azure Deployment Checklist](azure-checklist.md)
+- [CI and Deployment](ci-cd.md): the workflows in detail
+- [Azure Configuration](../reference/azure-config.md): headers, caching and the 404 mapping

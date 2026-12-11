@@ -1,201 +1,48 @@
 # Local Development
 
-This guide covers running the project locally and understanding the development workflow.
+This page covers the daily workflow: running the dev server, checking both languages, and the checks to run before a
+commit.
 
-## Starting the Development Server
-
-The project supports locale-specific development servers for testing English and Spanish builds:
-
-```bash
-# Default development server (English - en-US)
-npm start
-# or
-ng serve
-
-# Navigate to http://localhost:4200
-```
-
-To test in a specific locale:
+## Dev Server
 
 ```bash
-# English locale
-npm run start:en
-# Navigate to http://localhost:4200
-
-# Spanish locale
-npm run start:es
-# Navigate to http://localhost:4200
+pnpm dev
 ```
 
-!!! note
-The default `npm start` serves the English locale. Use `npm run start:en` or `npm run start:es`
-to explicitly test locale-specific features.
+Vite serves the site at <http://localhost:5173> with hot module replacement. One server runs both languages:
 
-## Common Development Tasks
+- `/` is English (en-US)
+- `/es/` is Spanish (es-MX)
 
-### Extract Translations
+!!! warning
+    The Vite dev server does not send the production security headers. The Content Security Policy is only enforced
+    by `pnpm build` followed by `pnpm preview`, which serves `dist/` on port 4173 with the headers from
+    `public/staticwebapp.config.json`. Test CSP-sensitive changes that way.
 
-When you add new translatable strings to templates or TypeScript code, extract them to the translation files:
+## Checks
 
-```bash
-npm run extract-i18n
-```
+| Command           | What it checks                                                           |
+| ----------------- | ------------------------------------------------------------------------ |
+| `pnpm lint`       | ESLint across the repository                                             |
+| `pnpm typecheck`  | TypeScript project references (`tsc -b`), including Spanish message keys |
+| `pnpm test`       | Unit tests, once                                                         |
+| `pnpm test:watch` | Unit tests in watch mode                                                 |
+| `pnpm build`      | Type-check, then the production build into `dist/`                       |
+| `pnpm test:e2e`   | Playwright tests against the built site (run `pnpm build` first)         |
 
-This updates `src/locale/messages.xlf` (English source) and prepares new units for Spanish translation in `src/locale/messages.es-MX.xlf`.
+The pre-commit hooks run ESLint (with `--fix`), `pnpm typecheck` and `pnpm test` on each commit. See
+[Code Quality](../guides/code-quality.md).
 
-See [Adding Translations](../guides/adding-translations.md) for the complete workflow.
+## Adding a Page
 
-### Running Tests
+Routes are declared once in `src/App.tsx`. `LocaleRoutes` is mounted under `/es/*` and under `/*`, so a new route is
+available in both languages automatically. Each page should:
 
-```bash
-# Run all tests
-npm test
-
-# Run tests for a specific file
-npm test -- --include='**/component-name.spec.ts'
-
-# Watch mode (auto-rerun on changes)
-npm test -- --watch
-```
-
-### Code Formatting
-
-```bash
-# Format all files (auto-fix)
-npm run format
-
-# Check formatting without changes
-npm run format:check
-
-# Fix markdown linting issues
-npm run lint:md:fix
-```
-
-### Building for Production
-
-```bash
-# Build both locales for production
-npm run build:i18n
-
-# Build English only
-npm run build:en
-
-# Build Spanish only
-npm run build:es
-
-# Generic build command (respects angular.json default config)
-npm run build
-```
-
-## Project Structure
-
-The project follows Angular conventions with feature-based organization:
-
-```text
-src/
-├── app/
-│   ├── shared/              # Shared across all features
-│   │   ├── components/      # Header, Footer, etc.
-│   │   ├── pipes/           # Custom pipes (SafePipe)
-│   │   ├── constants/       # Services catalog, social media
-│   │   └── models/          # TypeScript interfaces
-│   ├── features/            # Feature modules
-│   │   ├── home/            # Home page
-│   │   ├── services/        # Services listing & detail pages
-│   │   ├── contact/         # Contact page (bilingual)
-│   │   └── ...
-│   └── app.ts               # Root component
-├── locale/                  # Translation files (XLF format)
-│   ├── messages.xlf         # English source strings
-│   └── messages.es-MX.xlf   # Spanish translations
-└── styles.css               # Global styles
-
-public/
-└── assets/
-    └── images/              # AVIF images for services, backgrounds
-```
-
-## Adding New Features
-
-To create a new feature component:
-
-```bash
-# Generate a new component
-ng generate component features/new-feature/pages/new-page
-ng generate component features/new-feature/components/sub-component
-
-# Generate a service
-ng generate service features/new-feature/services/my-service
-```
-
-## Internationalization (i18n) Workflow
-
-For comprehensive i18n details, see [Internationalization Architecture](../architecture/i18n.md).
-
-### Quick Reference
-
-1. **Mark text in templates**:
-
-   ```html
-   <h1 i18n="Context|Description">English Text</h1>
-   ```
-
-2. **Mark text in TypeScript**:
-
-   ```typescript
-   const text = $localize`:Context|Description:English Text`;
-   ```
-
-3. **Extract strings**:
-
-   ```bash
-   npm run extract-i18n
-   ```
-
-4. **Add Spanish translations** to `src/locale/messages.es-MX.xlf`
-
-5. **Test both locales**:
-
-   ```bash
-   npm run start:en
-   npm run start:es
-   ```
-
-## Debug Mode
-
-Enable verbose logging:
-
-```bash
-# In bash
-DEBUG=* ng serve
-
-# In PowerShell
-$env:DEBUG="*"; ng serve
-```
-
-## Troubleshooting
-
-**Port 4200 in use?**
-
-```bash
-ng serve --port 4300
-```
-
-**Dependencies not found?**
-
-```bash
-rm -rf node_modules package-lock.json
-npm install
-```
-
-**Tests not running?**
-
-```bash
-npm test -- --no-watch
-```
+1. Call `usePageSeo()` with its metadata and hreflang alternates. See [SEO](../features/seo.md).
+2. Take its text from the message catalogs with `useTranslate()`. See [Internationalization](../architecture/i18n.md).
+3. Add its URLs to `e2e/routes.ts` and `public/sitemap.xml`.
 
 ## Next Steps
 
-- [Adding a New Service](../guides/adding-services.md) - Register services in the catalog
-- [Adding Translations](../guides/adding-translations.md) - Translate strings for Spanish locale
-- [Production Build](../guides/production-build.md) - Prepare for deployment
+- [Testing](../guides/testing.md): writing unit tests and running the end-to-end suite
+- [Adding Translations](../guides/adding-translations.md): adding text in both languages
