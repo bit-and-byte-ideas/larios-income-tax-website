@@ -3,11 +3,6 @@
 User-agent: *
 Allow: /
 
-# Allow important directories
-Allow: /services
-Allow: /contact
-Allow: /book-online
-
 # Sitemap location
 Sitemap: https://lariosincometax.com/sitemap.xml
 

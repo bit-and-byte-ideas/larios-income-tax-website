@@ -11,31 +11,77 @@ URL, hreflang alternates and JSON-LD structured data. The work happens in the br
 - `src/core/seo/usePageSeo.ts` exports `usePageSeo(seo)`. It applies the metadata when the page mounts and removes its
   JSON-LD when the page unmounts. Pass a memoized value so the effect runs only when the page changes. Passing `null`
   applies nothing.
+- `src/core/seo/localized-urls.ts` builds the URLs for a page in a locale. `getLocalizedUrl(path, locale)` returns the
+  absolute URL (`('/services', 'es-MX')` gives `https://lariosincometax.com/es/services`). `getAlternateLocales(path)`
+  returns the hreflang alternates for both languages. `getOgLocale(locale)` returns `en_US` or `es_MX`.
 - `src/shared/constants/site.constants.ts` holds `SITE_URL`, the origin used for every absolute URL.
+
+## Localized Metadata
+
+Every page sets its metadata in the language of its URL. On a Spanish page (`/es/...`):
+
+- The title, description and keywords are in Spanish.
+- `og:locale` is `es_MX`. English pages use `en_US`.
+- The canonical URL and `og:url` are the page's own Spanish URL. Each language version is canonical for itself, so
+  search engines index both.
+- The hreflang alternates list both languages, on every page.
+- Breadcrumb JSON-LD uses Spanish names (Inicio, Servicios, Contacto) and `/es/` URLs.
+
+The search text is kept in a typed table for each locale, next to the page that uses it:
+
+| Page                 | Table                                                            | Type                                         |
+| -------------------- | ---------------------------------------------------------------- | -------------------------------------------- |
+| Home                 | `HOME_SEO_TEXT` in `HomePage.tsx`                                | `Record<Locale, SeoText>`                    |
+| Services             | `SERVICES_SEO_TEXT` in `ServicesPage.tsx`                        | `Record<Locale, SeoText>`                    |
+| Service detail pages | `SERVICE_METADATA` in `ServiceDetailPage.tsx`                    | `Record<ServiceId, Record<Locale, SeoText>>` |
+| Contact              | `getUnitedStatesSeo()` and `getMexicoSeo()` in `ContactPage.tsx` | One function per locale                      |
+
+`SeoText` (`src/shared/models/seo.model.ts`) holds a title, a description and keywords. Because each table is a full
+`Record`, a missing language or service fails `pnpm typecheck`. Keywords are lists, so they are kept in these tables
+rather than in the message catalogs. Breadcrumb names come from the catalogs (`nav.home`, `nav.services`,
+`nav.contact`).
 
 ## Using usePageSeo
 
 ```tsx
 import { useMemo } from 'react';
+import {
+  getAlternateLocales,
+  getLocalizedUrl,
+  getOgLocale,
+} from '../../../core/seo/localized-urls';
 import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
-import { SITE_URL } from '../../../shared/constants/site.constants';
+import type { Locale } from '../../../i18n/locales';
+import { useLocale } from '../../../i18n/useLocale';
+import type { SeoText } from '../../../shared/models/seo.model';
+
+const EXAMPLE_SEO_TEXT: Record<Locale, SeoText> = {
+  'en-US': {
+    title: 'Example | Larios Income Tax and Immigration',
+    description: 'A short summary of this page for search results and link previews.',
+    keywords: ['example'],
+  },
+  'es-MX': {
+    title: 'Ejemplo | Larios Income Tax e Inmigración',
+    description: 'Un breve resumen de esta página para los resultados de búsqueda.',
+    keywords: ['ejemplo'],
+  },
+};
+
+function getExampleSeo(locale: Locale): PageSeo {
+  return {
+    metadata: {
+      ...EXAMPLE_SEO_TEXT[locale],
+      url: getLocalizedUrl('/example', locale),
+      locale: getOgLocale(locale),
+      alternateLocales: getAlternateLocales('/example'),
+    },
+  };
+}
 
 export function ExamplePage() {
-  const seo = useMemo<PageSeo>(
-    () => ({
-      metadata: {
-        title: 'Example | Larios Income Tax and Immigration',
-        description: 'A short summary of this page for search results and link previews.',
-        url: `${SITE_URL}/example`,
-        alternateLocales: [
-          { hreflang: 'en-US', href: `${SITE_URL}/example` },
-          { hreflang: 'es-MX', href: `${SITE_URL}/es/example` },
-        ],
-      },
-    }),
-    [],
-  );
-  usePageSeo(seo);
+  const locale = useLocale();
+  usePageSeo(useMemo(() => getExampleSeo(locale), [locale]));
 
   return <h1>Example</h1>;
 }
@@ -59,15 +105,22 @@ Schema builders live in `src/shared/constants/seo-schema.constants.ts`: `getOrga
 
 ## Sitemap and Robots
 
-`public/sitemap.xml` and `public/robots.txt` are maintained by hand. When a page is added, add its English and Spanish
-URLs to the sitemap. `robots.txt` allows crawling. The dev site is kept out of search results by the `noindex` header
-described in [Azure Configuration](../reference/azure-config.md).
+`public/sitemap.xml` lists every page in English and in Spanish: `/`, `/services`, the nine `/services/<id>` pages and
+`/contact`, and the `/es/` version of each. Every `<url>` entry has two `xhtml:link` hreflang alternates (`en-US` and
+`es-MX`), the same ones the page sets in its head. The file is maintained by hand. `src/core/seo/sitemap.test.ts`
+builds the expected list from the routes and `BUSINESS_SERVICES`, so `pnpm test` fails if a page is missing, a URL does
+not exist, or an alternate is wrong.
 
-!!! warning
-    Localized SEO is incomplete. Only the contact page sets Spanish metadata and a Spanish canonical URL. On the Spanish
-    home, services and service detail pages, the title, description and canonical URL are the English ones, so a
-    Spanish URL can point search engines at the English page. Fixing this means passing the locale into `getHomeSeo`,
-    `getServicesSeo` and `getServiceSeoConfig`, and using the locale's URL as the canonical.
+`robots.txt` allows crawling and points to the sitemap. The dev site is kept out of search results by the `noindex`
+header described in [Azure Configuration](../reference/azure-config.md).
+
+## Tests
+
+- Each page's unit test (`HomePage.test.tsx`, `ServicesPage.test.tsx`, `ServiceDetailPage.test.tsx`,
+  `ContactPage.test.tsx`) renders the page in both languages and checks the title, canonical, `og:url`, `og:locale`,
+  hreflang alternates and breadcrumbs. `src/test/head.ts` reads these back from `document.head`.
+- `e2e/seo.spec.ts` checks every page in the built site: each page is canonical for itself, English pages have
+  `og:locale` `en_US`, Spanish pages have `es_MX`, and Spanish breadcrumbs point to `/es/` URLs.
 
 !!! note
     The app is rendered in the browser and not pre-rendered. Crawlers that do not execute JavaScript see only the
@@ -76,4 +129,4 @@ described in [Azure Configuration](../reference/azure-config.md).
 ## Next Steps
 
 - [Services Catalog](services.md): where service SEO metadata is defined
-- [Contact Page](contact.md): the localized SEO for the contact page
+- [Contact Page](contact.md): the office-specific SEO for the contact page

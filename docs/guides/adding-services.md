@@ -34,15 +34,16 @@ guide lists every file a new service touches. The catalog itself is described in
 4. **Add the image.** Place it in `public/assets/images/`. If there is no image yet, use
    `/assets/images/larios_tax_logo_transparent.avif`.
 
-5. **Add SEO metadata (recommended).** Add an entry for the id to `SERVICE_METADATA` in
-   `src/features/services/pages/ServiceDetailPage.tsx`. Without an entry, the page uses the title and the localized
-   description. Note that `SERVICE_METADATA` is English only. See the warning in [Services Catalog](../features/services.md).
+5. **Add the SEO metadata.** Add an entry for the id to `SERVICE_METADATA` in
+   `src/features/services/pages/ServiceDetailPage.tsx`, with a title, a description and keywords for `en-US` and for
+   `es-MX`. The record is typed against the service ids, so `pnpm typecheck` fails until the entry exists.
 
 6. **Register the page for tests.** Add the id to `SERVICE_IDS` in `e2e/routes.ts`. The end-to-end suite then checks the
    new page in both languages.
 
 7. **Add the sitemap entries.** Add the English and Spanish URLs (`/services/<id>` and `/es/services/<id>`) to
-   `public/sitemap.xml`.
+   `public/sitemap.xml`. Give each `<url>` the two `xhtml:link` hreflang alternates, as the other entries have.
+   `pnpm test` fails until the sitemap matches the catalog.
 
 8. **Check it.**
 

@@ -19,8 +19,8 @@ or phone number there updates the contact page, the footer and the structured da
 with the locale from `useLocale()`.
 
 The same page also sets its SEO for the locale. The English contact page has a San Diego title, description and LocalBusiness
-schema. The Spanish page has a Tijuana title, description and schema, and its hreflang links point to `/contact` and
-`/es/contact`.
+schema. The Spanish page has a Tijuana title, description and schema, `og:locale` `es_MX`, and `/es/contact` as its
+canonical URL. On both pages the hreflang links point to `/contact` and `/es/contact`.
 
 ## Map
 

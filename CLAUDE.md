@@ -38,6 +38,7 @@ under `src/`, so `tsc -b` type-checks them, but Vite tree-shakes them out of the
 
 `src/test/render.tsx` has the render helpers: `renderWithProviders(ui, { path, routePath, locale })` mounts a
 component inside a `MemoryRouter` and a locale, `renderApp(path)` renders the whole app at a URL.
+`src/test/head.ts` has `getHeadSeo()`, which reads a page's SEO tags back from `document.head`, and `resetHead()`.
 
 End-to-end tests live in `e2e/` and use Playwright (`playwright.config.ts`). By default they serve `dist/` with
 `vite preview` on port 4173, which sends the same security headers as production (see `vite.config.ts`), so a CSP
@@ -79,7 +80,7 @@ src/
 ├── main.tsx                 # Fonts, global CSS, BrowserRouter
 ├── App.tsx                  # Routes, mounted once for English (/) and once for Spanish (/es/)
 ├── index.css                # Design tokens (CSS custom properties) and global styles
-├── core/seo/                # Singleton concerns: meta tags, canonical, hreflang, JSON-LD; usePageSeo()
+├── core/seo/                # Meta tags, canonical, hreflang, JSON-LD; usePageSeo(); localized SEO URLs
 ├── i18n/                    # Locales, message catalogs, useLocale()/useTranslate()/useLocalizedPath()
 ├── features/<feature>/      # pages/ and components/ per feature: home, services, contact, not-found
 ├── shared/components/       # Layout, header, footer, language switcher, icons
@@ -92,7 +93,8 @@ src/
   (`.services-page .service-card`), so styles stay scoped without a CSS framework. Shared values (colors,
   fonts, spacing) are CSS custom properties in `src/index.css`.
 - Roboto is self-hosted through `@fontsource/roboto`; the strict CSP blocks Google Fonts and other CDNs.
-- Every page calls `usePageSeo()` with its title, description, canonical URL, hreflang alternates and JSON-LD.
+- Every page calls `usePageSeo()` with its title, description, canonical URL, hreflang alternates and JSON-LD,
+  all in the current locale (see Internationalization below).
 - Unknown URLs render `NotFoundPage` inside the layout.
 
 ## Services management
@@ -112,8 +114,10 @@ To add a service:
 2. Add `services.<id>.title`, `.brief` and `.description` to `src/i18n/messages.en.ts` and the Spanish text to
    `src/i18n/messages.es.ts` (a missing Spanish key fails `pnpm typecheck`).
 3. Put the image in `public/assets/images/` (or use `/assets/images/larios_tax_logo_transparent.avif`).
-4. Add its SEO metadata to `SERVICE_METADATA` in `src/features/services/pages/ServiceDetailPage.tsx`.
-5. Add the id to `e2e/routes.ts` and the URLs to `public/sitemap.xml`, and update the counts in the tests.
+4. Add its English and Spanish SEO text to `SERVICE_METADATA` in
+   `src/features/services/pages/ServiceDetailPage.tsx` (a missing entry fails `pnpm typecheck`).
+5. Add the id to `e2e/routes.ts` and the English and Spanish URLs, with their hreflang alternates, to
+   `public/sitemap.xml` (`pnpm test` fails until they are there), and update the counts in the tests.
 
 Current services: Tax Preparation, Immigration Services and Translations (featured); E-File & Rapid Refund, Dual
 Citizenship, U.S. Citizenship, Global Entry/Sentri, ITINs, Tourist Visas.
@@ -141,8 +145,15 @@ Locale-aware behavior:
 - The header's flag buttons switch language and keep the current page; the current language's button is disabled.
 - The contact page and header show the United States office (San Diego) in English and the Mexico office (Tijuana)
   in Spanish.
-- Each page sets hreflang alternates for both languages. Page titles, descriptions and canonical URLs are the
-  English ones on every Spanish page except the contact page, which has its own Spanish metadata.
+- Every page sets its SEO metadata in the page's own language: title, description, keywords, Open Graph tags
+  (`og:locale` `en_US` or `es_MX`) and breadcrumb JSON-LD. The canonical URL and `og:url` are the page's own URL
+  (`/es/services` is canonical for itself), and both hreflang alternates (`en-US`, `es-MX`) are always set. Build
+  these URLs with `getLocalizedUrl()`, `getAlternateLocales()` and `getOgLocale()` from
+  `src/core/seo/localized-urls.ts`. The SEO text is a typed per-locale table (`Record<Locale, SeoText>`) next to
+  each page's `get…Seo(locale)` function; `SERVICE_METADATA` is `Record<ServiceId, Record<Locale, SeoText>>`, so a
+  service or language without SEO text fails `pnpm typecheck`.
+- `public/sitemap.xml` lists every page in both languages with `xhtml:link` hreflang alternates.
+  `src/core/seo/sitemap.test.ts` checks it against the routes and `BUSINESS_SERVICES`.
 
 ## Commit hygiene
 

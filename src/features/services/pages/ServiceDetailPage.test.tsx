@@ -1,6 +1,8 @@
 import { screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import type { Locale } from '../../../i18n/locales';
+import { BUSINESS_SERVICES } from '../../../shared/constants/services.constants';
+import { getHeadSeo, resetHead } from '../../../test/head';
 import { renderWithProviders } from '../../../test/render';
 import { ServiceDetailPage } from './ServiceDetailPage';
 
@@ -117,5 +119,75 @@ describe('ServiceDetailPage', () => {
       '1 hr 50 min',
       'Consulta Gratuita',
     ]);
+  });
+
+  describe('SEO', () => {
+    const SITE = 'https://lariosincometax.com';
+
+    afterEach(resetHead);
+
+    it('sets English metadata, canonical and breadcrumbs', () => {
+      renderService('itins');
+      const seo = getHeadSeo();
+      expect(seo.title).toBe(
+        'ITIN Application Services San Diego | Individual Taxpayer ID Number',
+      );
+      expect(seo.canonical).toBe(`${SITE}/services/itins`);
+      expect(seo.ogUrl).toBe(`${SITE}/services/itins`);
+      expect(seo.ogLocale).toBe('en_US');
+      expect(seo.alternates).toEqual([
+        { hreflang: 'en-US', href: `${SITE}/services/itins` },
+        { hreflang: 'es-MX', href: `${SITE}/es/services/itins` },
+      ]);
+      expect(seo.breadcrumbs).toEqual([
+        { name: 'Home', url: `${SITE}/` },
+        { name: 'Services', url: `${SITE}/services` },
+        { name: 'ITINs', url: `${SITE}/services/itins` },
+      ]);
+    });
+
+    it('sets Spanish metadata, a self-referencing canonical and Spanish breadcrumbs', () => {
+      renderService('translations', 'es-MX');
+      const seo = getHeadSeo();
+      expect(seo.title).toBe(
+        'Traducciones Certificadas en San Diego y Tijuana | Larios Income Tax',
+      );
+      expect(seo.description).toContain('Traducciones certificadas');
+      expect(seo.keywords).toContain('traducciones certificadas');
+      expect(seo.canonical).toBe(`${SITE}/es/services/translations`);
+      expect(seo.ogUrl).toBe(`${SITE}/es/services/translations`);
+      expect(seo.ogLocale).toBe('es_MX');
+      expect(seo.alternates).toEqual([
+        { hreflang: 'en-US', href: `${SITE}/services/translations` },
+        { hreflang: 'es-MX', href: `${SITE}/es/services/translations` },
+      ]);
+      expect(seo.breadcrumbs).toEqual([
+        { name: 'Inicio', url: `${SITE}/es/` },
+        { name: 'Servicios', url: `${SITE}/es/services` },
+        { name: 'Traducciones', url: `${SITE}/es/services/translations` },
+      ]);
+    });
+
+    it.each(BUSINESS_SERVICES.map(service => service.id))(
+      '%s has its own title and description in each language',
+      id => {
+        renderService(id);
+        const english = getHeadSeo();
+        resetHead();
+        renderService(id, 'es-MX');
+        const spanish = getHeadSeo();
+
+        expect(spanish.title).not.toBe(english.title);
+        expect(spanish.description).not.toBe(english.description);
+        expect(spanish.description?.length).toBeGreaterThan(50);
+        expect(spanish.canonical).toBe(`${SITE}/es/services/${id}`);
+        expect(spanish.ogLocale).toBe('es_MX');
+      },
+    );
+
+    it('sets no metadata for an unknown service', () => {
+      renderService('invalid-service', 'es-MX');
+      expect(getHeadSeo().canonical).toBeNull();
+    });
   });
 });

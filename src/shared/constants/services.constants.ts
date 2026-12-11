@@ -7,7 +7,7 @@ type DurationKey = Extract<MessageKey, `services.duration.${string}`>;
 
 /** Service ids that have title/brief/description strings in the message catalogs. */
 type ServiceIdOf<Key> = Key extends `services.${infer Id}.title` ? Id : never;
-type ServiceId = ServiceIdOf<MessageKey>;
+export type ServiceId = ServiceIdOf<MessageKey>;
 
 interface ServiceDefinition {
   id: ServiceId;
