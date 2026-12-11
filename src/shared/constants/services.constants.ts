@@ -1,0 +1,122 @@
+import type { Locale } from '../../i18n/locales';
+import { translate, type MessageKey } from '../../i18n/translate';
+import type { Service } from '../models/service.model';
+
+/** Duration labels available in the message catalogs (`services.duration.*`). */
+type DurationKey = Extract<MessageKey, `services.duration.${string}`>;
+
+/** Service ids that have title/brief/description strings in the message catalogs. */
+type ServiceIdOf<Key> = Key extends `services.${infer Id}.title` ? Id : never;
+type ServiceId = ServiceIdOf<MessageKey>;
+
+interface ServiceDefinition {
+  id: ServiceId;
+  image: string;
+  duration: DurationKey;
+  featured: boolean;
+}
+
+/**
+ * Centralized business services catalog for Lario's Income Tax.
+ *
+ * This is the single source of truth for all services offered. Services marked
+ * as `featured: true` also appear on the home page.
+ *
+ * To add a new service:
+ * 1. Add its `services.<id>.title`, `.brief` and `.description` strings to
+ *    `src/i18n/messages.en.ts` and `src/i18n/messages.es.ts`.
+ * 2. Add an entry to this array (the `id` must match the message keys).
+ * 3. Use an image in `public/assets/images/`, or the logo placeholder.
+ */
+export const BUSINESS_SERVICES: readonly ServiceDefinition[] = [
+  {
+    id: 'tax-preparation',
+    image: '/assets/images/tax-preparation.avif',
+    duration: 'services.duration.50min',
+    featured: true,
+  },
+  {
+    id: 'immigration-services',
+    image: '/assets/images/immigration-services.avif',
+    duration: 'services.duration.50min',
+    featured: true,
+  },
+  {
+    id: 'translations',
+    image: '/assets/images/transaltion-services.avif',
+    duration: 'services.duration.1hr50min',
+    featured: true,
+  },
+  {
+    id: 'e-file-rapid-refund',
+    image: '/assets/images/e-file-rapid-refund.avif',
+    duration: 'services.duration.30min',
+    featured: false,
+  },
+  {
+    id: 'dual-citizenship',
+    image: '/assets/images/larios_tax_logo_transparent.avif',
+    duration: 'services.duration.1hr',
+    featured: false,
+  },
+  {
+    id: 'us-citizenship',
+    image: '/assets/images/larios_tax_logo_transparent.avif',
+    duration: 'services.duration.1hr',
+    featured: false,
+  },
+  {
+    id: 'global-entry-sentri',
+    image: '/assets/images/larios_tax_logo_transparent.avif',
+    duration: 'services.duration.45min',
+    featured: false,
+  },
+  {
+    id: 'itins',
+    image: '/assets/images/larios_tax_logo_transparent.avif',
+    duration: 'services.duration.40min',
+    featured: false,
+  },
+  {
+    id: 'tourist-visas',
+    image: '/assets/images/larios_tax_logo_transparent.avif',
+    duration: 'services.duration.45min',
+    featured: false,
+  },
+];
+
+function toService(definition: ServiceDefinition, locale: Locale): Service {
+  const t = (key: MessageKey) => translate(locale, key);
+  return {
+    id: definition.id,
+    title: t(`services.${definition.id}.title`),
+    image: definition.image,
+    duration: t(definition.duration),
+    consultation: t('services.freeConsultation'),
+    featured: definition.featured,
+    briefDescription: t(`services.${definition.id}.brief`),
+    description: t(`services.${definition.id}.description`),
+  };
+}
+
+/**
+ * Helper function to get all services
+ */
+export function getAllServices(locale: Locale = 'en-US'): Service[] {
+  return BUSINESS_SERVICES.map(definition => toService(definition, locale));
+}
+
+/**
+ * Helper function to get services filtered by featured status
+ */
+export function getFeaturedServices(locale: Locale = 'en-US'): Service[] {
+  return getAllServices(locale).filter(service => service.featured);
+}
+
+/**
+ * Helper function to get a service by ID
+ */
+export function getServiceById(id: string, locale: Locale = 'en-US'): Service | undefined {
+  const definition = BUSINESS_SERVICES.find(service => service.id === id);
+  return definition ? toService(definition, locale) : undefined;
+}

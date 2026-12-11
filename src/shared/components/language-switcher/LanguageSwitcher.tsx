@@ -1,0 +1,50 @@
+import { useLocation, useNavigate } from 'react-router';
+import { localizePath, stripLocalePrefix, type Locale } from '../../../i18n/locales';
+import { useLocale } from '../../../i18n/useLocale';
+import './LanguageSwitcher.css';
+
+interface Language {
+  code: Locale;
+  flagSrc: string;
+  label: string;
+}
+
+const LANGUAGES: readonly Language[] = [
+  { code: 'en-US', flagSrc: '/assets/images/us-flag.svg', label: 'English' },
+  { code: 'es-MX', flagSrc: '/assets/images/mx-flag.svg', label: 'Español' },
+];
+
+/**
+ * US / Mexico flag buttons. Switching keeps the current page:
+ * `/services` <-> `/es/services`, `/` <-> `/es/`.
+ */
+export function LanguageSwitcher() {
+  const currentLocale = useLocale();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const switchLanguage = (language: Language) => {
+    if (language.code === currentLocale) return;
+    navigate(localizePath(stripLocalePrefix(pathname), language.code));
+  };
+
+  return (
+    <div className="language-switcher">
+      {LANGUAGES.map(language => {
+        const isCurrent = language.code === currentLocale;
+        return (
+          <button
+            key={language.code}
+            type="button"
+            className={`language-button${isCurrent ? ' active' : ''}`}
+            onClick={() => switchLanguage(language)}
+            aria-label={`Switch to ${language.label}`}
+            disabled={isCurrent}
+          >
+            <img src={language.flagSrc} alt={language.label} className="flag-icon" />
+          </button>
+        );
+      })}
+    </div>
+  );
+}

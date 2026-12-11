@@ -1,0 +1,204 @@
+.contact-page {
+  background-color: var(--color-accent-beige);
+  padding: var(--spacing-xl) 0;
+  min-height: calc(100dvh - 200px);
+}
+
+.contact-page .container {
+  max-width: var(--max-width-container);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.contact-page .contact-heading {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-primary-text);
+  margin: 0 0 var(--spacing-xl) 0;
+  letter-spacing: 0.05em;
+  text-align: left;
+}
+
+.contact-page .contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  align-items: start;
+}
+
+.contact-page .left-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.contact-page .image-container {
+  width: 100%;
+}
+
+.contact-page .contact-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.contact-page .contact-subheading {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-primary-text);
+  margin: var(--spacing-md) 0;
+  line-height: 1.6;
+  max-width: 65ch;
+}
+
+.contact-page .call-to-action {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--spacing-lg);
+}
+
+.contact-page .call-button {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 1rem 2.5rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  background-color: var(--color-primary-text);
+  color: var(--color-background);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.contact-page .call-button:hover {
+  background-color: var(--color-accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.contact-page .call-button .call-icon {
+  color: var(--color-background);
+}
+
+.contact-page .call-button .call-icon {
+  font-size: 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.contact-page .right-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.contact-page .contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.contact-page .info-item {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-primary-text);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.contact-page .info-item a {
+  color: var(--color-primary-text);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.contact-page .info-item a:hover {
+  opacity: 0.7;
+}
+
+.contact-page .map-container {
+  width: 100%;
+  height: 400px;
+}
+
+.contact-page .map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.contact-page .error-message {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-primary-text);
+  text-align: center;
+  padding: var(--spacing-xl) 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-page .contact-heading {
+    font-size: 2rem;
+  }
+
+  .contact-page .contact-content {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+
+  .contact-page .map-container {
+    height: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-page {
+    padding: var(--spacing-lg) 0;
+  }
+
+  .contact-page .container {
+    padding: 0 var(--spacing-sm);
+  }
+}
+
+/* Cards (formerly outlined Angular Material cards) */
+.contact-page .image-card,
+.contact-page .contact-info-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-primary-text);
+  border-radius: 12px;
+}
+
+.contact-page .contact-image {
+  border-radius: 12px;
+}
+
+.contact-page .contact-info-card-content {
+  padding: 16px;
+}
+
+/* Call button (formerly an Angular Material raised button) */
+.contact-page .call-button {
+  height: 40px;
+  justify-content: center;
+  border-radius: 9999px;
+}
+
+.contact-page .call-button:hover {
+  color: var(--color-background);
+}
+
+.contact-page .call-button .call-icon {
+  display: block;
+  flex-shrink: 0;
+  margin: 0 8px 0 -8px;
+}

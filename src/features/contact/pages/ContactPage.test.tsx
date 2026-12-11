@@ -1,0 +1,139 @@
+import { describe, expect, it } from 'vitest';
+import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants';
+import { renderWithProviders } from '../../../test/render';
+import { getLocationData, getSafeMapSrc } from '../location-data';
+import { ContactPage } from './ContactPage';
+
+const digits = (phone: string) => phone.replace(/[^0-9+]/g, '');
+
+describe('ContactPage', () => {
+  describe('United States location', () => {
+    const renderPage = () => renderWithProviders(<ContactPage />, { path: '/contact' });
+
+    it('should create', () => {
+      const { container } = renderPage();
+      expect(container.querySelector('.contact-page')).toBeInTheDocument();
+    });
+
+    it('should load United States location data', () => {
+      expect(getLocationData('en-US').country).toBe('United States');
+    });
+
+    it('should display US address', () => {
+      expect(getLocationData('en-US').address).toBe(BUSINESS_INFO.locations.us.address.formatted);
+      const { container } = renderPage();
+      expect(container.querySelector('.info-item')?.textContent).toBe(
+        BUSINESS_INFO.locations.us.address.formatted,
+      );
+    });
+
+    it('should display contact heading', () => {
+      const { container } = renderPage();
+      expect(container.querySelector('.contact-heading')?.textContent).toBe('CONTACT US');
+    });
+
+    it('should display subheading text', () => {
+      const { container } = renderPage();
+      expect(container.querySelector('.contact-subheading')?.textContent).toBe(
+        'Contact us to see how our expertise and personalized services can save you time, money, and frustration.',
+      );
+    });
+
+    it('should display professionals image', () => {
+      const { container } = renderPage();
+      const img = container.querySelector('.contact-image') as HTMLImageElement;
+      expect(img.src).toContain('professionals.avif');
+    });
+
+    it('should have call button with correct text', () => {
+      const { container } = renderPage();
+      expect(container.querySelector('.call-button')?.textContent).toContain(
+        'Call Us for an Appointment',
+      );
+    });
+
+    it('should have call button with correct phone link', () => {
+      const { container } = renderPage();
+      const callButton = container.querySelector('.call-button') as HTMLAnchorElement;
+      expect(callButton.href).toContain('tel:' + digits(BUSINESS_INFO.locations.us.contact.phone));
+    });
+
+    it('should display contact information', () => {
+      const { container } = renderPage();
+      expect(container.querySelectorAll('.info-item').length).toBeGreaterThan(0);
+    });
+
+    it('should display Google Maps iframe', () => {
+      const { container } = renderPage();
+      const iframe = container.querySelector('.map-container iframe');
+      expect(iframe).toHaveAttribute('src', BUSINESS_INFO.locations.us.mapEmbed);
+      expect(iframe).toHaveAttribute('title');
+    });
+
+    it('should have correct email and phone links', () => {
+      const us = BUSINESS_INFO.locations.us.contact;
+      const { container } = renderPage();
+      expect(container.querySelector(`.info-item a[href="mailto:${us.email}"]`)).toBeTruthy();
+      expect(
+        container.querySelector(`.info-item a[href="tel:${digits(us.phoneFormatted)}"]`),
+      ).toHaveTextContent(us.phoneFormatted);
+    });
+  });
+
+  describe('Mexico location', () => {
+    const renderPage = () =>
+      renderWithProviders(<ContactPage />, { path: '/es/contact', locale: 'es-MX' });
+
+    it('should load Mexico location data', () => {
+      expect(getLocationData('es-MX').country).toBe('Mexico');
+    });
+
+    it('should display Mexico address', () => {
+      const { container } = renderPage();
+      expect(container.querySelector('.info-item')?.textContent).toBe(
+        BUSINESS_INFO.locations.mexico.address.formatted,
+      );
+    });
+
+    it('should display Spanish heading', () => {
+      const { container } = renderPage();
+      expect(container.querySelector('.contact-heading')?.textContent).toBe('CONTÁCTENOS');
+    });
+
+    it('should display Spanish subheading text', () => {
+      const { container } = renderPage();
+      expect(container.querySelector('.contact-subheading')?.textContent).toBe(
+        'Contáctenos para ver cómo nuestra experiencia y servicios personalizados pueden ahorrarle tiempo, dinero y frustraciones.',
+      );
+    });
+
+    it('should have Spanish call button', () => {
+      const { container } = renderPage();
+      expect(container.querySelector('.call-button')?.textContent).toContain(
+        'Llámenos para una Cita',
+      );
+    });
+
+    it('should have call button with correct phone link for Mexico', () => {
+      const { container } = renderPage();
+      const callButton = container.querySelector('.call-button') as HTMLAnchorElement;
+      expect(callButton.href).toContain(
+        'tel:' + digits(BUSINESS_INFO.locations.mexico.contact.phone),
+      );
+    });
+  });
+
+  describe('getSafeMapSrc', () => {
+    it('allows Google Maps embeds', () => {
+      const url = BUSINESS_INFO.locations.us.mapEmbed;
+      expect(getSafeMapSrc(url)).toBe(url);
+    });
+
+    it.each(['https://evil.example/maps', 'javascript:alert(1)', 'not a url'])(
+      'blocks %s',
+      url => {
+        expect(getSafeMapSrc(url)).toBe('about:blank');
+      },
+    );
+  });
+});

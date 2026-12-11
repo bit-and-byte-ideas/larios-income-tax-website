@@ -1,0 +1,121 @@
+import { screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import type { Locale } from '../../../i18n/locales';
+import { renderWithProviders } from '../../../test/render';
+import { ServiceDetailPage } from './ServiceDetailPage';
+
+function renderService(id: string, locale: Locale = 'en-US') {
+  const prefix = locale === 'es-MX' ? '/es' : '';
+  return renderWithProviders(<ServiceDetailPage />, {
+    path: `${prefix}/services/${id}`,
+    routePath: `${prefix}/services/:id`,
+    locale,
+  });
+}
+
+describe('ServiceDetailPage', () => {
+  describe('with valid service', () => {
+    it('should create', () => {
+      const { container } = renderService('tax-preparation');
+      expect(container.querySelector('.service-detail-page')).toBeInTheDocument();
+    });
+
+    it('should display service title', () => {
+      const { container } = renderService('tax-preparation');
+      expect(container.querySelector('.service-title')?.textContent).toBe('Tax Preparation');
+    });
+
+    it('should display two info chips', () => {
+      const { container } = renderService('tax-preparation');
+      expect(container.querySelectorAll('.service-chip')).toHaveLength(2);
+    });
+
+    it('should display duration and consultation', () => {
+      const { container } = renderService('tax-preparation');
+      const chips = [...container.querySelectorAll('.service-chip')].map(el =>
+        el.textContent?.trim(),
+      );
+      expect(chips).toEqual(['50 min', 'Free Consultation']);
+    });
+
+    it('should have Call Us For an Appointment link', () => {
+      const { container } = renderService('tax-preparation');
+      const button = container.querySelector('.book-now-button') as HTMLAnchorElement;
+      expect(button.textContent?.trim()).toContain('Call Us For an Appointment');
+      expect(button.href).toContain('tel:');
+      expect(button).toHaveAccessibleName('Call us to schedule an appointment');
+    });
+
+    it('should display service image', () => {
+      const { container } = renderService('tax-preparation');
+      const img = container.querySelector('.service-image-card img') as HTMLImageElement;
+      expect(img).toBeTruthy();
+      expect(img.src).toContain('tax-preparation.avif');
+      expect(img.alt).toBe('Tax Preparation');
+    });
+
+    it('should display service description section', () => {
+      const { container } = renderService('tax-preparation');
+      const descriptionSection = container.querySelector('.service-description');
+      expect(descriptionSection?.querySelector('h2')?.textContent?.trim()).toBe(
+        'About This Service',
+      );
+      const description = descriptionSection?.querySelector('p')?.textContent?.trim() ?? '';
+      expect(description.length).toBeGreaterThan(50);
+    });
+  });
+
+  describe('with invalid service', () => {
+    it('should display error message for invalid service', () => {
+      const { container } = renderService('invalid-service');
+      expect(container.querySelector('.error-message')?.textContent?.trim()).toBe(
+        'Service not found',
+      );
+    });
+
+    it('should not render service details', () => {
+      const { container } = renderService('invalid-service');
+      expect(container.querySelector('.service-title')).not.toBeInTheDocument();
+      expect(container.querySelector('.book-now-button')).not.toBeInTheDocument();
+    });
+
+    it('should display the Spanish error message in Spanish', () => {
+      const { container } = renderService('invalid-service', 'es-MX');
+      expect(container.querySelector('.error-message')?.textContent?.trim()).toBe(
+        'Servicio no encontrado',
+      );
+    });
+  });
+
+  describe.each([
+    ['immigration-services', 'Immigration Services', '50 min'],
+    ['translations', 'Translations', '1 hr 50 min'],
+    ['e-file-rapid-refund', 'E-File & Rapid Refund', '30 min'],
+    ['dual-citizenship', 'Dual Citizenship', '1 hr'],
+    ['itins', 'ITINs', '40 min'],
+  ])('%s', (id, title, duration) => {
+    it(`should load ${title} data`, () => {
+      renderService(id);
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(title);
+      expect(screen.getByText(duration, { selector: '.service-chip' })).toBeInTheDocument();
+    });
+  });
+
+  it('should display placeholder image for new services', () => {
+    const { container } = renderService('dual-citizenship');
+    const img = container.querySelector('.service-image-card img') as HTMLImageElement;
+    expect(img.src).toContain('larios_tax_logo_transparent.avif');
+  });
+
+  it('should display Spanish content in Spanish', () => {
+    const { container } = renderService('translations', 'es-MX');
+    expect(container.querySelector('.service-title')?.textContent).toBe('Traducciones');
+    expect(container.querySelector('.service-description h2')?.textContent).toBe(
+      'Acerca de Este Servicio',
+    );
+    expect([...container.querySelectorAll('.service-chip')].map(c => c.textContent)).toEqual([
+      '1 hr 50 min',
+      'Consulta Gratuita',
+    ]);
+  });
+});

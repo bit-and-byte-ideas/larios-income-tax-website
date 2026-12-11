@@ -1,0 +1,40 @@
+import type { Locale } from '../../i18n/locales';
+import { BUSINESS_INFO } from '../../shared/constants/business-info.constants';
+
+export interface LocationData {
+  country: string;
+  address: string;
+  email: string;
+  phone: string;
+  phoneRaw: string;
+  mapSrc: string;
+}
+
+/** Only Google Maps embeds may be framed (the CSP `frame-src` allows nothing else). */
+const ALLOWED_MAP_ORIGINS = ['https://www.google.com'];
+
+export function getSafeMapSrc(url: string): string {
+  try {
+    if (ALLOWED_MAP_ORIGINS.includes(new URL(url).origin)) return url;
+  } catch {
+    // Invalid URL: fall through
+  }
+  return 'about:blank';
+}
+
+/**
+ * The office shown on the contact page follows the locale:
+ * English shows the United States office, Spanish the Mexico office.
+ */
+export function getLocationData(locale: Locale): LocationData {
+  const location =
+    locale === 'es-MX' ? BUSINESS_INFO.locations.mexico : BUSINESS_INFO.locations.us;
+  return {
+    country: location.address.country,
+    address: location.address.formatted,
+    email: location.contact.email,
+    phone: location.contact.phoneFormatted,
+    phoneRaw: location.contact.phone,
+    mapSrc: location.mapEmbed,
+  };
+}
