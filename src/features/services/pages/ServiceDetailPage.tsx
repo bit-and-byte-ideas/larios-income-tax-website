@@ -1,171 +1,296 @@
 import { useMemo } from 'react';
 import { useParams } from 'react-router';
+import {
+  getAlternateLocales,
+  getLocalizedUrl,
+  getOgLocale,
+} from '../../../core/seo/localized-urls';
 import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
+import type { Locale } from '../../../i18n/locales';
+import { translate } from '../../../i18n/translate';
 import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants';
-import { getServiceById } from '../../../shared/constants/services.constants';
+import {
+  getServiceById,
+  type ServiceId,
+} from '../../../shared/constants/services.constants';
 import {
   getBreadcrumbSchema,
   getServiceSchema,
 } from '../../../shared/constants/seo-schema.constants';
 import { SITE_URL } from '../../../shared/constants/site.constants';
-import type { PageMetadata } from '../../../shared/models/seo.model';
+import type { PageMetadata, SeoText } from '../../../shared/models/seo.model';
 import type { Service } from '../../../shared/models/service.model';
 import { useLocale, useTranslate } from '../../../i18n/useLocale';
 import './ServiceDetailPage.css';
 
-/** Service-specific SEO metadata (English; used by both locales). */
-const SERVICE_METADATA: Record<
-  string,
-  { title: string; description: string; keywords: string[] }
-> = {
+/** Service-specific SEO text in each locale. A missing service or locale is a type error. */
+const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
   'tax-preparation': {
-    title: 'Tax Preparation Services San Diego & Tijuana | Larios Income Tax',
-    description:
-      'Expert tax preparation for individuals and businesses. Maximum refund guarantee. Bilingual service in San Diego and Tijuana. Free consultation available.',
-    keywords: [
-      'tax preparation San Diego',
-      'income tax services',
-      'tax filing San Diego',
-      'bilingual tax help',
-      'tax return preparation',
-      'tax refund',
-    ],
+    'en-US': {
+      title: 'Tax Preparation Services San Diego & Tijuana | Larios Income Tax',
+      description:
+        'Expert tax preparation for individuals and businesses. Maximum refund guarantee. Bilingual service in San Diego and Tijuana. Free consultation available.',
+      keywords: [
+        'tax preparation San Diego',
+        'income tax services',
+        'tax filing San Diego',
+        'bilingual tax help',
+        'tax return preparation',
+        'tax refund',
+      ],
+    },
+    'es-MX': {
+      title: 'Preparación de Impuestos en San Diego y Tijuana | Larios Income Tax',
+      description:
+        'Preparación experta de impuestos para personas y negocios. Garantía de reembolso máximo. Servicio bilingüe en San Diego y Tijuana. Consulta gratuita disponible.',
+      keywords: [
+        'preparación de impuestos San Diego',
+        'preparación de impuestos Tijuana',
+        'servicios de impuestos',
+        'declaración de impuestos',
+        'ayuda con impuestos bilingüe',
+        'reembolso de impuestos',
+      ],
+    },
   },
   'immigration-services': {
-    title: 'Immigration Services San Diego & Tijuana | Visas, Green Cards, Citizenship',
-    description:
-      'Comprehensive immigration assistance including family petitions, green cards, naturalization, and DACA. Expert bilingual service in San Diego and Tijuana.',
-    keywords: [
-      'immigration services San Diego',
-      'immigration services Tijuana',
-      'visa assistance',
-      'green card application',
-      'naturalization help',
-      'DACA services',
-    ],
+    'en-US': {
+      title: 'Immigration Services San Diego & Tijuana | Visas, Green Cards, Citizenship',
+      description:
+        'Comprehensive immigration assistance including family petitions, green cards, naturalization, and DACA. Expert bilingual service in San Diego and Tijuana.',
+      keywords: [
+        'immigration services San Diego',
+        'immigration services Tijuana',
+        'visa assistance',
+        'green card application',
+        'naturalization help',
+        'DACA services',
+      ],
+    },
+    'es-MX': {
+      title: 'Servicios de Inmigración en San Diego y Tijuana | Visas, Green Card, Ciudadanía',
+      description:
+        'Asistencia migratoria integral: peticiones familiares, green card, naturalización y DACA. Servicio bilingüe experto en San Diego y Tijuana.',
+      keywords: [
+        'servicios de inmigración San Diego',
+        'servicios de inmigración Tijuana',
+        'asistencia con visas',
+        'solicitud de green card',
+        'ayuda con la naturalización',
+        'servicios de DACA',
+      ],
+    },
   },
   itins: {
-    title: 'ITIN Application Services San Diego | Individual Taxpayer ID Number',
-    description:
-      'Professional ITIN application and renewal services. IRS-authorized Certifying Acceptance Agent. No need to mail original documents. Bilingual assistance available.',
-    keywords: [
-      'ITIN application services',
-      'ITIN San Diego',
-      'individual taxpayer identification number',
-      'ITIN renewal',
-      'tax ID number',
-    ],
+    'en-US': {
+      title: 'ITIN Application Services San Diego | Individual Taxpayer ID Number',
+      description:
+        'Professional ITIN application and renewal services. IRS-authorized Certifying Acceptance Agent. No need to mail original documents. Bilingual assistance available.',
+      keywords: [
+        'ITIN application services',
+        'ITIN San Diego',
+        'individual taxpayer identification number',
+        'ITIN renewal',
+        'tax ID number',
+      ],
+    },
+    'es-MX': {
+      title: 'Trámite de ITIN en San Diego | Número de Identificación Personal del Contribuyente',
+      description:
+        'Solicitud y renovación de ITIN. Agente Certificador de Aceptación autorizado por el IRS: no necesita enviar sus documentos originales por correo. Atención bilingüe.',
+      keywords: [
+        'trámite de ITIN',
+        'ITIN San Diego',
+        'número de identificación personal del contribuyente',
+        'renovación de ITIN',
+        'número de identificación fiscal',
+      ],
+    },
   },
   translations: {
-    title: 'Certified Translation Services San Diego & Tijuana | Larios Income Tax',
-    description:
-      'Professional certified translation services for legal documents, immigration papers, and more. English to Spanish and Spanish to English. Fast turnaround.',
-    keywords: [
-      'certified translation services',
-      'translation San Diego',
-      'Spanish translation',
-      'document translation',
-      'legal translation',
-    ],
+    'en-US': {
+      title: 'Certified Translation Services San Diego & Tijuana | Larios Income Tax',
+      description:
+        'Professional certified translation services for legal documents, immigration papers, and more. English to Spanish and Spanish to English. Fast turnaround.',
+      keywords: [
+        'certified translation services',
+        'translation San Diego',
+        'Spanish translation',
+        'document translation',
+        'legal translation',
+      ],
+    },
+    'es-MX': {
+      title: 'Traducciones Certificadas en San Diego y Tijuana | Larios Income Tax',
+      description:
+        'Traducciones certificadas profesionales de documentos legales, migratorios y más. Del inglés al español y del español al inglés. Entrega rápida.',
+      keywords: [
+        'traducciones certificadas',
+        'traducción San Diego',
+        'traducción al inglés',
+        'traducción de documentos',
+        'traducción legal',
+      ],
+    },
   },
   'dual-citizenship': {
-    title: 'Dual Citizenship Services San Diego & Tijuana | Larios Income Tax',
-    description:
-      'Expert assistance with dual citizenship applications. Navigate the complex process with our bilingual team serving San Diego and Tijuana.',
-    keywords: [
-      'dual citizenship',
-      'dual citizenship application',
-      'citizenship services',
-      'Mexican citizenship',
-      'US citizenship',
-    ],
+    'en-US': {
+      title: 'Dual Citizenship Services San Diego & Tijuana | Larios Income Tax',
+      description:
+        'Expert assistance with dual citizenship applications. Navigate the complex process with our bilingual team serving San Diego and Tijuana.',
+      keywords: [
+        'dual citizenship',
+        'dual citizenship application',
+        'citizenship services',
+        'Mexican citizenship',
+        'US citizenship',
+      ],
+    },
+    'es-MX': {
+      title: 'Doble Nacionalidad en San Diego y Tijuana | Larios Income Tax',
+      description:
+        'Asistencia experta con solicitudes de doble nacionalidad. Realice el trámite con nuestro equipo bilingüe en San Diego y Tijuana.',
+      keywords: [
+        'doble nacionalidad',
+        'solicitud de doble nacionalidad',
+        'servicios de ciudadanía',
+        'nacionalidad mexicana',
+        'ciudadanía estadounidense',
+      ],
+    },
   },
   'us-citizenship': {
-    title: 'U.S. Citizenship Services San Diego | Naturalization Help',
-    description:
-      'Complete U.S. citizenship and naturalization assistance. Preparation for citizenship test, application help, and interview coaching. Bilingual service.',
-    keywords: [
-      'US citizenship',
-      'naturalization services',
-      'citizenship test preparation',
-      'naturalization interview',
-      'citizenship application',
-    ],
+    'en-US': {
+      title: 'U.S. Citizenship Services San Diego | Naturalization Help',
+      description:
+        'Complete U.S. citizenship and naturalization assistance. Preparation for citizenship test, application help, and interview coaching. Bilingual service.',
+      keywords: [
+        'US citizenship',
+        'naturalization services',
+        'citizenship test preparation',
+        'naturalization interview',
+        'citizenship application',
+      ],
+    },
+    'es-MX': {
+      title: 'Ciudadanía Estadounidense en San Diego | Ayuda con la Naturalización',
+      description:
+        'Asistencia completa con la ciudadanía y la naturalización en Estados Unidos: preparación para el examen de ciudadanía, ayuda con la solicitud y práctica para la entrevista. Servicio bilingüe.',
+      keywords: [
+        'ciudadanía estadounidense',
+        'servicios de naturalización',
+        'preparación para el examen de ciudadanía',
+        'entrevista de naturalización',
+        'solicitud de ciudadanía',
+      ],
+    },
   },
   'global-entry-sentri': {
-    title: 'Global Entry & SENTRI Application Services | Trusted Traveler Programs',
-    description:
-      'Professional assistance with Global Entry and SENTRI applications. Fast-track your border crossings. Expert guidance through the entire application process.',
-    keywords: [
-      'global entry',
-      'SENTRI application',
-      'trusted traveler program',
-      'border crossing pass',
-      'TSA precheck',
-    ],
+    'en-US': {
+      title: 'Global Entry & SENTRI Application Services | Trusted Traveler Programs',
+      description:
+        'Professional assistance with Global Entry and SENTRI applications. Fast-track your border crossings. Expert guidance through the entire application process.',
+      keywords: [
+        'global entry',
+        'SENTRI application',
+        'trusted traveler program',
+        'border crossing pass',
+        'TSA precheck',
+      ],
+    },
+    'es-MX': {
+      title: 'Trámite de Global Entry y SENTRI | Programas de Viajero Confiable',
+      description:
+        'Asistencia profesional con solicitudes de Global Entry y SENTRI. Cruce la frontera más rápido. Le guiamos durante todo el proceso de solicitud.',
+      keywords: [
+        'Global Entry',
+        'solicitud de SENTRI',
+        'programa de viajero confiable',
+        'pase para cruzar la frontera',
+        'TSA PreCheck',
+      ],
+    },
   },
   'e-file-rapid-refund': {
-    title: 'E-File & Rapid Refund Services San Diego | Fast Tax Returns',
-    description:
-      'Fast electronic filing with rapid refund options. Get your tax refund in as little as 7-14 days. Secure, accurate, and convenient e-filing service.',
-    keywords: [
-      'e-file taxes',
-      'rapid refund',
-      'fast tax return',
-      'electronic filing',
-      'quick tax refund',
-    ],
+    'en-US': {
+      title: 'E-File & Rapid Refund Services San Diego | Fast Tax Returns',
+      description:
+        'Fast electronic filing with rapid refund options. Get your tax refund in as little as 7-14 days. Secure, accurate, and convenient e-filing service.',
+      keywords: [
+        'e-file taxes',
+        'rapid refund',
+        'fast tax return',
+        'electronic filing',
+        'quick tax refund',
+      ],
+    },
+    'es-MX': {
+      title: 'Declaración Electrónica y Reembolso Rápido en San Diego | Larios Income Tax',
+      description:
+        'Declaración electrónica de impuestos con opciones de reembolso rápido. Reciba su reembolso en tan solo 7 a 14 días. Un servicio seguro, preciso y conveniente.',
+      keywords: [
+        'declaración electrónica de impuestos',
+        'reembolso rápido',
+        'declaración de impuestos rápida',
+        'e-file',
+        'reembolso de impuestos rápido',
+      ],
+    },
   },
   'tourist-visas': {
-    title: 'Tourist Visa Services | U.S. Visitor Visa Assistance',
-    description:
-      'Expert assistance with U.S. tourist visa (B-2) applications. Interview preparation, documentation help, and application guidance. Bilingual service.',
-    keywords: [
-      'tourist visa',
-      'visitor visa',
-      'B-2 visa',
-      'US visa application',
-      'visa interview preparation',
-    ],
+    'en-US': {
+      title: 'Tourist Visa Services | U.S. Visitor Visa Assistance',
+      description:
+        'Expert assistance with U.S. tourist visa (B-2) applications. Interview preparation, documentation help, and application guidance. Bilingual service.',
+      keywords: [
+        'tourist visa',
+        'visitor visa',
+        'B-2 visa',
+        'US visa application',
+        'visa interview preparation',
+      ],
+    },
+    'es-MX': {
+      title: 'Visas de Turista | Asistencia con la Visa de Visitante de EE. UU.',
+      description:
+        'Asistencia experta con solicitudes de visa de turista (B-2) para Estados Unidos. Preparación para la entrevista, ayuda con la documentación y orientación en la solicitud. Servicio bilingüe.',
+      keywords: [
+        'visa de turista',
+        'visa de visitante',
+        'visa B-2',
+        'solicitud de visa americana',
+        'preparación para la entrevista de visa',
+      ],
+    },
   },
 };
 
 /**
  * Get service-specific SEO configuration
  */
-function getServiceSeoConfig(service: Service): PageMetadata {
-  const serviceUrl = `${SITE_URL}/services/${service.id}`;
-
-  const metadata = SERVICE_METADATA[service.id] || {
-    title: `${service.title} | Larios Income Tax and Immigration`,
-    description: service.description,
-    keywords: [service.title, 'San Diego', 'Tijuana', 'bilingual services'],
-  };
+function getServiceSeoConfig(service: Service, locale: Locale): PageMetadata {
+  const path = `/services/${service.id}`;
 
   return {
-    title: metadata.title,
-    description: metadata.description,
-    keywords: metadata.keywords,
-    url: serviceUrl,
+    // `service` comes from the catalog (getServiceById), so its id is a ServiceId.
+    ...SERVICE_METADATA[service.id as ServiceId][locale],
+    url: getLocalizedUrl(path, locale),
     image: `${SITE_URL}/assets/images/og-image.jpg`,
     type: 'website',
-    locale: 'en_US',
-    alternateLocales: [
-      { hreflang: 'en-US', href: serviceUrl },
-      { hreflang: 'es-MX', href: `${SITE_URL}/es/services/${service.id}` },
-    ],
+    locale: getOgLocale(locale),
+    alternateLocales: getAlternateLocales(path),
   };
 }
 
-function getServiceSeo(service: Service): PageSeo {
+function getServiceSeo(service: Service, locale: Locale): PageSeo {
   return {
-    metadata: getServiceSeoConfig(service),
+    metadata: getServiceSeoConfig(service, locale),
     structuredData: [
       getServiceSchema(service),
       getBreadcrumbSchema([
-        { name: 'Home', url: `${SITE_URL}/` },
-        { name: 'Services', url: `${SITE_URL}/services` },
-        { name: service.title, url: `${SITE_URL}/services/${service.id}` },
+        { name: translate(locale, 'nav.home'), url: getLocalizedUrl('/', locale) },
+        { name: translate(locale, 'nav.services'), url: getLocalizedUrl('/services', locale) },
+        { name: service.title, url: getLocalizedUrl(`/services/${service.id}`, locale) },
       ]),
     ],
   };
@@ -178,7 +303,9 @@ export function ServiceDetailPage() {
   const service = useMemo(() => getServiceById(id, locale) ?? null, [id, locale]);
   const phoneLink = BUSINESS_INFO.locations.us.contact.phoneLink;
 
-  usePageSeo(useMemo(() => (service ? getServiceSeo(service) : null), [service]));
+  usePageSeo(
+    useMemo(() => (service ? getServiceSeo(service, locale) : null), [service, locale]),
+  );
 
   if (!service) {
     return (

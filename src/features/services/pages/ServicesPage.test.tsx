@@ -1,8 +1,9 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { getAllServices } from '../../../shared/constants/services.constants';
+import { getHeadSeo, resetHead } from '../../../test/head';
 import { renderWithProviders } from '../../../test/render';
 import { ServicesPage } from './ServicesPage';
 
@@ -93,5 +94,47 @@ describe('ServicesPage', () => {
       screen.getByRole('link', { name: 'View details for Preparación de Impuestos' }),
     ).toHaveAttribute('href', '/es/services/tax-preparation');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Nuestros Servicios');
+  });
+
+  describe('SEO', () => {
+    const SITE = 'https://lariosincometax.com';
+    const ALTERNATES = [
+      { hreflang: 'en-US', href: `${SITE}/services` },
+      { hreflang: 'es-MX', href: `${SITE}/es/services` },
+    ];
+
+    afterEach(resetHead);
+
+    it('sets English metadata, canonical and breadcrumbs', () => {
+      renderWithProviders(<ServicesPage />, { path: '/services' });
+      const seo = getHeadSeo();
+      expect(seo.title).toBe('Our Services | Tax, Immigration & Translation | Larios Income Tax');
+      expect(seo.canonical).toBe(`${SITE}/services`);
+      expect(seo.ogUrl).toBe(`${SITE}/services`);
+      expect(seo.ogLocale).toBe('en_US');
+      expect(seo.alternates).toEqual(ALTERNATES);
+      expect(seo.breadcrumbs).toEqual([
+        { name: 'Home', url: `${SITE}/` },
+        { name: 'Services', url: `${SITE}/services` },
+      ]);
+    });
+
+    it('sets Spanish metadata, a self-referencing canonical and Spanish breadcrumbs', () => {
+      renderWithProviders(<ServicesPage />, { path: '/es/services', locale: 'es-MX' });
+      const seo = getHeadSeo();
+      expect(seo.title).toBe(
+        'Nuestros Servicios | Impuestos, Inmigración y Traducciones | Larios Income Tax',
+      );
+      expect(seo.description).toContain('traducciones certificadas');
+      expect(seo.keywords).toContain('servicios de inmigración');
+      expect(seo.canonical).toBe(`${SITE}/es/services`);
+      expect(seo.ogUrl).toBe(`${SITE}/es/services`);
+      expect(seo.ogLocale).toBe('es_MX');
+      expect(seo.alternates).toEqual(ALTERNATES);
+      expect(seo.breadcrumbs).toEqual([
+        { name: 'Inicio', url: `${SITE}/es/` },
+        { name: 'Servicios', url: `${SITE}/es/services` },
+      ]);
+    });
   });
 });

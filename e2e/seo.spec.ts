@@ -1,7 +1,12 @@
 import { test, expect } from '@playwright/test';
-import { ALL_PATHS } from './routes';
+import { ALL_PATHS, ENGLISH_PATHS, SPANISH_PATHS } from './routes';
 
 const SITE = 'https://lariosincometax.com';
+
+interface JsonLdNode {
+  '@type': string;
+  itemListElement?: { item: string }[];
+}
 
 test.describe('SEO', () => {
   for (const path of ALL_PATHS) {
@@ -33,9 +38,44 @@ test.describe('SEO', () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}/contact`);
   });
 
-  test('the Spanish contact page has Spanish metadata', async ({ page }) => {
-    await page.goto('/es/contact');
-    await expect(page).toHaveTitle(/Contáctenos Tijuana/);
-    await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'es_MX');
+  for (const path of ENGLISH_PATHS) {
+    test(`${path} is canonical for itself in English`, async ({ page }) => {
+      const url = `${SITE}${path}`;
+      await page.goto(path);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
+      await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US');
+    });
+  }
+
+  for (const path of SPANISH_PATHS) {
+    test(`${path} is canonical for itself in Spanish`, async ({ page }) => {
+      const url = `${SITE}${path}`;
+      await page.goto(path);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
+      await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'es_MX');
+
+      const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+      const graph: JsonLdNode[] = JSON.parse(jsonLd ?? '')['@graph'];
+      const breadcrumbs = graph
+        .filter(node => node['@type'] === 'BreadcrumbList')
+        .flatMap(node => node.itemListElement ?? []);
+      for (const crumb of breadcrumbs) {
+        expect(crumb.item).toMatch(new RegExp(`^${SITE}/es/`));
+      }
+    });
+  }
+
+  test('Spanish pages have Spanish titles', async ({ page }) => {
+    for (const [path, title] of [
+      ['/es/', /Larios Income Tax e Inmigración/],
+      ['/es/services', /Nuestros Servicios/],
+      ['/es/services/tax-preparation', /Preparación de Impuestos/],
+      ['/es/contact', /Contáctenos Tijuana/],
+    ] as const) {
+      await page.goto(path);
+      await expect(page).toHaveTitle(title);
+    }
   });
 });

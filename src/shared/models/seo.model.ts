@@ -9,6 +9,13 @@ export interface PageMetadata {
   alternateLocales?: AlternateLocale[];
 }
 
+/** A page's search text in one locale: title, meta description and keywords. */
+export interface SeoText {
+  title: string;
+  description: string;
+  keywords: string[];
+}
+
 export interface AlternateLocale {
   hreflang: string;
   href: string;

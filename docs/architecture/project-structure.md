@@ -12,7 +12,7 @@ larios-income-tax-website/
 │                            404.html, staticwebapp.config.json
 ├── scripts/                 add-noindex-header.mjs (dev deploy only)
 ├── src/
-│   ├── core/seo/            SEO helpers (seo.ts) and the usePageSeo() hook
+│   ├── core/seo/            SEO helpers (seo.ts), localized URLs and the usePageSeo() hook
 │   ├── features/
 │   │   ├── home/            HomePage; Hero, ServicesOverview, ContactSection
 │   │   ├── services/        ServicesPage, ServiceDetailPage

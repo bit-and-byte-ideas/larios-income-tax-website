@@ -1,5 +1,11 @@
 import { useMemo } from 'react';
+import {
+  getAlternateLocales,
+  getLocalizedUrl,
+  getOgLocale,
+} from '../../../core/seo/localized-urls';
 import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
+import { translate } from '../../../i18n/translate';
 import {
   getBreadcrumbSchema,
   getMexicoLocalBusinessSchema,
@@ -25,14 +31,11 @@ function getUnitedStatesSeo(): PageSeo {
         'San Diego tax help',
         'bilingual tax services',
       ],
-      url: `${SITE_URL}/contact`,
+      url: getLocalizedUrl('/contact', 'en-US'),
       image: `${SITE_URL}/assets/images/og-image.jpg`,
       type: 'website',
-      locale: 'en_US',
-      alternateLocales: [
-        { hreflang: 'en-US', href: `${SITE_URL}/contact` },
-        { hreflang: 'es-MX', href: `${SITE_URL}/es/contact` },
-      ],
+      locale: getOgLocale('en-US'),
+      alternateLocales: getAlternateLocales('/contact'),
     },
     geo: {
       region: 'US-CA',
@@ -43,8 +46,8 @@ function getUnitedStatesSeo(): PageSeo {
     structuredData: [
       getUSLocalBusinessSchema(),
       getBreadcrumbSchema([
-        { name: 'Home', url: `${SITE_URL}/` },
-        { name: 'Contact', url: `${SITE_URL}/contact` },
+        { name: translate('en-US', 'nav.home'), url: getLocalizedUrl('/', 'en-US') },
+        { name: translate('en-US', 'nav.contact'), url: getLocalizedUrl('/contact', 'en-US') },
       ]),
     ],
   };
@@ -63,14 +66,11 @@ function getMexicoSeo(): PageSeo {
         'oficina de impuestos Tijuana',
         'ayuda con impuestos bilingüe',
       ],
-      url: `${SITE_URL}/es/contact`,
+      url: getLocalizedUrl('/contact', 'es-MX'),
       image: `${SITE_URL}/assets/images/og-image.jpg`,
       type: 'website',
-      locale: 'es_MX',
-      alternateLocales: [
-        { hreflang: 'en-US', href: `${SITE_URL}/contact` },
-        { hreflang: 'es-MX', href: `${SITE_URL}/es/contact` },
-      ],
+      locale: getOgLocale('es-MX'),
+      alternateLocales: getAlternateLocales('/contact'),
     },
     geo: {
       region: 'MX-BC',
@@ -81,8 +81,8 @@ function getMexicoSeo(): PageSeo {
     structuredData: [
       getMexicoLocalBusinessSchema(),
       getBreadcrumbSchema([
-        { name: 'Home', url: `${SITE_URL}/es/` },
-        { name: 'Contacto', url: `${SITE_URL}/es/contact` },
+        { name: translate('es-MX', 'nav.home'), url: getLocalizedUrl('/', 'es-MX') },
+        { name: translate('es-MX', 'nav.contact'), url: getLocalizedUrl('/contact', 'es-MX') },
       ]),
     ],
   };

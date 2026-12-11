@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants';
+import { getHeadSeo, resetHead } from '../../../test/head';
 import { renderWithProviders } from '../../../test/render';
 import { getLocationData, getSafeMapSrc } from '../location-data';
 import { ContactPage } from './ContactPage';
@@ -120,6 +121,43 @@ describe('ContactPage', () => {
       expect(callButton.href).toContain(
         'tel:' + digits(BUSINESS_INFO.locations.mexico.contact.phone),
       );
+    });
+  });
+
+  describe('SEO', () => {
+    const SITE = 'https://lariosincometax.com';
+    const ALTERNATES = [
+      { hreflang: 'en-US', href: `${SITE}/contact` },
+      { hreflang: 'es-MX', href: `${SITE}/es/contact` },
+    ];
+
+    afterEach(resetHead);
+
+    it('sets English metadata, canonical and breadcrumbs', () => {
+      renderWithProviders(<ContactPage />, { path: '/contact' });
+      const seo = getHeadSeo();
+      expect(seo.title).toBe('Contact Us San Diego | Larios Income Tax & Immigration Office');
+      expect(seo.canonical).toBe(`${SITE}/contact`);
+      expect(seo.ogLocale).toBe('en_US');
+      expect(seo.alternates).toEqual(ALTERNATES);
+      expect(seo.breadcrumbs).toEqual([
+        { name: 'Home', url: `${SITE}/` },
+        { name: 'Contact', url: `${SITE}/contact` },
+      ]);
+    });
+
+    it('sets Spanish metadata, a self-referencing canonical and Spanish breadcrumbs', () => {
+      renderWithProviders(<ContactPage />, { path: '/es/contact', locale: 'es-MX' });
+      const seo = getHeadSeo();
+      expect(seo.title).toBe('Contáctenos Tijuana | Oficina Larios Income Tax e Inmigración');
+      expect(seo.canonical).toBe(`${SITE}/es/contact`);
+      expect(seo.ogUrl).toBe(`${SITE}/es/contact`);
+      expect(seo.ogLocale).toBe('es_MX');
+      expect(seo.alternates).toEqual(ALTERNATES);
+      expect(seo.breadcrumbs).toEqual([
+        { name: 'Inicio', url: `${SITE}/es/` },
+        { name: 'Contacto', url: `${SITE}/es/contact` },
+      ]);
     });
   });
 

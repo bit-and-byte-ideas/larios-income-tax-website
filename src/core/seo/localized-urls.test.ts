@@ -1,0 +1,26 @@
+import { describe, expect, it } from 'vitest';
+import { getAlternateLocales, getLocalizedUrl, getOgLocale } from './localized-urls';
+
+describe('localized SEO URLs', () => {
+  it.each([
+    ['/', 'en-US', 'https://lariosincometax.com/'],
+    ['/', 'es-MX', 'https://lariosincometax.com/es/'],
+    ['/services', 'en-US', 'https://lariosincometax.com/services'],
+    ['/services', 'es-MX', 'https://lariosincometax.com/es/services'],
+    ['/services/itins', 'es-MX', 'https://lariosincometax.com/es/services/itins'],
+  ] as const)('getLocalizedUrl(%s, %s) is %s', (path, locale, url) => {
+    expect(getLocalizedUrl(path, locale)).toBe(url);
+  });
+
+  it('lists an alternate for each locale', () => {
+    expect(getAlternateLocales('/contact')).toEqual([
+      { hreflang: 'en-US', href: 'https://lariosincometax.com/contact' },
+      { hreflang: 'es-MX', href: 'https://lariosincometax.com/es/contact' },
+    ]);
+  });
+
+  it('converts locales to the Open Graph form', () => {
+    expect(getOgLocale('en-US')).toBe('en_US');
+    expect(getOgLocale('es-MX')).toBe('es_MX');
+  });
+});

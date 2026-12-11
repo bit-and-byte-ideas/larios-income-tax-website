@@ -64,13 +64,13 @@ Most services use their own image. Services without one use the logo placeholder
 
 ## SEO Metadata
 
-Each service detail page has its own `<title>` and description, from the `SERVICE_METADATA` record in
-`src/features/services/pages/ServiceDetailPage.tsx`. A service without an entry uses its title and its localized
-description.
+Each service detail page has its own `<title>`, description and keywords in each language, from the
+`SERVICE_METADATA` record in `src/features/services/pages/ServiceDetailPage.tsx`. The record is typed
+`Record<ServiceId, Record<Locale, SeoText>>`, so a service without English and Spanish SEO text fails
+`pnpm typecheck`.
 
-!!! warning
-    `SERVICE_METADATA` is English only, and every service page sets `og:locale` to `en_US`. Spanish service pages
-    therefore show English titles and descriptions to search engines. Localizing this record is a known gap.
+The Spanish page (`/es/services/<id>`) has Spanish metadata, `og:locale` `es_MX`, its own URL as the canonical, and
+breadcrumb JSON-LD with `/es/` URLs. See [SEO](seo.md) for the details.
 
 ## Online Booking
 

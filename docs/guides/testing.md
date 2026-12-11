@@ -35,6 +35,10 @@ it('shows the ITINs service at its detail URL', () => {
 });
 ```
 
+`src/test/head.ts` reads back the SEO tags a page wrote: `getHeadSeo()` returns the title, description, keywords,
+canonical URL, `og:url`, `og:locale`, hreflang alternates and breadcrumbs. Call `resetHead()` in `afterEach`, because
+the tags stay in `document.head` between tests.
+
 ## End-to-End Tests
 
 End-to-end specs live in `e2e/` and are not run by `pnpm test`.
