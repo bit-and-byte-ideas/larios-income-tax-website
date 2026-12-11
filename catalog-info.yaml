@@ -2,13 +2,14 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: larios-income-tax-website
-  description: Angular-based web application for Larios Income Tax services
+  description: React + Vite website for Larios Income Tax services
   annotations:
     backstage.io/techdocs-ref: dir:.
     github.com/project-slug: bit-and-byte-ideas/larios-income-tax-website
   tags:
-    - angular
+    - react
     - typescript
+    - vite
     - website
     - tax-services
   links:

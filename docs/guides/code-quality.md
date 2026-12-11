@@ -1,365 +1,85 @@
 # Code Quality
 
-## Overview
+Quality checks run in three places: the pre-commit hooks on each commit, the CI workflow on each push and pull request,
+and by hand while you work. All of them call the scripts in `package.json`.
 
-This project enforces high code quality standards through automated tooling and pre-commit hooks.
+## Checks
 
-## Tools
+| Command          | What it does                                                                                          |
+| ---------------- | ----------------------------------------------------------------------------------------------------- |
+| `pnpm lint`      | ESLint with the flat config in `eslint.config.js` across the repository                               |
+| `pnpm typecheck` | `tsc -b` over the project references (`tsconfig.app.json`, `tsconfig.node.json`, `tsconfig.e2e.json`) |
+| `pnpm test`      | Vitest unit tests, once                                                                               |
+| `pnpm build`     | `tsc -b`, then the Vite production build                                                              |
 
-### Prettier
+ESLint uses `@eslint/js` recommended, `typescript-eslint` recommended, `eslint-plugin-react-hooks` and the
+`eslint-plugin-react-refresh` Vite preset. Rules are not type-aware.
 
-**Purpose:** Automatic code formatting
+## TypeScript Rules
 
-**Files Formatted:**
+The TypeScript configuration is strict in ways that matter day to day:
 
-- TypeScript (`.ts`, `.tsx`)
-- JavaScript (`.js`, `.jsx`)
-- CSS (`.css`, `.scss`)
-- HTML (`.html`)
-- JSON (`.json`)
-- YAML (`.yaml`, `.yml`)
-- Markdown (`.md`)
+- `verbatimModuleSyntax`: type-only imports must use `import type`.
+- `noUnusedLocals` and `noUnusedParameters`: unused symbols fail the build.
+- `erasableSyntaxOnly`: no `enum`, `namespace` or parameter properties. Use plain unions and objects.
 
-**Configuration:** `.prettierrc.json`
+## Commit Messages
 
-**Key Rules:**
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/). `commitlint` checks them with
+`@commitlint/config-conventional`:
 
-- Single quotes (except JSON)
-- 100 character line width
-- 2 space indentation
-- Semicolons required
-- LF line endings
-- ES5 trailing commas
+```text
+feat: add the ITIN service to the catalog
+fix(contact): keep the Mexico office on the Spanish page
+chore: update dependencies
+```
 
-**Commands:**
+## Pre-commit Hooks
+
+The hooks are defined in `.pre-commit-config.yaml`. Install them once after cloning:
 
 ```bash
-npm run format           # Format all files
-npm run format:check     # Check formatting
+pre-commit install --hook-type pre-commit --hook-type commit-msg
 ```
 
-### markdownlint
+| Stage        | Runs                                                                            |
+| ------------ | ------------------------------------------------------------------------------- |
+| `commit-msg` | `commitlint`, which validates the message                                       |
+| `pre-commit` | `eslint --fix` on staged JS and TS files, then `pnpm typecheck` and `pnpm test` |
 
-**Purpose:** Markdown linting and consistency
+Lint is the one check that differs between the hooks and CI. The hook fixes staged files, and CI runs `pnpm lint` on the
+whole repository as the backstop. Both use the same ESLint config, so anything the hook fixes passes CI.
 
-**Configuration:** `.markdownlint.json`
+!!! warning
+    Do not bypass the hooks with `--no-verify`. The repository's Claude Code hook blocks that flag. Fix the failure the
+    hook reports instead.
 
-**Key Rules:**
+## Type-Aware Lint Rules
 
-- ATX-style headers (`#` instead of underline)
-- Dash-style lists (`-` instead of `*` or `+`)
-- 120 character line length
-- Fenced code blocks with language
-- Blank lines around headings/lists/code
+ESLint rules are not type-aware by default. To turn them on, replace `tseslint.configs.recommended` with
+`tseslint.configs.recommendedTypeChecked` (or `strictTypeChecked`) in `eslint.config.js` and point the parser at the
+TypeScript projects:
 
-**Commands:**
-
-```bash
-npm run lint:md          # Check markdown
-npm run lint:md:fix      # Fix markdown issues
+```js
+languageOptions: {
+  parserOptions: {
+    project: ['./tsconfig.node.json', './tsconfig.app.json', './tsconfig.e2e.json'],
+    tsconfigRootDir: import.meta.dirname,
+  },
+},
 ```
 
-**Common Violations:**
+## React Compiler
 
-- MD013: Line too long
-- MD040: Missing code block language
-- MD029: Ordered list numbering (use 1/1/1 style)
-- MD022: Missing blank lines around headings
-- MD032: Missing blank lines around lists
+The React Compiler is not enabled, because it slows down development and builds. To add it, follow the
+[React Compiler installation guide](https://react.dev/learn/react-compiler/installation).
 
-See [Markdown Style Guide](../markdown-style-guide.md) for details.
+## Markdown
 
-### TypeScript
+The Markdown in `docs/` is checked by `markdownlint-cli2` in the TechDocs workflow, not by a hook. Rules are in
+`.markdownlint.json`. See [Markdown Style Guide](../markdown-style-guide.md).
 
-**Purpose:** Static type checking and code analysis
+## Next Steps
 
-**Configuration:** `tsconfig.json`
-
-**Features:**
-
-- Strict mode enabled
-- Null checks enforced
-- No implicit any
-- Strict property initialization
-
-**Commands:**
-
-```bash
-ng build     # Compiles and checks types
-ng lint      # Runs linter (when configured)
-```
-
-### Pre-commit Hooks
-
-**Purpose:** Automatic code quality checks before commit
-
-**Framework:** pre-commit (Python-based)
-
-**Configuration:** `.pre-commit-config.yaml`
-
-**Hooks Enabled:**
-
-1. **Prettier** - Auto-formats code
-1. **markdownlint** - Fixes markdown issues
-1. **Trailing whitespace** - Removes trailing spaces
-1. **End of file** - Ensures newline at EOF
-1. **YAML syntax** - Validates YAML files
-1. **JSON syntax** - Validates JSON files
-1. **Merge conflicts** - Detects conflict markers
-1. **Line endings** - Enforces LF endings
-1. **Large files** - Prevents commits > 1MB
-
-**Installation:**
-
-```bash
-pre-commit install
-```
-
-**Commands:**
-
-```bash
-pre-commit run --all-files    # Run on all files
-pre-commit autoupdate         # Update hooks
-```
-
-**Bypass (Not Recommended):**
-
-```bash
-git commit --no-verify -m "message"
-```
-
-See [Pre-commit Setup](pre-commit.md) for detailed documentation.
-
-## Code Standards
-
-### TypeScript Style
-
-**Naming Conventions:**
-
-- Classes: PascalCase (`UserService`)
-- Interfaces: PascalCase with I prefix (`IUser`)
-- Variables: camelCase (`userName`)
-- Constants: UPPER_SNAKE_CASE (`API_URL`)
-- Files: kebab-case (`user-service.ts`)
-
-**Best Practices:**
-
-- Use `const` and `let`, avoid `var`
-- Prefer arrow functions
-- Use async/await over promises
-- Type everything explicitly
-- Avoid `any` type
-
-### Angular Style Guide
-
-Follow the [Angular Style Guide](https://angular.dev/style-guide):
-
-- One component per file
-- Use barrel exports
-- Lazy load feature modules
-- Use OnPush change detection
-- Unsubscribe from observables
-
-### Component Structure
-
-```typescript
-@Component({
-  selector: 'app-feature-name',
-  templateUrl: './feature-name.component.html',
-  styleUrls: ['./feature-name.component.css'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-})
-export class FeatureNameComponent implements OnInit, OnDestroy {
-  // Public properties
-  public title: string = 'Feature';
-
-  // Private properties
-  private subscription = new Subscription();
-
-  constructor(private service: FeatureService) {}
-
-  ngOnInit(): void {
-    // Initialization logic
-  }
-
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
-  }
-
-  // Public methods
-  public handleClick(): void {
-    // Event handling
-  }
-
-  // Private methods
-  private loadData(): void {
-    // Data loading
-  }
-}
-```
-
-### Service Structure
-
-```typescript
-@Injectable({
-  providedIn: 'root',
-})
-export class FeatureService {
-  private apiUrl = environment.apiUrl;
-
-  constructor(private http: HttpClient) {}
-
-  public getData(): Observable<Data> {
-    return this.http.get<Data>(`${this.apiUrl}/data`);
-  }
-}
-```
-
-## Testing Standards
-
-### Unit Tests
-
-**Framework:** Vitest
-
-**Coverage Target:** 80%+
-
-**Best Practices:**
-
-- Test public API only
-- Use descriptive test names
-- Follow AAA pattern (Arrange, Act, Assert)
-- Mock external dependencies
-- Test edge cases
-
-**Example:**
-
-```typescript
-describe('FeatureService', () => {
-  let service: FeatureService;
-
-  beforeEach(() => {
-    service = new FeatureService();
-  });
-
-  it('should return data', () => {
-    // Arrange
-    const expected = { id: 1, name: 'Test' };
-
-    // Act
-    const result = service.getData();
-
-    // Assert
-    expect(result).toEqual(expected);
-  });
-});
-```
-
-**Commands:**
-
-```bash
-ng test                                    # Run all tests
-ng test --include='**/service.spec.ts'    # Run specific test
-```
-
-## Security Checks
-
-### Preventing Common Vulnerabilities
-
-**XSS (Cross-Site Scripting):**
-
-- Angular sanitizes templates automatically
-- Avoid `bypassSecurityTrust*` unless necessary
-- Sanitize user input
-
-**CSRF (Cross-Site Request Forgery):**
-
-- Implement CSRF tokens in API
-- Use HTTP interceptor for token management
-
-**Injection Attacks:**
-
-- Never concatenate user input in queries
-- Use parameterized queries
-- Validate all inputs
-
-**Dependency Vulnerabilities:**
-
-```bash
-npm audit                # Check for vulnerabilities
-npm audit fix            # Fix vulnerabilities
-```
-
-## Performance Guidelines
-
-### Bundle Size
-
-**Budgets** (configured in `angular.json`):
-
-- Initial bundle: 500kB warning, 1MB error
-- Component styles: 4kB warning, 8kB error
-
-**Optimization:**
-
-- Lazy load feature modules
-- Use production build (`ng build`)
-- Enable AOT compilation
-- Tree shake unused code
-
-### Runtime Performance
-
-- Use OnPush change detection
-- Implement trackBy in ngFor
-- Avoid function calls in templates
-- Use async pipe for observables
-- Optimize images and assets
-
-## Continuous Integration
-
-### Pre-commit Stage
-
-- Prettier formatting
-- Markdown linting
-- Syntax validation
-- Large file check
-
-### Build Stage
-
-- TypeScript compilation
-- Unit tests
-- Bundle size check
-- Production build
-
-### Deployment Stage
-
-- Application deployment to Azure Static Web Apps
-- Deployment verification
-
-## Code Review Guidelines
-
-### Checklist
-
-- [ ] Code follows Angular style guide
-- [ ] Types are explicit (no `any`)
-- [ ] Tests are included
-- [ ] Documentation is updated
-- [ ] No console.log statements
-- [ ] Error handling is implemented
-- [ ] Code is formatted (Prettier)
-- [ ] Commits follow convention
-
-### Review Focus
-
-1. **Architecture** - Does it fit the pattern?
-1. **Security** - Any vulnerabilities?
-1. **Performance** - Any bottlenecks?
-1. **Testability** - Can it be tested?
-1. **Maintainability** - Is it readable?
-
-## Resources
-
-- [Angular Style Guide](https://angular.dev/style-guide)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
-- [Prettier Documentation](https://prettier.io/docs/en/)
-- [markdownlint Rules](https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md)
-- [Markdown Style Guide](../markdown-style-guide.md)
-- [Pre-commit Setup](pre-commit.md)
+- [Testing](testing.md): unit and end-to-end test details
+- [CI and Deployment](ci-cd.md): what the workflows run

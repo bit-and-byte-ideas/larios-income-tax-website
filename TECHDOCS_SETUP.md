@@ -1,392 +1,123 @@
 # TechDocs Setup
 
-## Overview
+This repository publishes its documentation as a Backstage TechDocs site. TechDocs builds the Markdown in `docs/` with
+MkDocs, and `catalog-info.yaml` registers the site in the Backstage catalog. The pages themselves are indexed in
+[`docs/index.md`](docs/index.md).
 
-This project uses Backstage TechDocs for technical documentation. TechDocs is built on MkDocs and
-integrates seamlessly with the Backstage developer portal.
-
-## Files Structure
+## File Layout
 
 ```text
 .
-├── mkdocs.yml              # TechDocs configuration
-├── catalog-info.yaml       # Backstage catalog metadata
-└── docs/                   # Documentation content
-    ├── index.md            # Documentation home
-    ├── setup-guide.md
-    ├── architecture.md
-    ├── code-quality.md
-    ├── production-build.md
-    ├── azure-deployment-setup.md
-    ├── environment-config.md
-    ├── project-info.md
-    ├── project-structure.md
-    ├── markdown-style-guide.md
-    └── pre-commit-setup.md
+├── mkdocs.yml                  # MkDocs site config: nav, theme, extensions, TechDocs plugin
+├── catalog-info.yaml           # Backstage component (techdocs-ref: dir:.)
+├── TECHDOCS_SETUP.md           # This file
+└── docs/
+    ├── .pages                  # Placeholder for awesome-pages ordering (not used by TechDocs)
+    ├── index.md                # Documentation home
+    ├── project-info.md         # Business and project background
+    ├── markdown-style-guide.md # Markdown rules enforced by markdownlint
+    ├── getting-started/
+    │   ├── index.md            # Prerequisites and quick start
+    │   ├── development.md      # Dev server, checks, adding a page
+    │   └── environment.md      # Build-time variables and the site URL
+    ├── architecture/
+    │   ├── index.md            # Component tree and key decisions
+    │   ├── project-structure.md
+    │   └── i18n.md             # Locales, message catalogs, hooks
+    ├── features/
+    │   ├── index.md            # Pages and shared behavior
+    │   ├── services.md         # Services catalog
+    │   ├── contact.md          # Contact page and office selection
+    │   ├── seo.md              # Head metadata, hreflang, structured data
+    │   └── themes.md           # Design tokens and palettes
+    ├── guides/
+    │   ├── adding-services.md
+    │   ├── adding-translations.md
+    │   ├── testing.md
+    │   ├── code-quality.md
+    │   ├── ci-cd.md            # Workflows and environments
+    │   └── azure-deployment.md
+    └── reference/
+        ├── commands.md
+        └── azure-config.md     # staticwebapp.config.json: routing, headers, CSP
 ```
 
-## Configuration Files
+When you add, rename or remove a page, update `mkdocs.yml` (`nav`) and the list in `docs/index.md` in the same change.
+
+## Configuration
 
 ### mkdocs.yml
 
-Main TechDocs configuration file defining:
-
-- Site metadata
-- Navigation structure
-- Theme settings (Material theme)
-- Markdown extensions
-- Plugins (techdocs-core)
+- `nav` defines the sidebar order. Every page under `docs/` should appear here.
+- `theme` uses Material for MkDocs with the brown and amber palette.
+- `markdown_extensions` enables admonitions (`!!! note`), code highlighting, tabs and tables.
+- `plugins` enables `search` and `techdocs-core`.
+- `extra.project` holds the name, type, framework and deployment shown in the TechDocs metadata.
 
 ### catalog-info.yaml
 
-Backstage catalog metadata defining:
+- `metadata.annotations["backstage.io/techdocs-ref"]` is `dir:.`, so Backstage builds the docs from this repository.
+- `metadata.description`, `metadata.tags` and `spec` describe the component in the catalog.
 
-- Component information
-- Ownership
-- Dependencies
-- Links to related resources
-- TechDocs reference (`backstage.io/techdocs-ref: dir:.`)
+## Local Preview
 
-## Local Development
-
-### Prerequisites
+Use Python 3.11 or later:
 
 ```bash
-# Python 3.9 or higher
-python3 --version
-
-# pip package manager
-pip3 --version
-```
-
-### Install MkDocs
-
-```bash
-# Install MkDocs with TechDocs core
+python3 -m venv .venv               # .venv/ is git-ignored
+source .venv/bin/activate
 pip install mkdocs-techdocs-core
+mkdocs serve                        # http://localhost:8000
 ```
 
-### Serve Documentation Locally
+Build once and fail on any warning, the same way CI does:
 
 ```bash
-# From project root
-mkdocs serve
-
-# Open browser
-open http://localhost:8000
+mkdocs build --strict               # writes site/, which is git-ignored
 ```
 
-### Build Documentation
+## Checks in CI
+
+The `techdocs.yml` workflow runs when `docs/**`, `mkdocs.yml` or `catalog-info.yaml` change:
+
+1. Parses `mkdocs.yml` and `catalog-info.yaml` as YAML.
+2. Runs `mkdocs build --strict`.
+3. Checks that every relative Markdown link in `docs/` points to an existing file. Anchors are not checked.
+4. Runs `markdownlint-cli2 "docs/**/*.md"` with `.markdownlint.json`.
+
+Run the markdown check locally with:
 
 ```bash
-# Build static site
-mkdocs build
-
-# Output in site/ directory
-ls site/
+npx --yes markdownlint-cli2 "docs/**/*.md" README.md TECHDOCS_SETUP.md
 ```
 
-## Backstage Integration
+!!! note
+    Links from `docs/` to files outside `docs/` (the README, `CLAUDE.md`, source files) must use full GitHub URLs. MkDocs
+    in strict mode resolves only the files inside `docs/`.
 
-### Register Component
+## Backstage Registration
 
-1. **In Backstage UI:**
-   - Navigate to "Create Component"
-   - Choose "Register Existing Component"
-   - Enter repository URL with `/catalog-info.yaml`
-
-1. **Or via API:**
-
-   ```bash
-   curl -X POST https://backstage.example.com/api/catalog/locations \
-     -H "Content-Type: application/json" \
-     -d '{
-       "type": "url",
-       "target": "https://github.com/bit-and-byte-ideas/larios-income-tax-website/blob/main/catalog-info.yaml"
-     }'
-   ```
-
-### View Documentation
-
-Once registered, documentation is available at:
+Register the component in Backstage by giving the catalog the URL of `catalog-info.yaml` on the `main` branch (use the
+register-existing-component option in the Backstage UI, or your catalog's location import):
 
 ```text
-https://backstage.example.com/docs/default/component/larios-income-tax-website
+https://github.com/bit-and-byte-ideas/larios-income-tax-website/blob/main/catalog-info.yaml
 ```
 
-## TechDocs Features
-
-### Navigation
-
-Defined in `mkdocs.yml` under `nav:` section:
-
-```yaml
-nav:
-  - Home: index.md
-  - Getting Started:
-      - Setup Guide: setup-guide.md
-      - Environment Configuration: environment-config.md
-```
-
-### Search
-
-Built-in search functionality powered by MkDocs search plugin.
-
-### Code Highlighting
-
-Syntax highlighting for code blocks:
-
-````markdown
-```typescript
-const greeting = 'Hello TechDocs!';
-```
-````
-
-### Admonitions
-
-Info boxes and callouts:
-
-```markdown
-!!! note
-This is a note admonition
-
-!!! warning
-This is a warning admonition
-
-!!! tip
-This is a tip admonition
-```
-
-### Tabs
-
-Tabbed content blocks:
-
-```markdown
-=== "TypeScript"
-`typescript
-    const x: number = 42;
-    `
-
-=== "JavaScript"
-`javascript
-    const x = 42;
-    `
-```
-
-### Tables
-
-Markdown tables with alignment:
-
-```markdown
-| Column 1 | Column 2 | Column 3 |
-| -------- | -------- | -------- |
-| Value 1  | Value 2  | Value 3  |
-```
-
-## Customization
-
-### Theme Configuration
-
-Customize theme in `mkdocs.yml`:
-
-```yaml
-theme:
-  name: material
-  palette:
-    primary: brown # Match business colors
-    accent: amber
-  features:
-    - navigation.tabs # Top-level tabs
-    - navigation.sections
-    - navigation.top # Back to top button
-    - search.suggest
-    - search.highlight
-    - content.code.copy # Copy code button
-```
-
-### Markdown Extensions
-
-Enable additional markdown features:
-
-```yaml
-markdown_extensions:
-  - admonition # Info boxes
-  - codehilite # Syntax highlighting
-  - pymdownx.highlight # Enhanced highlighting
-  - pymdownx.superfences # Nested code blocks
-  - pymdownx.tabbed # Tabbed content
-  - pymdownx.details # Collapsible sections
-  - toc: # Table of contents
-      permalink: true
-  - tables # Tables support
-  - attr_list # Attribute lists
-  - md_in_html # Markdown in HTML
-```
-
-## CI/CD Integration
-
-### GitHub Actions Example
-
-```yaml
-name: Publish TechDocs
-
-on:
-  push:
-    branches: [main]
-    paths:
-      - 'docs/**'
-      - 'mkdocs.yml'
-
-jobs:
-  publish-techdocs:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-
-      - name: Setup Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.9'
-
-      - name: Install dependencies
-        run: pip install mkdocs-techdocs-core
-
-      - name: Generate docs
-        run: techdocs-cli generate --no-docker
-
-      - name: Publish docs
-        run: techdocs-cli publish --publisher-type awsS3 \
-          --storage-name ${{ secrets.TECHDOCS_S3_BUCKET }}
-```
-
-### Manual Publish
-
-```bash
-# Install TechDocs CLI
-npm install -g @techdocs/cli
-
-# Generate documentation
-techdocs-cli generate --no-docker
-
-# Publish to configured storage
-techdocs-cli publish --publisher-type local
-```
-
-## Best Practices
-
-### Documentation Structure
-
-1. **index.md** - Clear overview and navigation
-1. **Topic-based organization** - Group related docs
-1. **Progressive disclosure** - Start simple, add detail
-1. **Consistent formatting** - Follow markdown style guide
-
-### Writing Guidelines
-
-1. **Clear headings** - Descriptive section titles
-1. **Code examples** - Include working samples
-1. **Screenshots** - Visual aids where helpful
-1. **Links** - Cross-reference related docs
-1. **Keep current** - Update with code changes
-
-### Maintenance
-
-1. **Regular reviews** - Quarterly documentation audit
-1. **Version alignment** - Docs match code version
-1. **Link checking** - Verify no broken links
-1. **User feedback** - Incorporate suggestions
+Once the component is registered, its documentation is available from the component's **Docs** tab. The TechDocs
+annotation (`backstage.io/techdocs-ref: dir:.`) tells the builder to read the site from this repository.
 
 ## Troubleshooting
 
-### MkDocs Build Fails
-
-**Issue:** Build errors
-
-**Solutions:**
-
-```bash
-# Verify configuration
-mkdocs build --verbose
-
-# Check YAML syntax
-python -c "import yaml; yaml.safe_load(open('mkdocs.yml'))"
-
-# Validate markdown
-npm run lint:md
-```
-
-### Documentation Not Showing in Backstage
-
-**Issue:** Docs not appearing in portal
-
-**Solutions:**
-
-1. Verify `catalog-info.yaml` annotation:
-
-   ```yaml
-   annotations:
-     backstage.io/techdocs-ref: dir:.
-   ```
-
-1. Check component is registered
-1. Verify TechDocs builder is configured
-1. Check Backstage logs for errors
-
-### Navigation Not Working
-
-**Issue:** Links or navigation broken
-
-**Solutions:**
-
-1. Check file paths in `mkdocs.yml`
-1. Verify markdown files exist
-1. Use relative links (not absolute)
-1. Test locally with `mkdocs serve`
-
-### Images Not Loading
-
-**Issue:** Images not displaying
-
-**Solutions:**
-
-1. Place images in `docs/` directory
-1. Use relative paths: `![Alt](./images/screenshot.png)`
-1. Verify image files are committed
-1. Check file extensions (case-sensitive)
-
-## Migration from Existing Docs
-
-### From README-based Docs
-
-1. Copy existing markdown files to `docs/`
-1. Create `index.md` as main page
-1. Define navigation in `mkdocs.yml`
-1. Update internal links
-1. Test locally
-1. Update main README with TechDocs links
-
-### From Wiki
-
-1. Export wiki pages as markdown
-1. Organize in `docs/` directory
-1. Convert wiki syntax to standard markdown
-1. Update cross-references
-1. Configure navigation
+- **`mkdocs build --strict` fails on a nav warning.** A page is listed in `nav` but does not exist, or a page exists
+  but is missing from `nav`. Fix the path in `mkdocs.yml`.
+- **A link is broken in the CI link check.** The path is relative to the file that contains the link. Check the file
+  name and the `../` depth.
+- **The page does not appear in Backstage.** Confirm the annotation in `catalog-info.yaml`, that the component is
+  registered, and that the TechDocs build for the component succeeded.
 
 ## Resources
 
-- [TechDocs Documentation](https://backstage.io/docs/features/techdocs/)
-- [MkDocs Documentation](https://www.mkdocs.org/)
-- [Material Theme](https://squidfunk.github.io/mkdocs-material/)
-- [Markdown Guide](https://www.markdownguide.org/)
-- [Backstage Catalog](https://backstage.io/docs/features/software-catalog/)
-
-## Support
-
-For TechDocs issues:
-
-1. Check Backstage documentation
-1. Review MkDocs logs
-1. Test locally first
-1. Verify configuration files
-1. Consult team documentation standards
+- [TechDocs documentation](https://backstage.io/docs/features/techdocs/)
+- [MkDocs documentation](https://www.mkdocs.org/)
+- [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)

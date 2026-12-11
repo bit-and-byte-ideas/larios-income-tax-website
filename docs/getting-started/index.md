@@ -1,220 +1,43 @@
 # Getting Started
 
-Welcome to the Larios Income Tax website development guide.
-This section covers everything you need to set up the project and understand the development workflow.
+This page lists what you need installed and the shortest path to a running site. The daily workflow is in
+[Local Development](development.md).
 
 ## Prerequisites
 
-Before you begin, ensure you have:
+- **Node.js 24.** CI and the dev container both use Node 24.
+- **pnpm**, enabled through Corepack. The version is pinned by the `packageManager` field in `package.json`:
 
-- **Node.js** 20.x or higher — [Download](https://nodejs.org/)
-- **npm** 10.x or higher (included with Node.js)
-- **Git** for version control — [Download](https://git-scm.com/)
-- **A code editor** (VS Code recommended) — [Download](https://code.visualstudio.com/)
+    ```bash
+    corepack enable pnpm
+    ```
 
-## Quick Start (30 minutes)
+- **pre-commit**, for the git hooks. Install it with `brew install pre-commit` or `pipx install pre-commit`.
 
-### 1. Clone the Repository
+## Quick Start
 
 ```bash
 git clone https://github.com/bit-and-byte-ideas/larios-income-tax-website.git
 cd larios-income-tax-website
+pnpm install
+pre-commit install --hook-type pre-commit --hook-type commit-msg
+pnpm dev
 ```
 
-### 2. Install Dependencies
+Open the site in your browser:
 
-```bash
-npm install
-```
+- English: <http://localhost:5173/>
+- Spanish: <http://localhost:5173/es/>
 
-This installs all Node packages listed in `package.json`.
+!!! tip
+    The repository includes a dev container (`.devcontainer/devcontainer.json`). It enables pnpm and runs
+    `pnpm install` on creation, but you still run the `pre-commit install` command once.
 
-### 3. Start Development Server
-
-```bash
-npm start
-```
-
-This starts the Angular development server with the English locale.
-
-**Output:**
-
-```text
-✔ Compiled successfully
-✔ Building...
-Application bundle generation complete.
-
-Initial Chunk Files | Names | Raw Size | Estimated Transfer Size
-main.js             |       | 450 kB   | 120 kB
-```
-
-### 4. Open in Browser
-
-Navigate to **<http://localhost:4200>** in your browser. You should see the Larios Income Tax home page.
-
-### 5. Testing Both Locales
-
-To test the Spanish version:
-
-```bash
-# Stop the current server (Ctrl+C)
-
-# Start Spanish dev server
-npm run start:es
-# Open http://localhost:4200/es/
-```
-
-## Key Documentation
-
-**Next, read these guides in order:**
-
-1. **[Installation](./installation.md)** — Detailed setup and configuration
-2. **[Local Development](./development.md)** — Development server, testing, and workflows
-3. **[Environment Configuration](./environment.md)** — Environment variables and API keys
-
-## Project Structure Overview
-
-```text
-larios-income-tax-website/
-├── src/
-│   ├── app/
-│   │   ├── features/          # Feature modules (home, services, contact)
-│   │   ├── shared/            # Shared components, pipes, constants
-│   │   └── app.ts             # Root component
-│   ├── locale/                # Translation files (XLF format)
-│   │   ├── messages.xlf       # English source strings
-│   │   └── messages.es-MX.xlf # Spanish translations
-│   └── styles.css             # Global styles
-├── public/
-│   └── assets/                # Images, icons, etc.
-├── docs/                      # Technical documentation
-├── angular.json               # Angular configuration
-├── package.json               # Dependencies and scripts
-└── README.md                  # Project overview
-```
-
-For a detailed breakdown, see [Project Structure](../architecture/project-structure.md).
-
-## Common Development Tasks
-
-### Start Development Server (English)
-
-```bash
-npm start
-```
-
-### Test Spanish Locale
-
-```bash
-npm run start:es
-```
-
-### Run Tests
-
-```bash
-npm test
-```
-
-### Extract Translations
-
-```bash
-npm run extract-i18n
-```
-
-### Build for Production
-
-```bash
-npm run build:i18n
-```
-
-### Format Code
-
-```bash
-npm run format
-```
-
-## Understanding the Architecture
-
-The project is organized into logical layers:
-
-### Features
-
-Feature modules (`src/app/features/`) contain page components and their related logic:
-
-- **home** — Landing page
-- **services** — Services listing and detail pages
-- **contact** — Contact forms (bilingual)
-
-### Shared
-
-Reusable components, services, and utilities (`src/app/shared/`):
-
-- **components** — Header, Footer, Layout
-- **pipes** — Custom pipes (SafePipe)
-- **constants** — Services catalog, social media links
-- **models** — TypeScript interfaces
-
-### Internationalization
-
-Full bilingual support using Angular's i18n:
-
-- Mark text with `i18n` attributes or `$localize`
-- Extract strings with `npm run extract-i18n`
-- Translate to Spanish in `messages.es-MX.xlf`
-
-See [Internationalization Architecture](../architecture/i18n.md) for details.
-
-## Making Your First Change
-
-### Add a New Service
-
-The easiest way to see the system in action:
-
-1. Read [Services Catalog](../features/services.md)
-2. Follow [Adding a Service](../guides/adding-services.md)
-3. Use the Claude Code skill: `/add-business-service`
-
-### Add Translations
-
-To practice the i18n workflow:
-
-1. Read [Internationalization Architecture](../architecture/i18n.md)
-2. Follow [Adding Translations](../guides/adding-translations.md)
-3. Use the Claude Code skill: `/add-translation`
-
-## Troubleshooting
-
-### Port 4200 already in use
-
-```bash
-ng serve --port 4300
-```
-
-### Module not found errors
-
-```bash
-rm -rf node_modules package-lock.json
-npm install
-```
-
-### Build fails
-
-```bash
-npm run format
-npm run lint:md:fix
-npm test
-```
+!!! note
+    Online booking is temporarily disabled. Service pages are reachable through `/services` and `/services/:id`.
 
 ## Next Steps
 
-1. **[Installation Guide](./installation.md)** — Detailed setup
-2. **[Local Development Guide](./development.md)** — Dev server and workflows
-3. **[Project Structure](../architecture/project-structure.md)** — Understand the codebase
-4. **[Services Catalog](../features/services.md)** — Review the service listing
-
-## Additional Resources
-
-- [Angular Documentation](https://angular.dev)
-- [Angular CLI Commands](https://angular.dev/tools/cli)
-- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
-- `CLAUDE.md` in the project root — AI development guidelines
+- [Local Development](development.md): dev server, both languages and the checks to run before a commit
+- [Environment Configuration](environment.md): what the build reads and where the site URL comes from
+- [Commands](../reference/commands.md): every script in `package.json`

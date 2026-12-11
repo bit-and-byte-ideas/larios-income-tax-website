@@ -1,68 +1,48 @@
 # Larios Income Tax Website
 
-Welcome to the technical documentation for the Larios Income Tax website project.
-
-## Overview
-
-An Angular-based web application for Larios Income Tax services, migrated from the original Wix
-site at [lariosincometax.com](https://www.lariosincometax.com/).
+This site documents the bilingual (English and Spanish) website for Larios Income Tax and Immigration. It is a React 19
+single-page app built with Vite, served in both languages from one build, and deployed to Azure Static Web Apps.
 
 ## Business Information
 
-- **Business Name:** Larios Income Tax
-- **Address:** 3317 El Cajon Blvd, San Diego, CA 92104
-- **Phone:** +1 (619) 972-3350
-- **Services:** Income Tax and Immigration Services
+| Office        | Address                                                | Phone          |
+| ------------- | ------------------------------------------------------ | -------------- |
+| San Diego, CA | 3317 El Cajon Blvd, San Diego, CA 92104, United States | (619) 972-3350 |
+| Tijuana, B.C. | Av. Las Plazas No. 17101-1, Rinconada de Otay, Tijuana | (619) 949-8007 |
+
+The English site shows the San Diego office on the contact page. The Spanish site shows the Tijuana office.
 
 ## Technology Stack
 
-- **Framework:** Angular 21.0.4
-- **Language:** TypeScript
-- **Styling:** CSS
-- **Deployment:** Azure Static Web Apps
-- **Node Version:** 20 LTS
-- **Testing:** Vitest
-- **Code Quality:** Prettier, markdownlint, pre-commit hooks
+- React 19 and TypeScript 6, built with Vite 8
+- react-router 8 for client-side routing
+- Vitest with Testing Library (unit tests) and Playwright (end-to-end tests)
+- ESLint flat config, commitlint and the pre-commit framework
+- pnpm (via Corepack), Node.js 24
+- Azure Static Web Apps for hosting
 
-## Quick Links
+## Documentation Map
 
-- [Setup Guide](getting-started/installation.md) - Get started with local development
-- [Architecture](architecture/project-structure.md) - Understand the project structure
-- [Code Quality](guides/code-quality.md) - Code standards and tools
-- [Theme System](features/themes.md) - Toggle between color schemes
+- [Getting Started](getting-started/index.md): prerequisites and the quick start
+- [Local Development](getting-started/development.md): the dev server and daily checks
+- [Environment Configuration](getting-started/environment.md): build-time variables and the site URL
+- [Architecture](architecture/index.md): how the app is put together
+- [Project Structure](architecture/project-structure.md): directory layout
+- [Internationalization](architecture/i18n.md): locales, message catalogs and URLs
+- [Features](features/index.md): pages and behavior
+- [Services Catalog](features/services.md): the services list and how to change it
+- [Contact Page](features/contact.md): office selection by locale
+- [SEO](features/seo.md): page metadata, hreflang and structured data
+- [Styling and Themes](features/themes.md): design tokens and palettes
+- [Guides](guides/testing.md): testing, code quality, CI/CD, deployment and content changes
+- [Reference](reference/commands.md): every script, and the Azure Static Web Apps configuration
 
-## Project Status
+!!! note
+    The repository README is the entry point. It covers the quick start, the commands table and deployment
+    at a glance; these pages hold the details.
 
-- ✅ Angular project bootstrapped
-- ✅ Azure Static Web Apps deployment configured
-- ✅ Pre-commit hooks active
-- ✅ TechDocs documentation structured
-- ⏳ Feature modules pending implementation
+## Next Steps
 
-## Key Features
-
-### Planned Pages
-
-1. **Home Page** - Hero section with service overview
-1. **Services Page** - Income tax and immigration services
-1. **Contact Page** - Contact form and location map
-1. **About Page** - Business information and credentials
-
-### Technical Highlights
-
-- Mobile-first responsive design
-- Lazy-loaded feature modules
-- Azure Static Web Apps with global CDN
-- Automated CI/CD pipeline
-- Automated code quality checks
-- SEO optimization ready
-
-## Getting Help
-
-- Browse documentation using the navigation menu
-- Check [Setup Guide](getting-started/installation.md) for installation
-- Review [Markdown Style Guide](markdown-style-guide.md) for contributing
-
-## Version
-
-Current version: **0.0.0** (Initial Setup)
+- New to the project? Start with [Getting Started](getting-started/index.md).
+- Changing content? See [Adding a Service](guides/adding-services.md) or
+  [Adding Translations](guides/adding-translations.md).

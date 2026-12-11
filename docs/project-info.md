@@ -1,79 +1,33 @@
-# Larios Income Tax Website - Project Information
+# About This Project
 
-## Migration Source
+The Larios Income Tax website presents the business's tax preparation, immigration and translation services in English
+and Spanish.
 
-**Original Website:** <https://www.lariosincometax.com/>
-**Current Platform:** Wix Thunderbolt
-**Target Platform:** Angular + Azure Static Web Apps
+## Business
 
-## Business Information
+| Item        | Value                                                                          |
+| ----------- | ------------------------------------------------------------------------------ |
+| Name        | Larios Income Tax and Immigration                                              |
+| Offices     | San Diego, CA (United States) and Tijuana, B.C. (Mexico)                       |
+| Public site | <https://lariosincometax.com>                                                  |
+| Facebook    | <https://www.facebook.com/Larios-income-tax-and-immigration-1579801562253516/> |
+| Instagram   | <https://www.instagram.com/lariosincometaxandimmigration/>                     |
 
-- **Business Name:** Larios Income Tax
-- **Address:** 3317 El Cajon Blvd, San Diego, CA 92104
-- **Phone:** +1 (619) 972-3350
-- **Website:** <www.lariosincometax.com>
-- **Services:** Income Tax and Immigration Services
+The business details that appear on the site come from `src/shared/constants/business-info.constants.ts` and the
+services catalog. Change them there, not in the pages.
 
-## Design System
+## History
 
-### Color Palette
+The site was first a Wix website. It was then rebuilt as an Angular application, and it has since been migrated to
+React 19 with Vite, to match the company's React frontend standard. Earlier Angular documentation was removed in that
+migration. The git history still contains it.
 
-- **Primary Background:** Cream/Off-white tones
-- **Accent Colors:** Earth tones (tans, browns)
-- **Text Color:** Dark (for accessibility)
-- **Overall Theme:** Warm, natural, professional
+## Ownership and License
 
-### Typography
+- **Owner:** the Larios Income Tax team (`catalog-info.yaml`).
+- **License:** MIT. See the `LICENSE` file in the repository root.
 
-- **Primary Fonts:** Open Sans, Brandon Grotesque
-- **Style:** Clean, professional appearance
+## Next Steps
 
-## Key Features to Implement
-
-### Navigation Structure
-
-- Home page
-- Service offerings section
-- Contact information page
-- Header navigation
-- Footer navigation
-- Mobile-optimized responsive menu
-
-### Technical Requirements
-
-- Mobile-first responsive design
-- Accessibility features (keyboard navigation, focus indicators)
-- SEO optimization with structured data
-- Contact information prominently displayed
-- Modern animations and transitions
-- Grid-based layout system
-
-### Priority Pages
-
-1. **Home Page** - Welcome and overview
-2. **Services Page** - Income tax and immigration services
-3. **Contact Page** - Business contact information and location
-4. **About Page** - Business information and credentials
-
-## Implementation Notes
-
-- Use Angular best practices
-- Implement lazy loading for performance
-- Maintain warm, professional aesthetic
-- Ensure full mobile responsiveness
-- Include accessibility features (WCAG compliance)
-- Implement SEO meta tags and structured data
-- Use CSS Grid and Flexbox for layouts
-
-## Migration Checklist
-
-- [ ] Home page with hero section
-- [ ] Services section/page
-- [ ] Contact information and form
-- [ ] About section
-- [ ] Mobile responsive navigation
-- [ ] Footer with business info
-- [ ] Google Maps integration (for location)
-- [ ] SEO meta tags
-- [ ] Analytics integration
-- [ ] Performance optimization
+- [Getting Started](getting-started/index.md): run the site locally
+- [Features](features/index.md): the pages and what they show
