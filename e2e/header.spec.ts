@@ -38,7 +38,7 @@ test.describe('Header Icons', () => {
 test.describe('Language Switcher', () => {
   test('renders flag images (not emoji text)', async ({ page }) => {
     await page.goto('/');
-    const flagImages = page.locator('app-language-switcher img.flag-icon');
+    const flagImages = page.locator('.language-switcher img.flag-icon');
     await expect(flagImages).toHaveCount(2);
     // Verify each flag is an <img> with a real src, not emoji text
     for (let i = 0; i < 2; i++) {
@@ -49,14 +49,14 @@ test.describe('Language Switcher', () => {
 
   test('clicking the Spanish flag navigates to /es/', async ({ page }) => {
     await page.goto('/');
-    const spanishFlag = page.locator('app-language-switcher img[alt="Español"]');
+    const spanishFlag = page.locator('.language-switcher img[alt="Español"]');
     await spanishFlag.click();
     await expect(page).toHaveURL(/\/es\//);
   });
 
   test('clicking the English flag navigates back to /', async ({ page }) => {
     await page.goto('/es/');
-    const englishFlag = page.locator('app-language-switcher img[alt="English"]');
+    const englishFlag = page.locator('.language-switcher img[alt="English"]');
     await englishFlag.click();
     await expect(page).toHaveURL(/^https?:\/\/[^/]+\/$/);
   });

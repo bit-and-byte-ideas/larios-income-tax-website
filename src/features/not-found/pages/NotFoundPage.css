@@ -1,0 +1,15 @@
+.not-found-page {
+  background-color: var(--color-background);
+  padding: var(--spacing-xl) 0;
+  min-height: calc(100dvh - 200px);
+  text-align: center;
+}
+
+.not-found-page .not-found-heading {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  color: var(--color-primary-text);
+  margin: 0 0 var(--spacing-md) 0;
+}

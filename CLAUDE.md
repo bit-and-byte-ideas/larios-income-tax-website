@@ -2,367 +2,193 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project Overview
+## Project
 
-Frontend website for lariosincometax.com - an Angular-based web application for income tax services.
+Website for lariosincometax.com, a bilingual (English/Spanish) income tax and immigration services business with
+offices in San Diego and Tijuana. It follows the `frontend-react-template` standard.
 
-## Technology Stack
+## Stack
 
-- **Framework**: Angular
-- **Language**: TypeScript
+Vite + React 19 + TypeScript, based on the `frontend-react-template` repository (`create-vite`'s `react-ts`
+template). Routing uses `react-router`. Package manager is **pnpm** (managed via Corepack — `corepack enable pnpm`
+if missing).
 
-## Common Commands
+## Commands
 
-### Development
+- `pnpm dev` — start the Vite dev server with HMR (English at `/`, Spanish at `/es/`).
+- `pnpm build` — type-check the project (`tsc -b`) and produce a production bundle in `dist/`. The `tsc -b` step
+  is gating: type errors fail the build.
+- `pnpm lint` — run ESLint across the repo using the flat-config in `eslint.config.js`.
+- `pnpm typecheck` — `tsc -b` only (the type-check half of `build`).
+- `pnpm test` — run the Vitest unit suite once. `pnpm test:watch` for watch mode.
+- `pnpm test:e2e` — run the Playwright end-to-end suite against the built site (run `pnpm build` first).
+  `pnpm test:e2e:report` opens the last HTML report.
+- `pnpm preview` — serve the built `dist/` locally to sanity-check the production output.
 
-```bash
-npm install          # Install dependencies
-ng serve            # Start development server (default locale: en-US)
-npm run start:en    # Start development server in English
-npm run start:es    # Start development server in Spanish
-ng build            # Build for production (both locales)
-npm run build:i18n  # Build for production (both locales)
-npm run build:en    # Build English locale only
-npm run build:es    # Build Spanish locale only
-ng test             # Run unit tests
-ng test --include='**/path/to/component.spec.ts'  # Run single test file
-ng e2e              # Run end-to-end tests
-ng lint             # Run linter
-```
+These scripts are the single source of truth: the local pre-commit hooks and the CI workflow both invoke them, so a
+green commit and a green CI run can't disagree. Change behavior by editing the script in `package.json`, not by
+duplicating flags in a hook or workflow.
 
-### Internationalization (i18n)
+## Testing
 
-```bash
-npm run extract-i18n  # Extract translatable text from templates and code
-```
+Vitest with the jsdom environment and Testing Library. Config lives in `vite.config.ts` under the `test` key
+(`globals: true`, `setupFiles: ['./src/setupTests.ts']`, only `src/**/*.test.{ts,tsx}`); `src/setupTests.ts`
+registers `@testing-library/jest-dom` matchers. Co-locate tests as `*.test.ts(x)` next to the code. Test files live
+under `src/`, so `tsc -b` type-checks them, but Vite tree-shakes them out of the production bundle.
 
-### Angular CLI
+`src/test/render.tsx` has the render helpers: `renderWithProviders(ui, { path, routePath, locale })` mounts a
+component inside a `MemoryRouter` and a locale, `renderApp(path)` renders the whole app at a URL.
 
-```bash
-ng generate component <name>   # Generate new component
-ng generate service <name>     # Generate new service
-ng generate module <name>      # Generate new module
-```
+End-to-end tests live in `e2e/` and use Playwright (`playwright.config.ts`). By default they serve `dist/` with
+`vite preview` on port 4173, which sends the same security headers as production (see `vite.config.ts`), so a CSP
+violation fails the suite. Set `E2E_BASE_URL` to run them against a deployed site. Projects: `chromium`,
+`Mobile Chrome`, `Mobile Safari`. `e2e/routes.ts` lists every page in both languages; `e2e/health.spec.ts` checks
+each one for console errors, CSP violations and broken assets.
 
-## Architecture Notes
+## TypeScript layout
 
-This is a new project with minimal code. When implementing features:
+Uses TS project references — the root `tsconfig.json` is just a solution file and references three real configs:
 
-- Follow Angular best practices and style guide
-- Use Angular CLI for generating components, services, and modules
-- Organize features into modules for scalability
-- Place shared components, services, and utilities in a `shared/` directory
-- Place core services (singleton services) in a `core/` module
-- Use lazy loading for feature modules to optimize bundle size
+- `tsconfig.app.json` — covers `src/` (browser code). Bundler-mode resolution, `verbatimModuleSyntax`,
+  `noUnusedLocals`/`noUnusedParameters`, and `erasableSyntaxOnly` are all on, which means: type-only imports must
+  use `import type`, unused symbols fail the build, and TS-only syntax that can't be erased (enums, namespaces,
+  parameter properties) is rejected. Prefer plain unions/objects over `enum`.
+- `tsconfig.node.json` — covers tooling files (`vite.config.ts`).
+- `tsconfig.e2e.json` — covers `playwright.config.ts` and `e2e/` (Node types plus the DOM lib, because Playwright
+  runs some test callbacks in the browser).
 
-## Environment Configuration
+When changing TS config, edit the appropriate referenced file, not the root.
 
-Environment-specific configurations should be placed in `.env` files (excluded from version control per .gitignore).
+## ESLint
 
-## Services Management
+Flat config (`eslint.config.js`) extends `@eslint/js` recommended, `typescript-eslint` recommended,
+`eslint-plugin-react-hooks` flat recommended, and `eslint-plugin-react-refresh`'s `vite` preset. `dist` is globally
+ignored. Rules are **not** type-aware by default; if turning on `recommendedTypeChecked`, wire
+`parserOptions.project` to both tsconfigs as shown in `README.md`. `react-refresh/only-export-components` means a
+`.tsx` file exports only components: put helpers and constants in a `.ts` module.
 
-### Centralized Services System
+## React Compiler
 
-The application uses a centralized services catalog defined in
-`src/app/shared/constants/services.constants.ts`. This is the **single source of truth** for all
-business services.
+Not enabled. See `README.md` if/when adding it.
 
-> **Note**: Online booking functionality is temporarily disabled. Service detail pages are currently accessible through
-> the `/services` route. Booking functionality will be re-enabled in a future update.
-
-#### Adding a New Service
-
-To add a new service to the application:
-
-1. **Add the service to the constants file**:
-
-   ```typescript
-   // src/app/shared/constants/services.constants.ts
-   {
-     id: 'new-service-id',           // Unique identifier (kebab-case)
-     title: 'New Service Name',       // Display title
-     image: '/assets/images/new-service.avif',  // Image path
-     duration: '1 hr',                // Service duration
-     consultation: 'Free Consultation',
-     featured: true,                  // Set to true to show on home page
-     briefDescription: 'Short 1-2 sentence description for the services list page.',
-     description: 'Comprehensive, detailed description that explains the service thoroughly. This appears on the service detail page and should be 3-5 sentences.',
-   }
-   ```
-
-2. **Add the service image**:
-   - Place the image in `/public/assets/images/`
-   - Or use the placeholder: `/assets/images/larios_tax_logo_transparent.avif`
-
-3. **That's it!** The service will automatically appear on:
-   - **Services Page** (`/services`) - All services displayed in a 2-column grid (large screens) with brief descriptions
-   - **Service Detail Page** (`/services/:id`) - Full service details with elaborate description
-   - **Home Page** (`/`) - Only if `featured: true`
-
-#### User Navigation Flow
-
-Users can access service details by:
-
-1. **From Services Page** (`/services`): Click any service card to navigate to its detail page (`/services/:id`)
-
-#### Layout Features
-
-- **Services Page**: Displays 2 cards side-by-side on large screens (>1024px), single column on smaller screens
-- **Brief Descriptions**: Shown on services list page to give quick overview
-- **Detailed Descriptions**: Shown on service detail page under "About This Service" section
-
-#### Service Model
-
-Services follow this TypeScript interface:
-
-```typescript
-interface Service {
-  id: string; // Unique identifier
-  title: string; // Display title
-  image: string; // Path to image
-  duration: string; // Service duration
-  consultation: string; // Consultation info
-  featured: boolean; // Show on home page?
-  briefDescription: string; // Brief description for services list page
-  description: string; // Detailed description for service detail page
-}
-```
-
-**Description Fields:**
-
-- `briefDescription`: Short, concise description (1-2 sentences) displayed on the services list page
-- `description`: Comprehensive, detailed description displayed on the service detail page
-
-#### Helper Functions
-
-The constants file provides helper functions:
-
-- `getAllServices()` - Returns all services
-- `getFeaturedServices()` - Returns only featured services
-- `getServiceById(id)` - Returns a specific service by ID
-
-#### Future API Integration
-
-The current static array can be easily replaced with API data:
-
-```typescript
-// Future implementation example
-export async function getAllServices(): Promise<Service[]> {
-  const response = await fetch('/api/services');
-  return response.json();
-}
-```
-
-#### Current Services
-
-1. Tax Preparation (featured)
-2. Immigration Services (featured)
-3. Translations (featured)
-4. E-File & Rapid Refund
-5. Dual Citizenship
-6. U.S. Citizenship
-7. Global Entry/Sentri
-8. ITINs
-9. Tourist Visas
-
-## Internationalization (i18n) Architecture
-
-The application is fully bilingual, supporting both **English (en-US)** and **Spanish (es-MX)** using Angular's built-in
-i18n system.
-
-### Overview
-
-- **Primary Market**: United States (English)
-- **Secondary Market**: Mexico (Spanish)
-- **Default Locale**: English (en-US)
-- **URL Structure**:
-  - English: `https://lariosincometax.com/` (root)
-  - Spanish: `https://lariosincometax.com/es/` (under `/es/` path)
-
-### Locale-Aware Features
-
-#### Language Switcher
-
-The header includes a language switcher component with flag buttons:
-
-- **🇺🇸 US Flag**: Switches to English
-- **🇲🇽 Mexico Flag**: Switches to Spanish
-
-The active language is highlighted, and clicking switches the locale by navigating to the appropriate URL path.
-
-#### Contact Page Behavior
-
-The contact page automatically displays the appropriate office based on the current locale:
-
-- **English (en-US)**: Shows United States office (San Diego)
-- **Spanish (es-MX)**: Shows Mexico office (Tijuana)
-
-No URL parameter needed - the locale determines which office information to display.
-
-### Technical Implementation
-
-#### Build Configuration
-
-The project uses Angular's i18n compile-time translation approach:
-
-**angular.json Configuration:**
-
-```json
-{
-  "i18n": {
-    "sourceLocale": "en-US",
-    "locales": {
-      "es-MX": {
-        "translation": "src/locale/messages.es-MX.xlf",
-        "baseHref": "/es/"
-      }
-    }
-  }
-}
-```
-
-**Build Output Structure:**
+## Architecture
 
 ```text
-dist/larios-income-tax/
-├── browser/
-│   ├── en-US/          # English build
-│   │   └── index.html
-│   └── es-MX/          # Spanish build
-│       └── index.html
-└── ...
+src/
+├── main.tsx                 # Fonts, global CSS, BrowserRouter
+├── App.tsx                  # Routes, mounted once for English (/) and once for Spanish (/es/)
+├── index.css                # Design tokens (CSS custom properties) and global styles
+├── core/seo/                # Singleton concerns: meta tags, canonical, hreflang, JSON-LD; usePageSeo()
+├── i18n/                    # Locales, message catalogs, useLocale()/useTranslate()/useLocalizedPath()
+├── features/<feature>/      # pages/ and components/ per feature: home, services, contact, not-found
+├── shared/components/       # Layout, header, footer, language switcher, icons
+├── shared/constants/        # Business info, services catalog, SEO schemas, social links
+├── shared/models/           # Shared types
+└── test/                    # Test helpers
 ```
 
-#### Translation Files
+- Each component has its own plain CSS file whose selectors start with the component's root class
+  (`.services-page .service-card`), so styles stay scoped without a CSS framework. Shared values (colors,
+  fonts, spacing) are CSS custom properties in `src/index.css`.
+- Roboto is self-hosted through `@fontsource/roboto`; the strict CSP blocks Google Fonts and other CDNs.
+- Every page calls `usePageSeo()` with its title, description, canonical URL, hreflang alternates and JSON-LD.
+- Unknown URLs render `NotFoundPage` inside the layout.
 
-Translation files are stored in XLIFF 1.2 format:
+## Services management
 
-- **Source**: `src/locale/messages.xlf` (English, auto-generated)
-- **Spanish**: `src/locale/messages.es-MX.xlf` (manually translated)
+`src/shared/constants/services.constants.ts` is the **single source of truth** for the business services. Each
+entry in `BUSINESS_SERVICES` holds the `id` (kebab-case, used in `/services/:id`), the `image`, the `duration`
+message key and `featured` (shown on the home page). The service's text lives in the message catalogs under
+`services.<id>.title`, `services.<id>.brief` (1–2 sentences, services list) and `services.<id>.description`
+(3–5 sentences, detail page). Use `getAllServices(locale)`, `getFeaturedServices(locale)` and
+`getServiceById(id, locale)`.
 
-#### Adding Translations
+Online booking is temporarily disabled; service details are reached through `/services` and `/services/:id`.
 
-**1. Mark text for translation in templates:**
+To add a service:
 
-```html
-<h1 i18n="Context|Description">Text to translate</h1>
-<img [alt]="dynamicValue" i18n-alt="Context|Description" />
-```
+1. Add the entry to `BUSINESS_SERVICES`.
+2. Add `services.<id>.title`, `.brief` and `.description` to `src/i18n/messages.en.ts` and the Spanish text to
+   `src/i18n/messages.es.ts` (a missing Spanish key fails `pnpm typecheck`).
+3. Put the image in `public/assets/images/` (or use `/assets/images/larios_tax_logo_transparent.avif`).
+4. Add its SEO metadata to `SERVICE_METADATA` in `src/features/services/pages/ServiceDetailPage.tsx`.
+5. Add the id to `e2e/routes.ts` and the URLs to `public/sitemap.xml`, and update the counts in the tests.
 
-**2. Mark text for translation in TypeScript:**
+Current services: Tax Preparation, Immigration Services and Translations (featured); E-File & Rapid Refund, Dual
+Citizenship, U.S. Citizenship, Global Entry/Sentri, ITINs, Tourist Visas.
 
-```typescript
-import { $localize } from '@angular/localize/init';
+## Internationalization (i18n)
 
-const text = $localize`:Context|Description:Text to translate`;
-```
+One build serves both languages; the locale comes from the URL:
 
-**3. Extract messages:**
+- English (en-US, primary market United States): `https://lariosincometax.com/`
+- Spanish (es-MX, secondary market Mexico): `https://lariosincometax.com/es/`
 
-```bash
-npm run extract-i18n
-```
+`src/i18n/` holds the pieces:
 
-This updates `src/locale/messages.xlf` with new translation units.
+- `locales.ts` — `getLocaleFromPath()`, `localizePath(path, locale)` (`('/services', 'es-MX')` → `/es/services`),
+  `stripLocalePrefix()`.
+- `messages.en.ts` — the English catalog; its keys define the `MessageKey` type.
+- `messages.es.ts` — `Record<MessageKey, string>`, so every key needs a Spanish string.
+- `useLocale()`, `useTranslate()` (returns `t(key)`), `useLocalizedPath()`; `LocaleProvider` sets `<html lang>`.
 
-**4. Add Spanish translations:**
+To add text: add the key and English string to `messages.en.ts`, the Spanish string to `messages.es.ts`, and use
+`t('the.key')` in the component. Build links with `useLocalizedPath()` so they stay in the current language.
 
-Edit `src/locale/messages.es-MX.xlf` and add `<target>` elements:
+Locale-aware behavior:
 
-```xml
-<trans-unit id="..." datatype="html">
-  <source>English text</source>
-  <target>Texto en español</target>
-  <context-group purpose="location">...</context-group>
-  <note priority="1" from="description">Description</note>
-</trans-unit>
-```
+- The header's flag buttons switch language and keep the current page; the current language's button is disabled.
+- The contact page and header show the United States office (San Diego) in English and the Mexico office (Tijuana)
+  in Spanish.
+- Each page sets hreflang alternates for both languages. Page titles, descriptions and canonical URLs are the
+  English ones on every Spanish page except the contact page, which has its own Spanish metadata.
 
-**5. Test the translation:**
+## Commit hygiene
 
-```bash
-npm run build:es       # Build Spanish version
-npm run start:es       # Test Spanish in development
-```
+- **Conventional Commits** are enforced. `commitlint.config.js` extends `@commitlint/config-conventional`, so commit
+  headers must look like `feat: ...`, `fix(scope): ...`, `chore: ...`, etc.
+- **pre-commit framework** (`.pre-commit-config.yaml`) wires local hooks:
+  - `commit-msg` stage → `pnpm exec commitlint --edit` validates the message.
+  - `pre-commit` stage → `eslint --fix` on staged JS/TS files (auto-fixing), then `pnpm typecheck` and `pnpm test`
+    (whole-repo, matching CI).
+- Lint is the one intentional pre-commit/CI divergence: locally it auto-fixes staged files; CI runs whole-repo
+  `pnpm lint` as the backstop. Both use the same `eslint.config.js`, so the fixed code a commit produces is exactly
+  what CI re-checks. typecheck and test are identical commands on both sides.
+- New contributors must run `pre-commit install --hook-type pre-commit --hook-type commit-msg` once after cloning.
+- **Do not bypass with `--no-verify`.** A Claude PreToolUse hook (`.claude/hooks/block-no-verify.sh`, wired in
+  `.claude/settings.json`) rejects `git commit --no-verify` and `-n` to keep the gates honest. Fix the underlying
+  hook failure instead.
 
-#### SEO and Hreflang
+## CI and deployment
 
-All pages include proper hreflang links for SEO:
+`.github/workflows/ci.yml` runs on push/PR to `main`: job `build` runs `pnpm lint`, `pnpm build`, `pnpm test` — the
+same scripts the pre-commit hooks use; job `e2e` installs the Playwright browsers, builds and runs
+`pnpm test:e2e`. pnpm is pinned via the `packageManager` field in `package.json`, which both `corepack` locally and
+`pnpm/action-setup` in CI honor. `.github/workflows/techdocs.yml` builds and checks the TechDocs site (`docs/`,
+`mkdocs.yml`) when they change.
 
-```typescript
-alternateLocales: [
-  { hreflang: 'en-US', href: 'https://lariosincometax.com/' },
-  { hreflang: 'es-MX', href: 'https://lariosincometax.com/es/' },
-];
-```
+The site deploys to **Azure Static Web Apps** (static `dist/` upload, `skip_app_build: true`):
 
-These are automatically injected into the `<head>` by the `SeoService`.
+- `.github/workflows/deploy-app-dev.yml` deploys on every push to `main` (and manually). It runs
+  `scripts/add-noindex-header.mjs` so the dev site is never indexed.
+- `.github/workflows/deploy-app-prod.yml` deploys when a GitHub release is published, or manually for an existing
+  `v*` release tag. Never add a branch/SHA trigger to it.
+- Both jobs declare `environment: dev` / `environment: prod`. Per environment they read the **secret**
+  `AZURE_STATIC_WEB_APPS_API_TOKEN` (the Static Web App's deployment token — dev and prod differ, so it is never a
+  repository-level secret) and the **variable** `SITE_URL` (public URL; shown on the deployment and passed to the
+  build as `VITE_SITE_URL`). The environments, secrets and variables are created per repository — see the
+  "Creating a new website" guide in the Confluence Guidance Documents.
+- Azure resources, DNS and custom domains live in `bit-and-byte-ideas/platform-foundation`, not in this repo.
+- `public/staticwebapp.config.json` holds the security headers (strict CSP: no inline scripts or styles,
+  same-origin only, plus `frame-src https://www.google.com` for the contact page's Google Maps embeds), cache
+  headers, the real-404 mapping and the `navigationFallback` that serves `index.html` for client-side routes in
+  both languages. Extend `script-src`/`connect-src`/`img-src`/`frame-src` deliberately when adding a third-party
+  origin.
+- Workflow actions are pinned to commit SHAs (Dependabot, `.github/dependabot.yml`, bumps SHA and version comment).
+  Keep `permissions: contents: read` and `persist-credentials: false`.
 
-#### Azure Static Web Apps Configuration
+## Documentation
 
-The `staticwebapp.config.json` handles locale routing:
-
-- Requests to `/` serve English content from `/browser/en-US/`
-- Requests to `/es/` serve Spanish content from `/browser/es-MX/`
-- SPA fallback routes work within each locale
-
-### Translation Management
-
-#### Service Descriptions
-
-All service titles, durations, and descriptions in `services.constants.ts` use `$localize`:
-
-```typescript
-{
-  id: 'tax-preparation',
-  title: $localize`:Services|Tax Preparation service title:Tax Preparation`,
-  description: $localize`:Services|Tax Preparation full description:Our professional tax preparation services...`,
-  // ...
-}
-```
-
-#### Current Translation Coverage
-
-- ✅ Header navigation
-- ✅ Footer content
-- ✅ Home page (hero, services overview, contact section)
-- ✅ Services page
-- ✅ Service detail pages (all 9 services)
-- ✅ Contact page (forms, labels, office info)
-- ✅ All service descriptions and metadata
-- ✅ SEO metadata (titles, descriptions, keywords)
-
-### Development Workflow
-
-1. **Add new feature with text**:
-   - Use `i18n` attributes in templates
-   - Use `$localize` in TypeScript code
-
-2. **Extract new translations**:
-
-   ```bash
-   npm run extract-i18n
-   ```
-
-3. **Add Spanish translations** to `messages.es-MX.xlf`
-
-4. **Test both locales**:
-
-   ```bash
-   npm run start:en   # Test English
-   npm run start:es   # Test Spanish
-   ```
-
-5. **Build for production**:
-
-   ```bash
-   npm run build:i18n  # Builds both locales
-   ```
-
-### Notes
-
-- **Compile-time translation**: Translations are embedded at build time, not runtime
-- **No language detection**: Users must manually switch languages via the flag switcher
-- **Separate builds**: Each locale is a completely separate Angular application build
-- **No shared code at runtime**: English and Spanish builds are independent
-- **SEO friendly**: Each locale has its own URL structure and proper hreflang tags
+Technical documentation is a Backstage TechDocs site: `docs/` and `mkdocs.yml`, registered by `catalog-info.yaml`.
+Markdown follows `.markdownlint.json`. The `docs-manager` agent (`.claude/agents/`) keeps it in step with the code;
+the `unit-tester` agent writes and runs unit tests.

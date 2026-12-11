@@ -1,76 +1,42 @@
+# typecheck and test invoke the same pnpm scripts CI runs
+# (.github/workflows/ci.yml) so local commits and CI cannot disagree.
+# Lint is the one intentional exception: locally it runs `eslint --fix`
+# on staged files for auto-fixing DX; CI runs whole-repo `pnpm lint`
+# (`eslint .`) as the backstop. Same binary, same eslint.config.js, so
+# the fixed result a commit produces is exactly what CI re-checks.
 repos:
-  # Prettier before markdownlint to format code blocks
   - repo: local
     hooks:
-      - id: prettier
-        name: Format with Prettier (project)
-        types_or: [javascript, jsx, ts, tsx, css, scss, json, yaml, markdown]
-        entry: ./node_modules/.bin/prettier --write
+      - id: commitlint
+        name: commitlint
+        description: Validate commit message against Conventional Commits.
+        entry: pnpm exec commitlint --edit
         language: system
-        exclude: |
-          (?x)^(
-            package-lock\.json|
-            dist/|
-            node_modules/|
-            .angular/|
-            coverage/
-          )
+        stages: [commit-msg]
+        pass_filenames: true
 
-  # Markdownlint second to catch issues
-  - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.39.0
-    hooks:
-      - id: markdownlint
-        name: Lint Markdown files
-        args:
-          - --fix
-          - --config
-          - .markdownlint.json
-        exclude: |
-          (?x)^(
-            node_modules/|
-            dist/|
-            .angular/
-          )
+      - id: eslint
+        name: eslint (staged, --fix)
+        description: Lint and auto-fix staged JS/TS files.
+        entry: pnpm exec eslint --fix --no-warn-ignored
+        language: system
+        files: \.(ts|tsx|js|jsx|mjs|cjs)$
+        pass_filenames: true
 
-  # Additional useful hooks
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
-    hooks:
-      - id: trailing-whitespace
-        name: Trim trailing whitespace
-        exclude: |
-          (?x)^(
-            \.min\.|
-            package-lock\.json
-          )
-      - id: end-of-file-fixer
-        name: Fix end of files
-        exclude: |
-          (?x)^(
-            \.min\.|
-            package-lock\.json
-          )
-      - id: check-yaml
-        name: Check YAML syntax
-        exclude: |
-          (?x)^(
-            node_modules/
-          )
-      - id: check-json
-        name: Check JSON syntax
-        exclude: |
-          (?x)^(
-            package-lock\.json|
-            tsconfig.*\.json|
-            .devcontainer/.*\.json|
-            .vscode/.*\.json
-          )
-      - id: check-merge-conflict
-        name: Check for merge conflicts
-      - id: mixed-line-ending
-        name: Fix mixed line endings
-        args: [--fix=lf]
-      - id: check-added-large-files
-        name: Check for large files
-        args: [--maxkb=1000]
+      - id: typecheck
+        name: typecheck (pnpm typecheck)
+        description: tsc -b project type-check (the type-check half of the build).
+        entry: pnpm typecheck
+        language: system
+        always_run: true
+        pass_filenames: false
+        require_serial: true
+
+      - id: test
+        name: test (pnpm test)
+        description: Vitest unit tests (same command as CI).
+        entry: pnpm test
+        language: system
+        always_run: true
+        pass_filenames: false
+        require_serial: true

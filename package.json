@@ -1,67 +1,49 @@
 {
   "name": "larios-income-tax",
+  "private": true,
   "version": "0.0.0",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.6.0",
   "scripts": {
-    "ng": "ng",
-    "start": "ng serve --host 0.0.0.0",
-    "start:en": "ng serve --host 0.0.0.0 --configuration en-US",
-    "start:es": "ng serve --host 0.0.0.0 --configuration es-MX",
-    "build": "ng build",
-    "build:i18n": "ng build --configuration production --localize",
-    "build:en": "ng build --configuration en-US",
-    "build:es": "ng build --configuration es-MX",
-    "extract-i18n": "ng extract-i18n --output-path src/locale",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:report": "playwright show-report",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#dist\" \"#.angular\" \"#.claude/agents\"",
-    "lint:md:fix": "markdownlint-cli2 --fix \"**/*.md\" \"#node_modules\" \"#dist\" \"#.angular\" \"#.claude/agents\""
+    "preview": "vite preview"
   },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,css,scss,json,yaml,yml}": [
-      "prettier --write"
-    ],
-    "*.md": [
-      "markdownlint-cli2 --fix",
-      "prettier --write"
-    ],
-    "*.html": [
-      "prettier --write"
-    ]
-  },
-  "private": true,
-  "packageManager": "npm@10.9.2",
   "dependencies": {
-    "@angular/animations": "^21.2.27",
-    "@angular/cdk": "^21.2.14",
-    "@angular/common": "^21.2.27",
-    "@angular/compiler": "^21.2.27",
-    "@angular/core": "^21.2.27",
-    "@angular/forms": "^21.2.27",
-    "@angular/material": "^21.2.14",
-    "@angular/platform-browser": "^21.2.27",
-    "@angular/router": "^21.2.27",
-    "rxjs": "~7.8.0",
-    "tslib": "^2.3.0",
-    "zone.js": "^0.16.0"
+    "@fontsource/roboto": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.4"
   },
   "devDependencies": {
-    "@angular/build": "^21.2.33",
-    "@angular/cli": "^21.2.33",
-    "@angular/compiler-cli": "^21.2.27",
-    "@angular/localize": "^21.2.27",
-    "@playwright/test": "^1.60.0",
-    "jsdom": "^27.1.0",
-    "lint-staged": "^16.2.7",
-    "markdownlint-cli2": "^0.23.3",
-    "prettier": "^3.1.0",
-    "typescript": "~5.9.2",
-    "vitest": "^4.1.11"
-  },
-  "overrides": {
-    "postcss": "^8.5.10"
+    "@commitlint/cli": "^21.2.4",
+    "@commitlint/config-conventional": "^21.2.4",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "~1.63.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "@vitest/coverage-v8": "^4.1.8",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "jsdom": "^29.1.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12",
+    "vitest": "^5.0.5"
   }
 }

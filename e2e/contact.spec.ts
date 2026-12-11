@@ -8,7 +8,7 @@ test.describe('Contact Page', () => {
   test('renders without error', async ({ page }) => {
     await expect(page.locator('body')).not.toContainText('404');
     await expect(page.locator('body')).not.toContainText('Error');
-    await expect(page.locator('app-root')).toBeVisible();
+    await expect(page.locator('#root')).toBeVisible();
   });
 
   test('has a call button with tel: href', async ({ page }) => {
