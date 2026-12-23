@@ -1,0 +1,92 @@
+name: Deploy App (preview)
+
+# Gives each pull request to main its own temporary copy of the site: a preview environment of the
+# DEV Azure Static Web App, never prod. The deploy action comments the URL on the pull request, and
+# closing the pull request deletes the environment.
+# Needs, in the GitHub environment `dev` (Settings -> Environments):
+#   secret AZURE_STATIC_WEB_APPS_API_TOKEN  deployment token of the dev Static Web App
+#   deployment branch rules `refs/pull/*/merge` (deploy, close) and `main` (close after a merge)
+on:
+  # Never pull_request_target: it would run pull request code with access to the secrets.
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, closed]
+
+permissions:
+  contents: read
+
+# Keyed on the pull request number, not github.ref: the `closed` event of a merged pull request
+# reports refs/heads/main. A close cancels a deploy that is still running, then deletes the preview.
+concurrency:
+  group: deploy-app-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and Deploy
+    # Pull requests from forks and Dependabot do not receive the token, so they get no preview.
+    if: >-
+      github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # the deploy action comments the preview URL
+    environment:
+      name: dev
+      deployment: false # keep the dev deployment history to main
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # pnpm version is read from the "packageManager" field in package.json.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Lint and tests run for the same pull request in ci.yml.
+      - name: Build
+        env:
+          # Same value as the dev deploy, so a preview is the build that dev gets after the merge.
+          VITE_SITE_URL: ${{ vars.SITE_URL }}
+        run: pnpm build
+
+      # Previews are public; keep them out of search indexes.
+      - name: Mark build as noindex
+        run: node scripts/add-noindex-header.mjs
+
+      # On a pull_request event the action deploys to the pull request's preview environment.
+      - name: Deploy to Azure Static Web Apps
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          action: upload
+          app_location: dist
+          skip_app_build: true
+
+  close:
+    name: Delete Preview
+    if: >-
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    environment:
+      name: dev
+      deployment: false
+    steps:
+      - name: Delete the preview environment
+        uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close
+          app_location: dist

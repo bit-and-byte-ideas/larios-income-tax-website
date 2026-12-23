@@ -64,10 +64,10 @@ Add a third-party origin only on purpose. Extend the matching directive (`script
 Unknown page URLs come back with the fallback's HTTP status, not 404. Search engines may treat them as valid pages. See
 the note in [SEO](../features/seo.md).
 
-## Dev Deployments
+## Dev and Preview Deployments
 
-`scripts/add-noindex-header.mjs` runs only in the dev deploy. It adds `X-Robots-Tag: noindex, nofollow` to
-`dist/staticwebapp.config.json`, so the dev site is not indexed. Prod ships the same build without that header.
+`scripts/add-noindex-header.mjs` runs only in the dev and preview deploys. It adds `X-Robots-Tag: noindex, nofollow` to
+`dist/staticwebapp.config.json`, so those sites are not indexed. Prod ships the same build without that header.
 
 ## Next Steps
 

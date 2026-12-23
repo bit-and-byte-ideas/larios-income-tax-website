@@ -5,12 +5,13 @@ each workflow and its trigger.
 
 ## Workflows
 
-| Workflow              | Triggers                                                  | What it runs                                                                                                        |
-| --------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `ci.yml`              | Push and pull request to `main`                           | Job `build`: `pnpm lint`, `pnpm build`, `pnpm test`. Job `e2e`: install Playwright browsers, build, `pnpm test:e2e` |
-| `deploy-app-dev.yml`  | Push to `main`, or manual run                             | Gate (lint, build, test), then the noindex step, then upload to the dev Static Web App                              |
-| `deploy-app-prod.yml` | Release published, or manual run for an existing `v*` tag | Gate (lint, build, test), then upload to the prod Static Web App                                                    |
-| `techdocs.yml`        | Changes to `docs/**`, `mkdocs.yml` or `catalog-info.yaml` | YAML validation, `mkdocs build --strict`, internal link check, markdownlint                                         |
+| Workflow                 | Triggers                                                   | What it runs                                                                                                        |
+| ------------------------ | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `ci.yml`                 | Push and pull request to `main`                            | Job `build`: `pnpm lint`, `pnpm build`, `pnpm test`. Job `e2e`: install Playwright browsers, build, `pnpm test:e2e` |
+| `deploy-app-dev.yml`     | Push to `main`, or manual run                              | Gate (lint, build, test), then the noindex step, then upload to the dev Static Web App                              |
+| `deploy-app-preview.yml` | Pull request to `main` opened, updated, reopened or closed | Build, then the noindex step, then upload to a preview of the dev Static Web App. On close: delete the preview      |
+| `deploy-app-prod.yml`    | Release published, or manual run for an existing `v*` tag  | Gate (lint, build, test), then upload to the prod Static Web App                                                    |
+| `techdocs.yml`           | Changes to `docs/**`, `mkdocs.yml` or `catalog-info.yaml`  | YAML validation, `mkdocs build --strict`, internal link check, markdownlint                                         |
 
 All workflows use the pnpm version from the `packageManager` field and Node.js 24.
 
@@ -20,12 +21,12 @@ All workflows use the pnpm version from the `packageManager` field and Node.js 2
   (`.github/dependabot.yml`).
 - **Least privilege.** Workflows set `permissions: contents: read`, and checkouts use `persist-credentials: false`.
 - **Frozen installs.** CI runs `pnpm install --frozen-lockfile`.
-- **One gate.** The deploy workflows run the same `lint`, `build` and `test` scripts as CI, so a deploy never skips a
-  check.
+- **One gate.** The dev and prod deploys run the same `lint`, `build` and `test` scripts as CI, so a deploy never skips
+  a check. A preview only builds, because `ci.yml` runs all three on the same pull request.
 
 ## Environments and Secrets
 
-Both deploy workflows use a GitHub environment, `dev` or `prod`. Each environment provides:
+The deploy workflows use a GitHub environment, `dev` (also for previews) or `prod`. Each environment provides:
 
 | Kind     | Name                              | Purpose                                                        |
 | -------- | --------------------------------- | -------------------------------------------------------------- |
@@ -39,6 +40,21 @@ The app does not read `VITE_SITE_URL` yet. See [Environment Configuration](../ge
 `deploy-app-dev.yml` runs `scripts/add-noindex-header.mjs` after the build. The script adds
 `X-Robots-Tag: noindex, nofollow` to `dist/staticwebapp.config.json`, so the dev site stays out of search results.
 Manual runs can deploy a feature branch to dev for a check on the real URL.
+
+## Pull Request Previews
+
+`deploy-app-preview.yml` gives each pull request to `main` its own copy of the site, in a preview environment of the
+dev Static Web App. It never uses the prod token.
+
+- **URL.** The deploy action comments it on the pull request. It stays the same for the life of the pull request.
+- **Indexing.** Previews are public, so the workflow runs the same noindex script as dev.
+- **Site URL.** The build gets the `SITE_URL` of `dev`, the same as the deploy that follows the merge.
+- **Forks and Dependabot.** These pull requests do not receive the token, so the jobs are skipped. `ci.yml` still checks
+  them. Do not switch to `pull_request_target`, which would run their code with the token.
+- **Deployment history.** `deployment: false` keeps previews out of the history of the `dev` environment.
+- **Limit.** The dev app is on the Free plan, which allows three previews at a time.
+
+See [Azure Deployment](azure-deployment.md) for the setup and troubleshooting.
 
 ## Prod Deploy
 
