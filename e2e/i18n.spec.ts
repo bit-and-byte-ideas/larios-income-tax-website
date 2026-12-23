@@ -12,7 +12,12 @@ test.describe('Spanish site', () => {
   test('English pages are in English', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en-US');
-    await expect(page.locator('nav.main-nav a')).toHaveText(['Home', 'Services', 'Contact']);
+    await expect(page.locator('nav.main-nav a')).toHaveText([
+      'Home',
+      'Services',
+      'Book Online',
+      'Contact',
+    ]);
   });
 
   test('navigation stays on the Spanish site', async ({ page }) => {

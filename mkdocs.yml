@@ -17,6 +17,7 @@ nav:
   - Features:
       - Overview: features/index.md
       - Services Catalog: features/services.md
+      - Online Booking: features/booking.md
       - Contact Page: features/contact.md
       - SEO: features/seo.md
       - Styling and Themes: features/themes.md

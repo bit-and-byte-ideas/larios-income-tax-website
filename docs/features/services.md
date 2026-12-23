@@ -75,8 +75,9 @@ breadcrumb JSON-LD with `/es/` URLs. See [SEO](seo.md) for the details.
 
 ## Online Booking
 
-Online booking is temporarily disabled. The booking route is not mounted in `src/App.tsx`, and the header omits the
-booking link. Service detail pages are reached through `/services` and `/services/:id`.
+On the English site, each service detail page has a "Book Online" button that opens the book-online page, above the
+"Call Us For an Appointment" button. Spanish service pages show the call button only, because booking is for the San
+Diego office. See [Online Booking](booking.md).
 
 ## Next Steps
 

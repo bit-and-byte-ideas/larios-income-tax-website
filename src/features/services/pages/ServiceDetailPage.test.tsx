@@ -48,6 +48,22 @@ describe('ServiceDetailPage', () => {
       expect(button).toHaveAccessibleName('Call Us For an Appointment');
     });
 
+    it('should have a Book Online link to the booking page', () => {
+      renderService('tax-preparation');
+      const link = screen.getByRole('link', { name: 'Book Online' });
+      expect(link).toHaveClass('book-online-button');
+      expect(link).toHaveAttribute('href', '/book-online');
+    });
+
+    it('should show Book Online before the call button', () => {
+      const { container } = renderService('tax-preparation');
+      const actions = [...container.querySelectorAll('.service-actions > a')];
+      expect(actions.map(action => action.className)).toEqual([
+        'book-online-button',
+        'book-now-button',
+      ]);
+    });
+
     it('should display service image', () => {
       const { container } = renderService('tax-preparation');
       const img = container.querySelector('.service-image-card img') as HTMLImageElement;
@@ -79,6 +95,7 @@ describe('ServiceDetailPage', () => {
       const { container } = renderService('invalid-service');
       expect(container.querySelector('.service-title')).not.toBeInTheDocument();
       expect(container.querySelector('.book-now-button')).not.toBeInTheDocument();
+      expect(container.querySelector('.book-online-button')).not.toBeInTheDocument();
     });
 
     it('should display the Spanish error message in Spanish', () => {
@@ -119,6 +136,12 @@ describe('ServiceDetailPage', () => {
       '1 hr 50 min',
       'Consulta Gratuita',
     ]);
+  });
+
+  it('should offer only the call button in Spanish (booking is for the San Diego office)', () => {
+    const { container } = renderService('translations', 'es-MX');
+    expect(container.querySelector('.book-online-button')).not.toBeInTheDocument();
+    expect(container.querySelector('.book-now-button')).toHaveTextContent('Llámenos Para una Cita');
   });
 
   describe('immigration disclosure', () => {

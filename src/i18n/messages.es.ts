@@ -8,6 +8,9 @@ import type { MessageKey } from './messages.en';
 export const es: Record<MessageKey, string> = {
   'nav.home': 'Inicio',
   'nav.services': 'Servicios',
+  // Not shown today: online booking is on the English site only (see SINGLE_LOCALE_PAGES in
+  // locales.ts). Kept so the page can open in Spanish by changing that entry alone.
+  'nav.bookOnline': 'Reservar en Línea',
   'nav.contact': 'Contacto',
   'language.switchTo': 'Cambiar a',
   'social.facebookAriaLabel': 'Facebook',
@@ -36,7 +39,16 @@ export const es: Record<MessageKey, string> = {
   'servicesPage.heading': 'Nuestros Servicios',
   'serviceDetail.aboutHeading': 'Acerca de Este Servicio',
   'serviceDetail.callButton': 'Llámenos Para una Cita',
+  'serviceDetail.bookButton': 'Reservar en Línea',
   'serviceDetail.notFound': 'Servicio no encontrado',
+  // Book online page: not shown today (English site only, see nav.bookOnline).
+  'bookOnline.heading': 'Reservar en Línea',
+  'bookOnline.intro':
+    'Elija el servicio, la fecha y la hora que más le convengan. Las citas son en nuestra oficina de San Diego.',
+  'bookOnline.frameTitle': 'Calendario de citas en línea de nuestra oficina de San Diego',
+  'bookOnline.fallback': '¿Tiene problemas con el calendario?',
+  'bookOnline.scheduleLink': 'Agendar en línea',
+  'bookOnline.scheduleLinkAriaLabel': 'Agendar en línea (se abre en una pestaña nueva)',
   'contactPage.imageAlt': 'Profesionales',
   'contactPage.heading': 'CONTÁCTENOS',
   'contactPage.subheading':

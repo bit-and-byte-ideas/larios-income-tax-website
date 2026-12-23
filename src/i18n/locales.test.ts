@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { getLocaleFromPath, isSpanishPath, localizePath, stripLocalePrefix } from './locales';
+import {
+  LOCALES,
+  getLocaleFromPath,
+  getPageInLocale,
+  getPageLocales,
+  isPageAvailable,
+  isSpanishPath,
+  localizePath,
+  stripLocalePrefix,
+} from './locales';
 
 describe('locales', () => {
   it.each([
@@ -35,5 +44,26 @@ describe('locales', () => {
     ['contact', 'en-US', '/contact'],
   ] as const)('localizePath(%s, %s) is %s', (path, locale, expected) => {
     expect(localizePath(path, locale)).toBe(expected);
+  });
+});
+
+describe('page locales', () => {
+  it('has every page in every locale by default', () => {
+    expect(getPageLocales('/services')).toEqual(LOCALES);
+    expect(isPageAvailable('/contact', 'es-MX')).toBe(true);
+  });
+
+  it('has the booking page in English only (San Diego office)', () => {
+    expect(getPageLocales('/book-online')).toEqual(['en-US']);
+    expect(isPageAvailable('/book-online', 'en-US')).toBe(true);
+    expect(isPageAvailable('/book-online', 'es-MX')).toBe(false);
+  });
+
+  it.each([
+    ['/services/itins', 'es-MX', '/services/itins'],
+    ['/book-online', 'en-US', '/book-online'],
+    ['/book-online', 'es-MX', '/contact'],
+  ] as const)('getPageInLocale(%s, %s) is %s', (path, locale, expected) => {
+    expect(getPageInLocale(path, locale)).toBe(expected);
   });
 });

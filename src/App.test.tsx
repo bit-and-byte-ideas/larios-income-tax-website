@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { BUSINESS_INFO } from './shared/constants/business-info.constants';
@@ -24,6 +24,7 @@ describe('App', () => {
     ['/', 'FEEL THE LARIOS'],
     ['/services', 'OUR SERVICES'],
     ['/services/tax-preparation', 'Tax Preparation'],
+    ['/book-online', 'Book Online'],
     ['/contact', 'CONTACT US'],
     ['/privacy', 'Privacy Policy'],
   ])('renders the English page at %s', (path, heading) => {
@@ -44,6 +45,20 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('es-MX');
   });
 
+  it('has no Spanish booking page: /es/book-online is not found', () => {
+    renderApp('/es/book-online');
+    expect(screen.getByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument();
+    expect(screen.queryByTitle(/calendar|calendario/i)).not.toBeInTheDocument();
+  });
+
+  it('switching the booking page to Spanish shows the Spanish contact page', async () => {
+    const user = userEvent.setup();
+    renderApp('/book-online');
+    await user.click(screen.getByRole('button', { name: 'Switch to Español' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'CONTÁCTENOS' })).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe('es-MX');
+  });
+
   it('shows a not-found page for unknown URLs in each locale', () => {
     const { unmount } = renderApp('/no-such-page');
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
@@ -61,6 +76,20 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Translations' })).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: 'Contact' }));
     expect(screen.getByRole('heading', { level: 1, name: 'CONTACT US' })).toBeInTheDocument();
+  });
+
+  it('reaches the booking page from the header and from a service page', async () => {
+    const user = userEvent.setup();
+    renderApp('/');
+    await user.click(screen.getByRole('link', { name: 'Book Online' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Book Online' })).toBeInTheDocument();
+    expect(screen.getByTitle(/booking calendar/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: 'Services' }));
+    await user.click(screen.getByRole('link', { name: /^ITINs/i }));
+    // The service page's own button, not the header's nav link.
+    await user.click(within(screen.getByRole('main')).getByRole('link', { name: 'Book Online' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Book Online' })).toBeInTheDocument();
   });
 
   it('switches language and keeps the current page', async () => {

@@ -28,10 +28,9 @@ The page can show a Google Maps iframe for the office. Google receives the visit
 the map loads only after the visitor selects **Show map** (`OfficeMap`). The choice is not stored. A link also opens the
 office in Google Maps in a new tab.
 
-The embed URL is passed through `getSafeMapSrc()`, which
-allows only `https://www.google.com` URLs. Any other URL becomes `about:blank`. The production CSP allows framing from that
-origin only (`frame-src https://www.google.com`), so a new map provider needs a deliberate CSP change in
-`public/staticwebapp.config.json`.
+The embed URL is passed through `getSafeMapSrc()`, which allows only `https://www.google.com` URLs. Any other URL
+becomes `about:blank`. The production CSP's `frame-src` allows that origin and Microsoft Bookings (for the [booking
+page](booking.md)) only, so a new map provider needs a deliberate CSP change in `public/staticwebapp.config.json`.
 
 ## Privacy Notice
 

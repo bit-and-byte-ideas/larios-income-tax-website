@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { stubBookings } from './bookings';
 import { ALL_PATHS } from './routes';
 
 /** Hosts the site embeds but that may be unreachable from the test machine. */
@@ -6,6 +7,8 @@ const THIRD_PARTY = /^https:\/\/(www\.)?google\.com\//;
 
 async function collectProblems(page: Page) {
   const problems: string[] = [];
+  // The booking iframe gets a local stand-in, so these checks cover the site's own page.
+  await stubBookings(page);
   await page.addInitScript(() => {
     document.addEventListener('securitypolicyviolation', event => {
       console.error(`CSP violation: ${event.violatedDirective} ${event.blockedURI}`);

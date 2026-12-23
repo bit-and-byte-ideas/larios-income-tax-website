@@ -79,10 +79,39 @@
   cursor: pointer;
   transition: opacity 0.3s ease;
   letter-spacing: 0.05em;
-  margin-bottom: var(--spacing-xl);
 }
 
 .service-detail-page .book-now-button:hover {
+  opacity: 0.85;
+}
+
+.service-detail-page .service-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Book Online: the primary action, in the dark accent (7.7:1 with white text) so it stands apart
+   from the black call button. */
+.service-detail-page .book-online-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0.875rem 2rem;
+  border-radius: 9999px;
+  background-color: var(--color-accent-dark);
+  color: var(--color-background);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.service-detail-page .book-online-button:hover {
+  color: var(--color-background);
   opacity: 0.85;
 }
 

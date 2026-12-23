@@ -1,10 +1,11 @@
 import { Route, Routes } from 'react-router';
 import { LocaleProvider } from './i18n/LocaleProvider';
-import type { Locale } from './i18n/locales';
+import { isPageAvailable, type Locale } from './i18n/locales';
 import { Layout } from './shared/components/layout/Layout';
 import { HomePage } from './features/home/pages/HomePage';
 import { ServicesPage } from './features/services/pages/ServicesPage';
 import { ServiceDetailPage } from './features/services/pages/ServiceDetailPage';
+import { BookOnlinePage } from './features/booking/pages/BookOnlinePage';
 import { ContactPage } from './features/contact/pages/ContactPage';
 import { PrivacyPage } from './features/privacy/pages/PrivacyPage';
 import { NotFoundPage } from './features/not-found/pages/NotFoundPage';
@@ -18,7 +19,10 @@ function LocaleRoutes({ locale }: { locale: Locale }) {
           <Route index element={<HomePage />} />
           <Route path="services" element={<ServicesPage />} />
           <Route path="services/:id" element={<ServiceDetailPage />} />
-          {/* Book Online is temporarily disabled; it will be re-enabled in the future. */}
+          {/* Booking is for the San Diego office: English site only. */}
+          {isPageAvailable('/book-online', locale) && (
+            <Route path="book-online" element={<BookOnlinePage />} />
+          )}
           <Route path="contact" element={<ContactPage />} />
           <Route path="privacy" element={<PrivacyPage />} />
           <Route path="*" element={<NotFoundPage />} />

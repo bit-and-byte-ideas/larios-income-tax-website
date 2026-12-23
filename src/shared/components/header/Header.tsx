@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router';
 import { BUSINESS_INFO } from '../../constants/business-info.constants';
+import { isPageAvailable } from '../../../i18n/locales';
 import { useLocale, useLocalizedPath, useTranslate } from '../../../i18n/useLocale';
 import { LanguageSwitcher } from '../language-switcher/LanguageSwitcher';
 import { FacebookIcon, InstagramIcon } from '../icons';
@@ -40,7 +41,11 @@ export function Header() {
             <NavLink to={localize('/services')} className={navClass}>
               {t('nav.services')}
             </NavLink>
-            {/* Book Online is temporarily disabled; it will be re-enabled in the future. */}
+            {isPageAvailable('/book-online', locale) && (
+              <NavLink to={localize('/book-online')} className={navClass}>
+                {t('nav.bookOnline')}
+              </NavLink>
+            )}
             <NavLink to={localize('/contact')} className={navClass}>
               {t('nav.contact')}
             </NavLink>

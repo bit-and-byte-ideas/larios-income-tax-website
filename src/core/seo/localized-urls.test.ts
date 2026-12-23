@@ -19,6 +19,12 @@ describe('localized SEO URLs', () => {
     ]);
   });
 
+  it('lists only English for the English-only booking page', () => {
+    expect(getAlternateLocales('/book-online')).toEqual([
+      { hreflang: 'en-US', href: 'https://lariosincometax.com/book-online' },
+    ]);
+  });
+
   it('converts locales to the Open Graph form', () => {
     expect(getOgLocale('en-US')).toBe('en_US');
     expect(getOgLocale('es-MX')).toBe('es_MX');
