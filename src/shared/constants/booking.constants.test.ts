@@ -1,17 +1,6 @@
-import staticWebAppConfigJson from '../../../public/staticwebapp.config.json?raw';
 import { describe, expect, it } from 'vitest';
+import { cspSources } from '../../test/csp';
 import { BOOKING_ORIGIN, BOOKING_URL } from './booking.constants';
-
-/** The sources one CSP directive allows, e.g. `frame-src`. */
-function cspSources(directive: string): string[] {
-  const config = JSON.parse(staticWebAppConfigJson) as { globalHeaders: Record<string, string> };
-  const policy = config.globalHeaders['Content-Security-Policy'];
-  const entry = policy
-    .split(';')
-    .map(part => part.trim().split(/\s+/))
-    .find(([name]) => name === directive);
-  return entry?.slice(1) ?? [];
-}
 
 describe('booking constants', () => {
   it('points to the San Diego office on Microsoft Bookings over HTTPS', () => {

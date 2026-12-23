@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './test';
 import { ALL_PATHS, ENGLISH_ONLY_PATHS, ENGLISH_PATHS, SPANISH_PATHS } from './routes';
 
 const SITE = 'https://lariosincometax.com';

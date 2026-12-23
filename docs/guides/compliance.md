@@ -5,8 +5,12 @@ it. It is engineering guidance, not legal advice. Have a lawyer review changes t
 
 ## Privacy
 
-The site sets no cookies, stores nothing in the browser and has no analytics or forms. That is why it has no cookie
-banner. `e2e/privacy.spec.ts` checks every page for cookies, browser storage and third-party requests.
+The site sets no cookies, stores nothing in the browser and has no forms. That is why it has no cookie banner.
+`e2e/privacy.spec.ts` checks every page for cookies, browser storage and third-party requests.
+
+Cloudflare Web Analytics is the only third party that loads without a click. It runs on every page, without a consent
+prompt, because Cloudflare states that it uses no cookies or browser storage and does not fingerprint visitors. The
+privacy policy discloses it. This exception does not cover other tools. See [Web Analytics](../features/analytics.md).
 
 The privacy policy is at `/privacy` and `/es/privacy`, and the footer links to it on every page. Its text is in
 `src/features/privacy/privacy-policy.content.ts`.
@@ -52,7 +56,7 @@ visible text and be in the page's language.
 | `src/i18n/messages.test.ts`                     | Banned claims, such as guaranteed refunds or "notario"            |
 | `src/features/services/pages/*.test.tsx`        | A missing notice on immigration services, and banned search text  |
 | `src/shared/components/footer/Footer.test.tsx`  | A missing footer disclosure or privacy link                       |
-| `e2e/privacy.spec.ts`                           | Cookies, storage or third-party requests before the visitor acts  |
+| `e2e/privacy.spec.ts`                           | Cookies, storage or an unexpected third party                     |
 
 The checks catch known wording only. Read new text against this guide.
 
@@ -69,6 +73,7 @@ The checks catch known wording only. Read new text against this guide.
 
 ## Next Steps
 
+- [Web Analytics](../features/analytics.md): the Cloudflare snippet and what it collects
 - [Adding a Service](adding-services.md): where to set the `immigration` flag
 - [Contact Page](../features/contact.md): how the map waits for the visitor
 - [Online Booking](../features/booking.md): how the booking calendar waits for the visitor

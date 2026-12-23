@@ -1,28 +1,28 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, ANALYTICS_ORIGINS } from './test';
 import { BOOKING_ORIGIN, BOOKINGS_STUB_TEXT, stubBookings } from './bookings';
 import { ALL_PATHS } from './routes';
 
-/** The privacy policy says the site sets no cookies and contacts no third party by itself. */
+/** The privacy policy says the site sets no cookies and contacts only Cloudflare Web Analytics by itself. */
 test.describe('Privacy', () => {
   for (const path of ALL_PATHS) {
-    test(`${path} sets no cookies or storage and contacts no third party`, async ({
+    test(`${path} sets no cookies or storage and contacts only the analytics`, async ({
       page,
       context,
     }) => {
-      const thirdParty: string[] = [];
+      const thirdParty = new Set<string>();
       let siteOrigin = '';
       page.on('request', request => {
         const url = new URL(request.url());
         siteOrigin ||= url.origin;
         if (url.protocol.startsWith('http') && url.origin !== siteOrigin) {
-          thirdParty.push(request.url());
+          thirdParty.add(url.origin);
         }
       });
       await page.goto(path);
       await page.locator('footer').scrollIntoViewIfNeeded();
       await page.waitForLoadState('networkidle');
 
-      expect(thirdParty).toEqual([]);
+      expect([...thirdParty].sort()).toEqual(ANALYTICS_ORIGINS);
       expect(await context.cookies()).toEqual([]);
       expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
     });
@@ -36,12 +36,12 @@ test.describe('Privacy', () => {
     page.on('request', request => origins.add(new URL(request.url()).origin));
     await page.goto('/appointments');
     await page.waitForLoadState('networkidle');
-    const siteOrigin = new URL(page.url()).origin;
-    expect([...origins].filter(origin => origin !== siteOrigin)).toEqual([]);
+    const expected = [new URL(page.url()).origin, ...ANALYTICS_ORIGINS];
+    expect([...origins].filter(origin => !expected.includes(origin))).toEqual([]);
 
     await page.getByRole('button', { name: 'Show booking calendar' }).click();
     await expect(page.frameLocator('iframe.booking-frame').getByText(BOOKINGS_STUB_TEXT)).toBeVisible();
-    expect([...origins].filter(origin => origin !== siteOrigin)).toEqual([BOOKING_ORIGIN]);
+    expect([...origins].filter(origin => !expected.includes(origin))).toEqual([BOOKING_ORIGIN]);
   });
 
   test('the footer link opens the policy in each language', async ({ page }) => {

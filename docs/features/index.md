@@ -30,6 +30,7 @@ book online, which is English only.
 - [Online Booking](booking.md): the embedded booking calendar and its CSP
 - [Contact Page](contact.md): the office and map shown in each language
 - [SEO](seo.md): titles, descriptions, hreflang and structured data for each page
+- [Web Analytics](analytics.md): the Cloudflare snippet, what it collects and its CSP
 - [Styling and Themes](themes.md): the design tokens and the three color palettes
 
 ## Next Steps
