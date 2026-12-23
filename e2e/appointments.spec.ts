@@ -15,18 +15,26 @@ async function watchCsp(page: Page) {
   return violations;
 }
 
+/** The calendar loads only after the visitor asks for it (see docs/guides/compliance.md). */
+async function showCalendar(page: Page) {
+  await page.getByRole('button', { name: 'Show booking calendar' }).click();
+}
+
 test.describe('Book Online page', () => {
   test.beforeEach(async ({ page }) => {
     await stubBookings(page);
   });
 
-  test('embeds the Bookings calendar and the CSP lets it load', async ({ page }) => {
+  test('embeds the Bookings calendar on request and the CSP lets it load', async ({ page }) => {
     const violations = await watchCsp(page);
     await page.goto('/appointments');
 
     await expect(page.locator('h1')).toHaveText(/book online/i);
     await expect(page.locator('.book-online-intro')).toContainText('San Diego office');
+    await expect(page.locator('.booking-calendar--consent')).toContainText('Microsoft Bookings');
+    await expect(page.locator('iframe')).toHaveCount(0);
 
+    await showCalendar(page);
     const frame = page.locator('iframe.booking-frame');
     await expect(frame).toBeVisible();
     await expect(frame).toHaveAttribute('src', BOOKING_URL);
@@ -38,6 +46,7 @@ test.describe('Book Online page', () => {
 
   test('the calendar is tall enough to use', async ({ page }) => {
     await page.goto('/appointments');
+    await showCalendar(page);
     const box = await page.locator('iframe.booking-frame').boundingBox();
     expect(box?.height).toBeGreaterThanOrEqual(600);
     const viewport = page.viewportSize();
@@ -97,14 +106,12 @@ test.describe('Reaching the booking page', () => {
     );
   });
 
-
   test('from a service page', async ({ page }) => {
     await page.goto('/services/tax-preparation');
     await page.locator('.book-online-button').click();
     await expect(page).toHaveURL(/\/appointments$/);
-    await expect(page.locator('iframe.booking-frame')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Show booking calendar' })).toBeVisible();
   });
-
 });
 
 test.describe('Spanish site (booking is for the San Diego office only)', () => {
@@ -148,6 +155,7 @@ test.describe('Live Microsoft Bookings', () => {
   test('the real calendar loads in the frame', async ({ page, baseURL }) => {
     test.skip(!baseURL?.startsWith('https://'), 'Needs an HTTPS site (set E2E_BASE_URL).');
     await page.goto('/appointments');
+    await showCalendar(page);
     await expect(
       page.frameLocator('iframe.booking-frame').getByText('Larios Income Tax', { exact: false }).first(),
     ).toBeVisible({ timeout: 30_000 });

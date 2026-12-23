@@ -92,7 +92,7 @@ describe('App', () => {
     renderApp('/');
     await user.click(screen.getByRole('link', { name: 'Book Online' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Book Online' })).toBeInTheDocument();
-    expect(screen.getByTitle(/booking calendar/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Show booking calendar' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: 'Services' }));
     await user.click(screen.getByRole('link', { name: /^ITINs/i }));

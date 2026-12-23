@@ -10,11 +10,23 @@ Spanish site, which shows the Tijuana office, has no booking page or booking lin
 The page is `src/features/booking/pages/BookOnlinePage.tsx`. It shows:
 
 - a heading and a short introduction, which says that appointments are at the San Diego office
-- the Microsoft Bookings calendar in an iframe
+- the Microsoft Bookings calendar in an iframe, loaded only after the visitor selects **Show booking calendar**
+  (`src/features/booking/components/BookingCalendar.tsx`)
 - a "Schedule online" link that opens the same calendar in a new tab, for visitors who have trouble with the
   embedded calendar
 
 The calendar's own text comes from Microsoft Bookings, not from the site's message catalogs.
+
+## Loading on Request
+
+Microsoft receives the visitor's IP address and may set cookies when the calendar loads. The compliance rules say a
+third party loads only after the visitor asks for it (see [Compliance](../guides/compliance.md)), so the page first
+shows a short notice and a **Show booking calendar** button, like the contact page's map. Selecting the button loads
+the iframe and moves focus to it. The choice is not stored: it lasts for the visit to the page.
+
+The privacy policy (`src/features/privacy/privacy-policy.content.ts`) describes the calendar in both languages: when
+it loads, what Microsoft receives, and that the details a visitor enters to book reach the business through Microsoft
+Bookings. Update it if the booking tool or its behavior changes.
 
 ## English Only
 
@@ -65,12 +77,15 @@ alternate only, and breadcrumb JSON-LD (Home > Book Online). `public/sitemap.xml
 
 ## Tests
 
-- `src/features/booking/pages/BookOnlinePage.test.tsx`: content, iframe, fallback link and SEO.
+- `src/features/booking/components/BookingCalendar.test.tsx`: no iframe until the visitor asks, then the iframe and
+  the focus move.
+- `src/features/booking/pages/BookOnlinePage.test.tsx`: content, the calendar on request, fallback link and SEO.
 - `src/i18n/locales.test.ts`, `src/App.test.tsx` and the header, service detail and language switcher tests: the page
   is English only.
 - `src/shared/constants/booking.constants.test.ts`: the URL and the CSP `frame-src`.
-- `e2e/appointments.spec.ts`: the iframe loads under the production CSP, the new-tab link, the links from the header
-  and the service pages, and the Spanish site without booking.
+- `e2e/appointments.spec.ts`: the iframe loads on request under the production CSP, the new-tab link, the links from
+  the header and the service pages, and the Spanish site without booking.
+- `e2e/privacy.spec.ts`: the page contacts no third party until the visitor asks, then only Microsoft Bookings.
 
 The e2e suite answers requests to Microsoft Bookings with a local stub page (`stubBookings()` in `e2e/bookings.ts`).
 The real page refuses an HTTP parent, and its scripts log console errors that the health checks would count. The

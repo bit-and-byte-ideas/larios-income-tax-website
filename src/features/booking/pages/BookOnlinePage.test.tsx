@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { BOOKING_URL } from '../../../shared/constants/booking.constants';
 import { getHeadSeo, resetHead } from '../../../test/head';
@@ -21,16 +22,14 @@ describe('BookOnlinePage', () => {
       expect(screen.getByText(/San Diego office/)).toBeInTheDocument();
     });
 
-    it('embeds the Microsoft Bookings calendar', () => {
-      renderPage();
-      const frame = screen.getByTitle('Online booking calendar for our San Diego office');
-      expect(frame.tagName).toBe('IFRAME');
-      expect(frame).toHaveAttribute('src', BOOKING_URL);
-    });
+    it('loads the Microsoft Bookings calendar only when the visitor asks for it', async () => {
+      const user = userEvent.setup();
+      const { container } = renderPage();
+      expect(container.querySelector('iframe')).not.toBeInTheDocument();
 
-    it('does not lazy-load the calendar, which is the page content', () => {
-      renderPage();
-      expect(screen.getByTitle(/booking calendar/)).not.toHaveAttribute('loading', 'lazy');
+      await user.click(screen.getByRole('button', { name: 'Show booking calendar' }));
+      const frame = screen.getByTitle('Online booking calendar for our San Diego office');
+      expect(frame).toHaveAttribute('src', BOOKING_URL);
     });
 
     it('links to the booking page in a new tab as a fallback', () => {

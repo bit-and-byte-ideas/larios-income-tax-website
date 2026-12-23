@@ -135,10 +135,11 @@ The Google map on the contact page loads only on request.
 ## Online booking
 
 `/appointments` embeds the San Diego office's Microsoft Bookings calendar in an iframe, with a "Schedule online" link
-that opens it in a new tab. Booking is for the San Diego office only, so the page is **English only**:
-`SINGLE_LOCALE_PAGES` in `src/i18n/locales.ts` marks it `en-US` with fallback `/contact`, and `isPageAvailable()`
-gates the route, the header link and the service detail button. `/es/appointments` is not found, the language
-switcher sends a visitor on the page to `/es/contact`, and its hreflang and sitemap entry are English only.
+that opens it in a new tab. Like the contact map, the iframe loads only after the visitor selects "Show booking
+calendar" (`BookingCalendar`), and the privacy policy describes it. Booking is for the San Diego office only, so the
+page is **English only**: `SINGLE_LOCALE_PAGES` in `src/i18n/locales.ts` marks it `en-US` with fallback `/contact`, and
+`isPageAvailable()` gates the route, the header link and the service detail button. `/es/appointments` is not found, the
+language switcher sends a visitor on the page to `/es/contact`, and its hreflang and sitemap entry are English only.
 
 The URL is `BOOKING_URL` in `src/shared/constants/booking.constants.ts`; its origin must stay in the CSP `frame-src`
 (`booking.constants.test.ts` checks it). Microsoft Bookings only allows HTTPS parents (`frame-ancestors https:`), so

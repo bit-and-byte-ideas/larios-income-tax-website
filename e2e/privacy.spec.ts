@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { BOOKING_ORIGIN, BOOKINGS_STUB_TEXT, stubBookings } from './bookings';
 import { ALL_PATHS } from './routes';
 
 /** The privacy policy says the site sets no cookies and contacts no third party by itself. */
@@ -26,6 +27,22 @@ test.describe('Privacy', () => {
       expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
     });
   }
+
+  test('the booking calendar contacts only Microsoft Bookings, after the visitor asks', async ({
+    page,
+  }) => {
+    await stubBookings(page);
+    const origins = new Set<string>();
+    page.on('request', request => origins.add(new URL(request.url()).origin));
+    await page.goto('/appointments');
+    await page.waitForLoadState('networkidle');
+    const siteOrigin = new URL(page.url()).origin;
+    expect([...origins].filter(origin => origin !== siteOrigin)).toEqual([]);
+
+    await page.getByRole('button', { name: 'Show booking calendar' }).click();
+    await expect(page.frameLocator('iframe.booking-frame').getByText(BOOKINGS_STUB_TEXT)).toBeVisible();
+    expect([...origins].filter(origin => origin !== siteOrigin)).toEqual([BOOKING_ORIGIN]);
+  });
 
   test('the footer link opens the policy in each language', async ({ page }) => {
     await page.goto('/');

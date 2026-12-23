@@ -52,6 +52,9 @@ export const en = {
   'bookOnline.heading': 'Book Online',
   'bookOnline.intro':
     'Pick a service, a date and a time that work for you. Appointments are held at our San Diego office.',
+  'bookOnline.calendarNotice':
+    'The booking calendar is provided by Microsoft Bookings. If you show it, Microsoft receives your IP address and may use cookies.',
+  'bookOnline.showCalendar': 'Show booking calendar',
   'bookOnline.frameTitle': 'Online booking calendar for our San Diego office',
   'bookOnline.fallback': 'Having trouble with the calendar?',
   'bookOnline.scheduleLink': 'Schedule online',

@@ -10,6 +10,7 @@ import { useTranslate } from '../../../i18n/useLocale';
 import { BOOKING_URL } from '../../../shared/constants/booking.constants';
 import { getBreadcrumbSchema } from '../../../shared/constants/seo-schema.constants';
 import { SITE_URL } from '../../../shared/constants/site.constants';
+import { BookingCalendar } from '../components/BookingCalendar';
 import './BookOnlinePage.css';
 
 /** The page is on the English site only (booking is for the San Diego office). */
@@ -60,9 +61,7 @@ export function BookOnlinePage() {
         <h1 className="book-online-heading">{t('bookOnline.heading')}</h1>
         <p className="book-online-intro">{t('bookOnline.intro')}</p>
 
-        <div className="booking-frame-container">
-          <iframe src={BOOKING_URL} title={t('bookOnline.frameTitle')} className="booking-frame" />
-        </div>
+        <BookingCalendar />
 
         <p className="booking-fallback">
           {t('bookOnline.fallback')}{' '}

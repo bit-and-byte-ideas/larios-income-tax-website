@@ -31,25 +31,6 @@
   max-width: 60ch;
 }
 
-.book-online-page .booking-frame-container {
-  background-color: var(--color-background);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow:
-    0 2px 1px -1px var(--color-accent-beige),
-    0 1px 1px 0 var(--color-accent-beige),
-    0 1px 3px 0 var(--color-accent-beige);
-}
-
-/* The Bookings page scrolls inside the frame; keep the whole calendar on screen. */
-.book-online-page .booking-frame {
-  display: block;
-  width: 100%;
-  height: 80vh;
-  min-height: 700px;
-  border: 0;
-}
-
 .book-online-page .booking-fallback {
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -73,9 +54,5 @@
 
   .book-online-page .book-online-intro {
     font-size: 0.95rem;
-  }
-
-  .book-online-page .booking-frame {
-    min-height: 600px;
   }
 }

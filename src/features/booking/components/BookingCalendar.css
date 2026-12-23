@@ -1,0 +1,66 @@
+.booking-calendar {
+  background-color: var(--color-background);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 2px 1px -1px var(--color-accent-beige),
+    0 1px 1px 0 var(--color-accent-beige),
+    0 1px 3px 0 var(--color-accent-beige);
+}
+
+/* The Bookings page scrolls inside the frame; keep the whole calendar on screen. */
+.booking-calendar .booking-frame {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  min-height: 700px;
+  border: 0;
+}
+
+.booking-calendar--consent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  min-height: 320px;
+  padding: var(--spacing-lg) var(--spacing-md);
+  box-sizing: border-box;
+  color: var(--color-primary-text);
+  text-align: center;
+}
+
+.booking-calendar--consent p {
+  max-width: 45ch;
+  margin: 0;
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.booking-calendar .show-calendar-button {
+  min-height: 44px;
+  padding: 0 2rem;
+  border: none;
+  border-radius: 9999px;
+  background-color: var(--color-primary-text);
+  color: var(--color-background);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.booking-calendar .show-calendar-button:hover {
+  background-color: var(--color-accent-dark);
+}
+
+.booking-calendar .show-calendar-button:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .booking-calendar .booking-frame {
+    min-height: 600px;
+  }
+}

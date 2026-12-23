@@ -45,6 +45,9 @@ export const es: Record<MessageKey, string> = {
   'bookOnline.heading': 'Reservar en Línea',
   'bookOnline.intro':
     'Elija el servicio, la fecha y la hora que más le convengan. Las citas son en nuestra oficina de San Diego.',
+  'bookOnline.calendarNotice':
+    'El calendario de citas lo proporciona Microsoft Bookings. Si lo muestra, Microsoft recibe su dirección IP y puede usar cookies.',
+  'bookOnline.showCalendar': 'Mostrar calendario de citas',
   'bookOnline.frameTitle': 'Calendario de citas en línea de nuestra oficina de San Diego',
   'bookOnline.fallback': '¿Tiene problemas con el calendario?',
   'bookOnline.scheduleLink': 'Agendar en línea',
