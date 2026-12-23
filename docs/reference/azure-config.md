@@ -45,7 +45,7 @@ These headers are sent on every response (`globalHeaders`):
 | `img-src`         | `'self' data:`           | Same-origin images and data URIs       |
 | `font-src`        | `'self'`                 | Self-hosted Roboto only                |
 | `connect-src`     | `'self'`                 | Same-origin requests only              |
-| `frame-src`       | `https://www.google.com` | Google Maps embeds on the contact page |
+| `frame-src`       | `https://www.google.com` | Opt-in Google Maps on the contact page |
 | `object-src`      | `'none'`                 | No plugins                             |
 | `base-uri`        | `'self'`                 | Restricts `<base>`                     |
 | `frame-ancestors` | `'none'`                 | The site cannot be framed              |

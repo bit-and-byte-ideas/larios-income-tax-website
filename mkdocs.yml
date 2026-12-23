@@ -23,6 +23,7 @@ nav:
   - Guides:
       - Adding a Service: guides/adding-services.md
       - Adding Translations: guides/adding-translations.md
+      - Compliance: guides/compliance.md
       - Testing: guides/testing.md
       - Code Quality: guides/code-quality.md
       - CI and Deployment Workflows: guides/ci-cd.md

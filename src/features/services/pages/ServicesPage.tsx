@@ -32,7 +32,7 @@ const SERVICES_SEO_TEXT: Record<Locale, SeoText> = {
       'citizenship services',
       'visa assistance',
       'tax preparation',
-      'immigration attorney',
+      'immigration forms help',
       'certified translations',
       'dual citizenship',
       'global entry',
@@ -98,10 +98,9 @@ export function ServicesPage() {
             key={service.id}
             to={localize(`/services/${service.id}`)}
             className="service-card"
-            aria-label={`View details for ${service.title}`}
           >
             <div className="service-image">
-              <img src={service.image} alt={service.title} />
+              <img src={service.image} alt="" />
             </div>
             <div className="service-content">
               <h2>{service.title.toUpperCase()}</h2>

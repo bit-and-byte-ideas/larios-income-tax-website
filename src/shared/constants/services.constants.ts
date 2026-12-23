@@ -14,6 +14,11 @@ interface ServiceDefinition {
   image: string;
   duration: DurationKey;
   featured: boolean;
+  /**
+   * Immigration service: its page must say, in the page's language, that we are not attorneys
+   * (California Business and Professions Code section 22442.2).
+   */
+  immigration?: boolean;
 }
 
 /**
@@ -40,6 +45,7 @@ export const BUSINESS_SERVICES: readonly ServiceDefinition[] = [
     image: '/assets/images/immigration-services.avif',
     duration: 'services.duration.50min',
     featured: true,
+    immigration: true,
   },
   {
     id: 'translations',
@@ -58,18 +64,21 @@ export const BUSINESS_SERVICES: readonly ServiceDefinition[] = [
     image: '/assets/images/larios_tax_logo_transparent.avif',
     duration: 'services.duration.1hr',
     featured: false,
+    immigration: true,
   },
   {
     id: 'us-citizenship',
     image: '/assets/images/larios_tax_logo_transparent.avif',
     duration: 'services.duration.1hr',
     featured: false,
+    immigration: true,
   },
   {
     id: 'global-entry-sentri',
     image: '/assets/images/larios_tax_logo_transparent.avif',
     duration: 'services.duration.45min',
     featured: false,
+    immigration: true,
   },
   {
     id: 'itins',
@@ -82,6 +91,7 @@ export const BUSINESS_SERVICES: readonly ServiceDefinition[] = [
     image: '/assets/images/larios_tax_logo_transparent.avif',
     duration: 'services.duration.45min',
     featured: false,
+    immigration: true,
   },
 ];
 
@@ -94,6 +104,7 @@ function toService(definition: ServiceDefinition, locale: Locale): Service {
     duration: t(definition.duration),
     consultation: t('services.freeConsultation'),
     featured: definition.featured,
+    immigration: definition.immigration ?? false,
     briefDescription: t(`services.${definition.id}.brief`),
     description: t(`services.${definition.id}.description`),
   };

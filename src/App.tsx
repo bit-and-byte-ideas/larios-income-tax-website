@@ -6,6 +6,7 @@ import { HomePage } from './features/home/pages/HomePage';
 import { ServicesPage } from './features/services/pages/ServicesPage';
 import { ServiceDetailPage } from './features/services/pages/ServiceDetailPage';
 import { ContactPage } from './features/contact/pages/ContactPage';
+import { PrivacyPage } from './features/privacy/pages/PrivacyPage';
 import { NotFoundPage } from './features/not-found/pages/NotFoundPage';
 
 /** The site's pages, mounted once per locale. */
@@ -19,6 +20,7 @@ function LocaleRoutes({ locale }: { locale: Locale }) {
           <Route path="services/:id" element={<ServiceDetailPage />} />
           {/* Book Online is temporarily disabled; it will be re-enabled in the future. */}
           <Route path="contact" element={<ContactPage />} />
+          <Route path="privacy" element={<PrivacyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

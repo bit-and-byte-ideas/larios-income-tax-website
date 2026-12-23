@@ -122,6 +122,25 @@
   letter-spacing: 0.06em;
 }
 
+.site-footer .footer-bottom .footer-disclosure {
+  max-width: 80ch;
+  margin: 0 auto var(--spacing-sm);
+  color: var(--color-background);
+  font-size: 0.95rem;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+
+.site-footer .footer-legal {
+  margin-bottom: var(--spacing-sm);
+  text-align: center;
+}
+
+.site-footer .footer-legal a {
+  color: var(--color-background);
+  text-decoration: underline;
+}
+
 @media (max-width: 768px) {
   .site-footer .footer-content {
     grid-template-columns: 1fr;

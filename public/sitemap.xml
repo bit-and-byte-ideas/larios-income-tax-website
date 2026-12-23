@@ -203,4 +203,21 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- Privacy policy -->
+  <url>
+    <loc>https://lariosincometax.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lariosincometax.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://lariosincometax.com/es/privacy"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://lariosincometax.com/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lariosincometax.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://lariosincometax.com/es/privacy"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

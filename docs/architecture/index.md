@@ -17,6 +17,7 @@ main.tsx                  BrowserRouter, font imports, index.css
                 ├── ServicesPage        /services
                 ├── ServiceDetailPage   /services/:id
                 ├── ContactPage         /contact
+                ├── PrivacyPage         /privacy
                 └── NotFoundPage        any other path
 ```
 
@@ -32,7 +33,7 @@ route definitions.
 - **Catalog-driven business data.** Services and office details are constants. Pages read them; they do not hard-code
   them. See [Services Catalog](../features/services.md).
 - **Strict Content Security Policy.** Scripts and styles must come from the same origin, and the only framed third
-  party is Google Maps. Roboto is self-hosted. See [Azure Configuration](../reference/azure-config.md).
+  party is Google Maps, which loads only when the visitor asks for it. Roboto is self-hosted. See [Azure Configuration](../reference/azure-config.md).
 - **No CSS framework.** Each component has a plain CSS file. Shared values are CSS custom properties. See
   [Styling and Themes](../features/themes.md).
 - **Unknown URLs** fall through to `NotFoundPage` inside the normal layout.

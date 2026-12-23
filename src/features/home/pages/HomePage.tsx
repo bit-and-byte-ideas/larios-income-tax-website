@@ -35,7 +35,7 @@ const HOME_SEO_TEXT: Record<Locale, SeoText> = {
       'citizenship services',
       'translation services',
       'income tax preparation',
-      'immigration attorney',
+      'immigration forms help',
       'tax office near me',
     ],
   },

@@ -20,6 +20,7 @@ describe('HomePage SEO', () => {
     );
     expect(seo.description).toContain('bilingual tax preparation');
     expect(seo.keywords).toContain('income tax services San Diego');
+    expect(seo.keywords).not.toContain('attorney');
     expect(seo.canonical).toBe(`${SITE}/`);
     expect(seo.ogUrl).toBe(`${SITE}/`);
     expect(seo.ogLocale).toBe('en_US');

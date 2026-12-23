@@ -46,6 +46,17 @@ describe('services catalog', () => {
     }
   });
 
+  it('marks the services that need the immigration disclosure', () => {
+    const immigration = getAllServices().filter(service => service.immigration);
+    expect(immigration.map(service => service.id)).toEqual([
+      'immigration-services',
+      'dual-citizenship',
+      'us-citizenship',
+      'global-entry-sentri',
+      'tourist-visas',
+    ]);
+  });
+
   it('finds a service by id in each locale', () => {
     expect(getServiceById('itins')?.title).toBe('ITINs');
     expect(getServiceById('translations', 'es-MX')?.title).toBe('Traducciones');

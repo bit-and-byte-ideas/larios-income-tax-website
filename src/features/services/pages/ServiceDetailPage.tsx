@@ -9,6 +9,7 @@ import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
 import type { Locale } from '../../../i18n/locales';
 import { translate } from '../../../i18n/translate';
 import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants';
+import { ImmigrationDisclosure } from '../../../shared/components/immigration-disclosure/ImmigrationDisclosure';
 import {
   getServiceById,
   type ServiceId,
@@ -29,7 +30,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'en-US': {
       title: 'Tax Preparation Services San Diego & Tijuana | Larios Income Tax',
       description:
-        'Expert tax preparation for individuals and businesses. Maximum refund guarantee. Bilingual service in San Diego and Tijuana. Free consultation available.',
+        'Expert tax preparation for individuals and businesses. We look for the deductions and credits you qualify for. Bilingual service in San Diego and Tijuana. Free consultation available.',
       keywords: [
         'tax preparation San Diego',
         'income tax services',
@@ -42,7 +43,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'es-MX': {
       title: 'Preparación de Impuestos en San Diego y Tijuana | Larios Income Tax',
       description:
-        'Preparación experta de impuestos para personas y negocios. Garantía de reembolso máximo. Servicio bilingüe en San Diego y Tijuana. Consulta gratuita disponible.',
+        'Preparación experta de impuestos para personas y negocios. Buscamos las deducciones y los créditos a los que tiene derecho. Servicio bilingüe en San Diego y Tijuana. Consulta gratuita disponible.',
       keywords: [
         'preparación de impuestos San Diego',
         'preparación de impuestos Tijuana',
@@ -57,7 +58,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'en-US': {
       title: 'Immigration Services San Diego & Tijuana | Visas, Green Cards, Citizenship',
       description:
-        'Comprehensive immigration assistance including family petitions, green cards, naturalization, and DACA. Expert bilingual service in San Diego and Tijuana.',
+        'Bilingual help with immigration forms, including family petitions, green cards, naturalization, and DACA, in San Diego and Tijuana. We are not attorneys.',
       keywords: [
         'immigration services San Diego',
         'immigration services Tijuana',
@@ -70,7 +71,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'es-MX': {
       title: 'Servicios de Inmigración en San Diego y Tijuana | Visas, Green Card, Ciudadanía',
       description:
-        'Asistencia migratoria integral: peticiones familiares, green card, naturalización y DACA. Servicio bilingüe experto en San Diego y Tijuana.',
+        'Ayuda bilingüe con formularios de inmigración: peticiones familiares, green card, naturalización y DACA, en San Diego y Tijuana. No somos abogados.',
       keywords: [
         'servicios de inmigración San Diego',
         'servicios de inmigración Tijuana',
@@ -85,7 +86,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'en-US': {
       title: 'ITIN Application Services San Diego | Individual Taxpayer ID Number',
       description:
-        'Professional ITIN application and renewal services. IRS-authorized Certifying Acceptance Agent. No need to mail original documents. Bilingual assistance available.',
+        'Professional ITIN application and renewal services. IRS-authorized Certifying Acceptance Agent. In most cases, no need to mail original documents. Bilingual assistance available.',
       keywords: [
         'ITIN application services',
         'ITIN San Diego',
@@ -97,7 +98,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'es-MX': {
       title: 'Trámite de ITIN en San Diego | Número de Identificación Personal del Contribuyente',
       description:
-        'Solicitud y renovación de ITIN. Agente Certificador de Aceptación autorizado por el IRS: no necesita enviar sus documentos originales por correo. Atención bilingüe.',
+        'Solicitud y renovación de ITIN. Agente Certificador de Aceptación autorizado por el IRS: en la mayoría de los casos no necesita enviar sus documentos originales por correo. Atención bilingüe.',
       keywords: [
         'trámite de ITIN',
         'ITIN San Diego',
@@ -137,7 +138,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'en-US': {
       title: 'Dual Citizenship Services San Diego & Tijuana | Larios Income Tax',
       description:
-        'Expert assistance with dual citizenship applications. Navigate the complex process with our bilingual team serving San Diego and Tijuana.',
+        'Help with dual citizenship forms and documents from our bilingual team serving San Diego and Tijuana. We are not attorneys.',
       keywords: [
         'dual citizenship',
         'dual citizenship application',
@@ -149,7 +150,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'es-MX': {
       title: 'Doble Nacionalidad en San Diego y Tijuana | Larios Income Tax',
       description:
-        'Asistencia experta con solicitudes de doble nacionalidad. Realice el trámite con nuestro equipo bilingüe en San Diego y Tijuana.',
+        'Ayuda con formularios y documentos de doble nacionalidad de nuestro equipo bilingüe en San Diego y Tijuana. No somos abogados.',
       keywords: [
         'doble nacionalidad',
         'solicitud de doble nacionalidad',
@@ -163,7 +164,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'en-US': {
       title: 'U.S. Citizenship Services San Diego | Naturalization Help',
       description:
-        'Complete U.S. citizenship and naturalization assistance. Preparation for citizenship test, application help, and interview coaching. Bilingual service.',
+        'Help with U.S. citizenship and naturalization forms, documents, and civics test practice. Bilingual service. We are not attorneys.',
       keywords: [
         'US citizenship',
         'naturalization services',
@@ -175,7 +176,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'es-MX': {
       title: 'Ciudadanía Estadounidense en San Diego | Ayuda con la Naturalización',
       description:
-        'Asistencia completa con la ciudadanía y la naturalización en Estados Unidos: preparación para el examen de ciudadanía, ayuda con la solicitud y práctica para la entrevista. Servicio bilingüe.',
+        'Ayuda con los formularios y documentos de ciudadanía y naturalización en Estados Unidos, y práctica para el examen de educación cívica. Servicio bilingüe. No somos abogados.',
       keywords: [
         'ciudadanía estadounidense',
         'servicios de naturalización',
@@ -213,27 +214,25 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
   },
   'e-file-rapid-refund': {
     'en-US': {
-      title: 'E-File & Rapid Refund Services San Diego | Fast Tax Returns',
+      title: 'E-File & Refund Advance Loans San Diego | Larios Income Tax',
       description:
-        'Fast electronic filing with rapid refund options. Get your tax refund in as little as 7-14 days. Secure, accurate, and convenient e-filing service.',
+        'Electronic tax filing with Direct Deposit of your refund. Refund advance loans from a financial institution for taxpayers who qualify.',
       keywords: [
         'e-file taxes',
-        'rapid refund',
-        'fast tax return',
+        'refund advance loan',
         'electronic filing',
-        'quick tax refund',
+        'direct deposit tax refund',
       ],
     },
     'es-MX': {
-      title: 'Declaración Electrónica y Reembolso Rápido en San Diego | Larios Income Tax',
+      title: 'Declaración Electrónica y Préstamos de Anticipo de Reembolso | Larios Income Tax',
       description:
-        'Declaración electrónica de impuestos con opciones de reembolso rápido. Reciba su reembolso en tan solo 7 a 14 días. Un servicio seguro, preciso y conveniente.',
+        'Declaración electrónica de impuestos con Depósito Directo de su reembolso. Préstamos de anticipo de reembolso de una institución financiera para contribuyentes que califiquen.',
       keywords: [
         'declaración electrónica de impuestos',
-        'reembolso rápido',
-        'declaración de impuestos rápida',
+        'préstamo de anticipo de reembolso',
         'e-file',
-        'reembolso de impuestos rápido',
+        'depósito directo de reembolso',
       ],
     },
   },
@@ -241,7 +240,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'en-US': {
       title: 'Tourist Visa Services | U.S. Visitor Visa Assistance',
       description:
-        'Expert assistance with U.S. tourist visa (B-2) applications. Interview preparation, documentation help, and application guidance. Bilingual service.',
+        'Help with U.S. tourist visa (B-2) application forms, documents, and appointment scheduling. Bilingual service. We are not attorneys.',
       keywords: [
         'tourist visa',
         'visitor visa',
@@ -253,7 +252,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
     'es-MX': {
       title: 'Visas de Turista | Asistencia con la Visa de Visitante de EE. UU.',
       description:
-        'Asistencia experta con solicitudes de visa de turista (B-2) para Estados Unidos. Preparación para la entrevista, ayuda con la documentación y orientación en la solicitud. Servicio bilingüe.',
+        'Ayuda con los formularios, los documentos y las citas para solicitar la visa de turista (B-2) de Estados Unidos. Servicio bilingüe. No somos abogados.',
       keywords: [
         'visa de turista',
         'visa de visitante',
@@ -328,6 +327,8 @@ export function ServiceDetailPage() {
               <img src={service.image} alt={service.title} />
             </div>
 
+            {service.immigration && <ImmigrationDisclosure />}
+
             <div className="service-description">
               <h2>{t('serviceDetail.aboutHeading')}</h2>
               <p>{service.description}</p>
@@ -339,11 +340,7 @@ export function ServiceDetailPage() {
               <span className="service-chip">{service.consultation}</span>
             </div>
 
-            <a
-              className="book-now-button"
-              href={phoneLink}
-              aria-label={t('serviceDetail.callAriaLabel')}
-            >
+            <a className="book-now-button" href={phoneLink}>
               <span>{t('serviceDetail.callButton')}</span>
             </a>
           </div>

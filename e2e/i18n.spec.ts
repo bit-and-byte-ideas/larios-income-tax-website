@@ -32,8 +32,8 @@ test.describe('Spanish site', () => {
     await page.goto('/services/itins');
     await page.getByRole('button', { name: 'Switch to Español' }).click();
     await expect(page).toHaveURL(/\/es\/services\/itins$/);
-    await expect(page.getByRole('button', { name: 'Switch to Español' })).toBeDisabled();
-    await page.getByRole('button', { name: 'Switch to English' }).click();
+    await expect(page.getByRole('button', { name: 'Cambiar a Español' })).toBeDisabled();
+    await page.getByRole('button', { name: 'Cambiar a English' }).click();
     await expect(page).toHaveURL(/\/services\/itins$/);
     await expect(page).not.toHaveURL(/\/es\//);
   });

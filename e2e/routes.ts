@@ -11,7 +11,13 @@ export const SERVICE_IDS = [
   'tourist-visas',
 ] as const;
 
-const APP_PATHS = ['/', '/services', ...SERVICE_IDS.map(id => `/services/${id}`), '/contact'];
+const APP_PATHS = [
+  '/',
+  '/services',
+  ...SERVICE_IDS.map(id => `/services/${id}`),
+  '/contact',
+  '/privacy',
+];
 
 export const ENGLISH_PATHS = APP_PATHS;
 export const SPANISH_PATHS = APP_PATHS.map(path => (path === '/' ? '/es/' : `/es${path}`));

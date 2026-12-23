@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Link } from 'react-router';
 import {
   getAlternateLocales,
   getLocalizedUrl,
@@ -13,8 +14,9 @@ import {
 } from '../../../shared/constants/seo-schema.constants';
 import { SITE_URL } from '../../../shared/constants/site.constants';
 import { PhoneIcon } from '../../../shared/components/icons';
-import { useLocale, useTranslate } from '../../../i18n/useLocale';
-import { getLocationData, getSafeMapSrc } from '../location-data';
+import { useLocale, useLocalizedPath, useTranslate } from '../../../i18n/useLocale';
+import { OfficeMap } from '../components/OfficeMap';
+import { getLocationData } from '../location-data';
 import './ContactPage.css';
 
 function getUnitedStatesSeo(): PageSeo {
@@ -91,6 +93,7 @@ function getMexicoSeo(): PageSeo {
 export function ContactPage() {
   const locale = useLocale();
   const t = useTranslate();
+  const localize = useLocalizedPath();
   const location = useMemo(() => getLocationData(locale), [locale]);
 
   usePageSeo(useMemo(() => (locale === 'es-MX' ? getMexicoSeo() : getUnitedStatesSeo()), [locale]));
@@ -133,17 +136,13 @@ export function ContactPage() {
               </div>
             </div>
 
-            <div className="map-container">
-              <iframe
-                src={getSafeMapSrc(location.mapSrc)}
-                title={location.address}
-                width="100%"
-                height="400"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
+            <p className="privacy-notice">
+              {t('contactPage.privacyNotice')}{' '}
+              <Link to={localize('/privacy')}>{t('contactPage.privacyLink')}</Link>
+            </p>
+
+            {/* The key resets the visitor's choice when the language, and so the office, changes. */}
+            <OfficeMap key={locale} address={location.address} mapSrc={location.mapSrc} />
           </div>
         </div>
       </div>

@@ -18,8 +18,12 @@ test.describe('Contact Page', () => {
     expect(href).toMatch(/^tel:/);
   });
 
-  test('renders a Google Maps iframe', async ({ page }) => {
-    const mapFrame = page.locator('.map-container iframe');
-    await expect(mapFrame).toBeVisible();
+  test('loads Google Maps only after the visitor selects "Show map"', async ({ page }) => {
+    await expect(page.locator('iframe')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Show map' }).click();
+    await expect(page.locator('.office-map iframe')).toHaveAttribute(
+      'src',
+      /^https:\/\/www\.google\.com\/maps\/embed/,
+    );
   });
 });

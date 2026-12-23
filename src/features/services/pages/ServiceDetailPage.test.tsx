@@ -45,7 +45,7 @@ describe('ServiceDetailPage', () => {
       const button = container.querySelector('.book-now-button') as HTMLAnchorElement;
       expect(button.textContent?.trim()).toContain('Call Us For an Appointment');
       expect(button.href).toContain('tel:');
-      expect(button).toHaveAccessibleName('Call us to schedule an appointment');
+      expect(button).toHaveAccessibleName('Call Us For an Appointment');
     });
 
     it('should display service image', () => {
@@ -92,7 +92,7 @@ describe('ServiceDetailPage', () => {
   describe.each([
     ['immigration-services', 'Immigration Services', '50 min'],
     ['translations', 'Translations', '1 hr 50 min'],
-    ['e-file-rapid-refund', 'E-File & Rapid Refund', '30 min'],
+    ['e-file-rapid-refund', 'E-File & Refund Advance Loans', '30 min'],
     ['dual-citizenship', 'Dual Citizenship', '1 hr'],
     ['itins', 'ITINs', '40 min'],
   ])('%s', (id, title, duration) => {
@@ -119,6 +119,27 @@ describe('ServiceDetailPage', () => {
       '1 hr 50 min',
       'Consulta Gratuita',
     ]);
+  });
+
+  describe('immigration disclosure', () => {
+    it.each(BUSINESS_SERVICES.map(({ id, immigration = false }) => [id, immigration] as const))(
+      '%s: shown is %s, in both languages',
+      (id, immigration) => {
+        const english = renderService(id);
+        const englishText = english.container.querySelector('.immigration-disclosure')?.textContent;
+        english.unmount();
+        const spanish = renderService(id, 'es-MX');
+        const spanishText = spanish.container.querySelector('.immigration-disclosure')?.textContent;
+
+        if (immigration) {
+          expect(englishText).toContain('We are not attorneys.');
+          expect(spanishText).toContain('No somos abogados.');
+        } else {
+          expect(englishText).toBeUndefined();
+          expect(spanishText).toBeUndefined();
+        }
+      },
+    );
   });
 
   describe('SEO', () => {
