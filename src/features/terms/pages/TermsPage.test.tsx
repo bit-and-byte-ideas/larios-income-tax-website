@@ -7,7 +7,7 @@ import { renderWithProviders } from '../../../test/render';
 import { TERMS } from '../terms.content';
 import { TermsPage } from './TermsPage';
 
-const SITE = 'https://lariosincometax.com';
+const SITE = 'https://www.lariosincometax.com';
 
 const renderPage = (locale: Locale = 'en-US') =>
   renderWithProviders(<TermsPage />, {
