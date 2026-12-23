@@ -60,13 +60,14 @@ See [Internationalization](docs/architecture/i18n.md) and [Adding Translations](
 
 ## Deployment
 
-The site deploys to [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/) through two GitHub
+The site deploys to [Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/) through three GitHub
 Actions workflows:
 
-| Workflow              | Trigger                                                   | GitHub environment |
-| --------------------- | --------------------------------------------------------- | ------------------ |
-| `deploy-app-dev.yml`  | every push to `main`, or manually                         | `dev`              |
-| `deploy-app-prod.yml` | a GitHub release is published, or manually for a `v*` tag | `prod`             |
+| Workflow                 | Trigger                                                   | GitHub environment |
+| ------------------------ | --------------------------------------------------------- | ------------------ |
+| `deploy-app-dev.yml`     | every push to `main`, or manually                         | `dev`              |
+| `deploy-app-preview.yml` | pull request to `main` (temporary preview site)           | `dev`              |
+| `deploy-app-prod.yml`    | a GitHub release is published, or manually for a `v*` tag | `prod`             |
 
 Each GitHub environment needs the secret `AZURE_STATIC_WEB_APPS_API_TOKEN` (its Static Web App's deployment token) and
 the variable `SITE_URL`. Azure resources, DNS and custom domains are managed in `bit-and-byte-ideas/platform-foundation`.
