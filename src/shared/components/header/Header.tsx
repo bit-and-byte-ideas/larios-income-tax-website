@@ -30,6 +30,7 @@ export function Header() {
             sizes="(max-width: 640px) 300px, (max-width: 968px) 400px, (max-width: 1200px) 500px, 600px"
             width={1728}
             height={340}
+            decoding="async"
             alt={`${BUSINESS_INFO.name} Logo`}
             className="header-logo-icon"
           />
