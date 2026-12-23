@@ -19,9 +19,9 @@ const LOCALE: Locale = 'en-US';
 function getBookOnlineSeo(): PageSeo {
   return {
     metadata: {
-      title: 'Book an Appointment Online | Larios Income Tax & Immigration San Diego',
+      title: 'Book an Appointment Online | Larios Income Tax San Diego',
       description:
-        'Book your tax preparation, immigration or translation appointment online at our San Diego office. Pick a service, date and time that work for you. Bilingual service, free consultation.',
+        'Book a tax preparation, immigration or translation appointment at our San Diego office. Pick the service, date and time. Bilingual, free consultation.',
       keywords: [
         'book tax appointment San Diego',
         'schedule tax preparation',

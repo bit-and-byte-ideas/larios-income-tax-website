@@ -46,9 +46,7 @@ describe('BookOnlinePage', () => {
     it('sets English metadata, canonical, an English-only hreflang and breadcrumbs', () => {
       renderPage();
       const seo = getHeadSeo();
-      expect(seo.title).toBe(
-        'Book an Appointment Online | Larios Income Tax & Immigration San Diego',
-      );
+      expect(seo.title).toBe('Book an Appointment Online | Larios Income Tax San Diego');
       expect(seo.description?.length).toBeGreaterThan(50);
       expect(seo.canonical).toBe(`${SITE}/appointments`);
       expect(seo.ogUrl).toBe(`${SITE}/appointments`);

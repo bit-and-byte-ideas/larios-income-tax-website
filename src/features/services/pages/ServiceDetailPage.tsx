@@ -29,9 +29,9 @@ import './ServiceDetailPage.css';
 const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
   'tax-preparation': {
     'en-US': {
-      title: 'Tax Preparation Services San Diego & Tijuana | Larios Income Tax',
+      title: 'Tax Preparation in San Diego & Tijuana | Larios Income Tax',
       description:
-        'Expert tax preparation for individuals and businesses. We look for the deductions and credits you qualify for. Bilingual service in San Diego and Tijuana. Free consultation available.',
+        'Tax preparation for individuals and businesses. We look for the deductions and credits you qualify for. Bilingual, in San Diego and Tijuana. Free consultation.',
       keywords: [
         'tax preparation San Diego',
         'income tax services',
@@ -42,9 +42,9 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
       ],
     },
     'es-MX': {
-      title: 'Preparación de Impuestos en San Diego y Tijuana | Larios Income Tax',
+      title: 'Preparación de Impuestos en San Diego y Tijuana | Larios',
       description:
-        'Preparación experta de impuestos para personas y negocios. Buscamos las deducciones y los créditos a los que tiene derecho. Servicio bilingüe en San Diego y Tijuana. Consulta gratuita disponible.',
+        'Preparación de impuestos para personas y negocios. Buscamos las deducciones y los créditos a los que tiene derecho. Servicio bilingüe en San Diego y Tijuana.',
       keywords: [
         'preparación de impuestos San Diego',
         'preparación de impuestos Tijuana',
@@ -57,7 +57,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
   },
   'immigration-services': {
     'en-US': {
-      title: 'Immigration Services San Diego & Tijuana | Visas, Green Cards, Citizenship',
+      title: 'Immigration Services in San Diego & Tijuana | Larios',
       description:
         'Bilingual help with immigration forms, including family petitions, green cards, naturalization, and DACA, in San Diego and Tijuana. We are not attorneys.',
       keywords: [
@@ -70,7 +70,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
       ],
     },
     'es-MX': {
-      title: 'Servicios de Inmigración en San Diego y Tijuana | Visas, Green Card, Ciudadanía',
+      title: 'Servicios de Inmigración en San Diego y Tijuana | Larios',
       description:
         'Ayuda bilingüe con formularios de inmigración: peticiones familiares, green card, naturalización y DACA, en San Diego y Tijuana. No somos abogados.',
       keywords: [
@@ -85,9 +85,9 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
   },
   itins: {
     'en-US': {
-      title: 'ITIN Application Services San Diego | Individual Taxpayer ID Number',
+      title: 'ITIN Application Services in San Diego | Larios Income Tax',
       description:
-        'Professional ITIN application and renewal services. IRS-authorized Certifying Acceptance Agent. In most cases, no need to mail original documents. Bilingual assistance available.',
+        'ITIN applications and renewals with a Certifying Acceptance Agent: in most cases, you do not need to mail your original documents. Bilingual help.',
       keywords: [
         'ITIN application services',
         'ITIN San Diego',
@@ -97,9 +97,9 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
       ],
     },
     'es-MX': {
-      title: 'Trámite de ITIN en San Diego | Número de Identificación Personal del Contribuyente',
+      title: 'Trámite de ITIN en San Diego | Larios Income Tax',
       description:
-        'Solicitud y renovación de ITIN. Agente Certificador de Aceptación autorizado por el IRS: en la mayoría de los casos no necesita enviar sus documentos originales por correo. Atención bilingüe.',
+        'Solicitud y renovación de ITIN con un Agente Certificador de Aceptación: casi siempre sin enviar sus documentos originales por correo. Atención bilingüe.',
       keywords: [
         'trámite de ITIN',
         'ITIN San Diego',
@@ -111,7 +111,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
   },
   translations: {
     'en-US': {
-      title: 'Certified Translation Services San Diego & Tijuana | Larios Income Tax',
+      title: 'Certified Translations in San Diego & Tijuana | Larios',
       description:
         'Professional certified translation services for legal documents, immigration papers, and more. English to Spanish and Spanish to English. Fast turnaround.',
       keywords: [
@@ -123,7 +123,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
       ],
     },
     'es-MX': {
-      title: 'Traducciones Certificadas en San Diego y Tijuana | Larios Income Tax',
+      title: 'Traducciones Certificadas en San Diego y Tijuana | Larios',
       description:
         'Traducciones certificadas profesionales de documentos legales, migratorios y más. Del inglés al español y del español al inglés. Entrega rápida.',
       keywords: [
@@ -137,7 +137,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
   },
   'dual-citizenship': {
     'en-US': {
-      title: 'Dual Citizenship Services San Diego & Tijuana | Larios Income Tax',
+      title: 'Dual Citizenship Services in San Diego & Tijuana | Larios',
       description:
         'Help with dual citizenship forms and documents from our bilingual team serving San Diego and Tijuana. We are not attorneys.',
       keywords: [
@@ -149,7 +149,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
       ],
     },
     'es-MX': {
-      title: 'Doble Nacionalidad en San Diego y Tijuana | Larios Income Tax',
+      title: 'Doble Nacionalidad en San Diego y Tijuana | Larios',
       description:
         'Ayuda con formularios y documentos de doble nacionalidad de nuestro equipo bilingüe en San Diego y Tijuana. No somos abogados.',
       keywords: [
@@ -175,9 +175,9 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
       ],
     },
     'es-MX': {
-      title: 'Ciudadanía Estadounidense en San Diego | Ayuda con la Naturalización',
+      title: 'Ciudadanía Estadounidense en San Diego | Naturalización',
       description:
-        'Ayuda con los formularios y documentos de ciudadanía y naturalización en Estados Unidos, y práctica para el examen de educación cívica. Servicio bilingüe. No somos abogados.',
+        'Ayuda con formularios y documentos de ciudadanía y naturalización de EE. UU. y práctica para el examen de educación cívica. Bilingüe. No somos abogados.',
       keywords: [
         'ciudadanía estadounidense',
         'servicios de naturalización',
@@ -189,9 +189,9 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
   },
   'global-entry-sentri': {
     'en-US': {
-      title: 'Global Entry & SENTRI Application Services | Trusted Traveler Programs',
+      title: 'Global Entry & SENTRI Application Help | Larios Income Tax',
       description:
-        'Professional assistance with Global Entry and SENTRI applications. Fast-track your border crossings. Expert guidance through the entire application process.',
+        'Help with Global Entry and SENTRI application forms and documents from our bilingual team. We are not attorneys.',
       keywords: [
         'global entry',
         'SENTRI application',
@@ -201,9 +201,9 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
       ],
     },
     'es-MX': {
-      title: 'Trámite de Global Entry y SENTRI | Programas de Viajero Confiable',
+      title: 'Trámite de Global Entry y SENTRI | Larios Income Tax',
       description:
-        'Asistencia profesional con solicitudes de Global Entry y SENTRI. Cruce la frontera más rápido. Le guiamos durante todo el proceso de solicitud.',
+        'Ayuda con los formularios y documentos de las solicitudes de Global Entry y SENTRI, de nuestro equipo bilingüe. No somos abogados.',
       keywords: [
         'Global Entry',
         'solicitud de SENTRI',
@@ -226,9 +226,9 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
       ],
     },
     'es-MX': {
-      title: 'Declaración Electrónica y Préstamos de Anticipo de Reembolso | Larios Income Tax',
+      title: 'E-File y Préstamos de Anticipo de Reembolso | Larios',
       description:
-        'Declaración electrónica de impuestos con Depósito Directo de su reembolso. Préstamos de anticipo de reembolso de una institución financiera para contribuyentes que califiquen.',
+        'Declaración electrónica con Depósito Directo de su reembolso. Préstamos de anticipo de reembolso de una institución financiera, para quienes califiquen.',
       keywords: [
         'declaración electrónica de impuestos',
         'préstamo de anticipo de reembolso',
@@ -251,7 +251,7 @@ const SERVICE_METADATA: Record<ServiceId, Record<Locale, SeoText>> = {
       ],
     },
     'es-MX': {
-      title: 'Visas de Turista | Asistencia con la Visa de Visitante de EE. UU.',
+      title: 'Visa de Turista de EE. UU. (B-2) | Larios Income Tax',
       description:
         'Ayuda con los formularios, los documentos y las citas para solicitar la visa de turista (B-2) de Estados Unidos. Servicio bilingüe. No somos abogados.',
       keywords: [

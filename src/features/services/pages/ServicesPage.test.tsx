@@ -111,7 +111,7 @@ describe('ServicesPage', () => {
     it('sets English metadata, canonical and breadcrumbs', () => {
       renderWithProviders(<ServicesPage />, { path: '/services' });
       const seo = getHeadSeo();
-      expect(seo.title).toBe('Our Services | Tax, Immigration & Translation | Larios Income Tax');
+      expect(seo.title).toBe('Tax, Immigration & Translation Services | Larios Income Tax');
       expect(seo.keywords).not.toContain('attorney');
       expect(seo.canonical).toBe(`${SITE}/services`);
       expect(seo.ogUrl).toBe(`${SITE}/services`);
@@ -126,9 +126,7 @@ describe('ServicesPage', () => {
     it('sets Spanish metadata, a self-referencing canonical and Spanish breadcrumbs', () => {
       renderWithProviders(<ServicesPage />, { path: '/es/services', locale: 'es-MX' });
       const seo = getHeadSeo();
-      expect(seo.title).toBe(
-        'Nuestros Servicios | Impuestos, Inmigración y Traducciones | Larios Income Tax',
-      );
+      expect(seo.title).toBe('Impuestos, Inmigración y Traducciones | Larios Income Tax');
       expect(seo.description).toContain('traducciones certificadas');
       expect(seo.keywords).toContain('servicios de inmigración');
       expect(seo.canonical).toBe(`${SITE}/es/services`);

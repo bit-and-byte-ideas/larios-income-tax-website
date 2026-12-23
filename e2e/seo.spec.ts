@@ -73,7 +73,7 @@ test.describe('SEO', () => {
   test('Spanish pages have Spanish titles', async ({ page }) => {
     for (const [path, title] of [
       ['/es/', /Larios Income Tax e Inmigración/],
-      ['/es/services', /Nuestros Servicios/],
+      ['/es/services', /Impuestos, Inmigración y Traducciones/],
       ['/es/services/tax-preparation', /Preparación de Impuestos/],
       ['/es/contact', /Contáctenos Tijuana/],
     ] as const) {

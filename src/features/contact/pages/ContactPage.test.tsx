@@ -169,7 +169,7 @@ describe('ContactPage', () => {
     it('sets English metadata, canonical and breadcrumbs', () => {
       renderWithProviders(<ContactPage />, { path: '/contact' });
       const seo = getHeadSeo();
-      expect(seo.title).toBe('Contact Us San Diego | Larios Income Tax & Immigration Office');
+      expect(seo.title).toBe('Contact Us San Diego | Larios Income Tax & Immigration');
       expect(seo.canonical).toBe(`${SITE}/contact`);
       expect(seo.ogLocale).toBe('en_US');
       expect(seo.alternates).toEqual(ALTERNATES);
@@ -182,7 +182,7 @@ describe('ContactPage', () => {
     it('sets Spanish metadata, a self-referencing canonical and Spanish breadcrumbs', () => {
       renderWithProviders(<ContactPage />, { path: '/es/contact', locale: 'es-MX' });
       const seo = getHeadSeo();
-      expect(seo.title).toBe('Contáctenos Tijuana | Oficina Larios Income Tax e Inmigración');
+      expect(seo.title).toBe('Contáctenos Tijuana | Larios Income Tax e Inmigración');
       expect(seo.canonical).toBe(`${SITE}/es/contact`);
       expect(seo.ogUrl).toBe(`${SITE}/es/contact`);
       expect(seo.ogLocale).toBe('es_MX');

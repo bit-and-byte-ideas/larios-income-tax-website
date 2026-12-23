@@ -22,9 +22,9 @@ import './ContactPage.css';
 function getUnitedStatesSeo(): PageSeo {
   return {
     metadata: {
-      title: 'Contact Us San Diego | Larios Income Tax & Immigration Office',
+      title: 'Contact Us San Diego | Larios Income Tax & Immigration',
       description:
-        'Visit our San Diego office at 3317 El Cajon Blvd. Call (619) 972-3350 for bilingual tax and immigration services. Free consultation available. Serving San Diego and Tijuana.',
+        'Visit our San Diego office at 3317 El Cajon Blvd. or call (619) 972-3350 for bilingual tax and immigration services. Free consultation.',
       keywords: [
         'tax office San Diego',
         'immigration office San Diego',
@@ -58,9 +58,9 @@ function getUnitedStatesSeo(): PageSeo {
 function getMexicoSeo(): PageSeo {
   return {
     metadata: {
-      title: 'Contáctenos Tijuana | Oficina Larios Income Tax e Inmigración',
+      title: 'Contáctenos Tijuana | Larios Income Tax e Inmigración',
       description:
-        'Visite nuestra oficina en Tijuana, Av. Las Plazas No. 17101-1. Llame al (619) 949-8007 para servicios bilingües de impuestos e inmigración. Consulta gratuita disponible.',
+        'Visite nuestra oficina en Tijuana, Av. Las Plazas No. 17101-1, o llame al (619) 949-8007. Impuestos e inmigración, servicio bilingüe. Consulta gratuita.',
       keywords: [
         'servicios de impuestos Tijuana',
         'servicios de inmigración Tijuana',
