@@ -72,7 +72,7 @@ test.describe('Book Online page', () => {
     await page.goto('/appointments');
     await expect(page.locator('link[rel="alternate"][hreflang="en-US"]')).toHaveAttribute(
       'href',
-      'https://lariosincometax.com/appointments',
+      'https://www.lariosincometax.com/appointments',
     );
     await expect(page.locator('link[rel="alternate"][hreflang="es-MX"]')).toHaveCount(0);
   });

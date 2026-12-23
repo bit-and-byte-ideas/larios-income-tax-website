@@ -1,7 +1,7 @@
 import { test, expect } from './test';
 import { ALL_PATHS, ENGLISH_ONLY_PATHS, ENGLISH_PATHS, SPANISH_PATHS } from './routes';
 
-const SITE = 'https://lariosincometax.com';
+const SITE = 'https://www.lariosincometax.com';
 
 interface JsonLdNode {
   '@type': string;

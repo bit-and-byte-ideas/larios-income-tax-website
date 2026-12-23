@@ -95,7 +95,7 @@ browser still applies the site's CSP to the stubbed frame, so a missing `frame-s
 One test loads the real calendar. It runs only against an HTTPS site:
 
 ```bash
-E2E_BASE_URL=https://lariosincometax.com pnpm test:e2e e2e/appointments.spec.ts
+E2E_BASE_URL=https://www.lariosincometax.com pnpm test:e2e e2e/appointments.spec.ts
 ```
 
 ## Next Steps

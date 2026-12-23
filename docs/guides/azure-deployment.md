@@ -18,7 +18,7 @@ Do this for `dev` and for `prod`:
 2. In the repository, go to **Settings > Environments** and create the environment.
 3. Add the secret `AZURE_STATIC_WEB_APPS_API_TOKEN` with the deployment token. Keep it in the environment, not at the
    repository level.
-4. Add the variable `SITE_URL` with the public URL, for example `https://lariosincometax.com`.
+4. Add the variable `SITE_URL` with the public URL, for example `https://www.lariosincometax.com`.
 5. On `prod` only, add required reviewers.
 6. On `dev` only, under **Deployment branches and tags**, allow the branch patterns `main` and `refs/pull/*/merge`. Pull
    request previews need the second one. GitHub does not give secrets to pull requests from forks.

@@ -8,7 +8,7 @@ environment variables to build or run.
 The public origin is a constant in `src/shared/constants/site.constants.ts`:
 
 ```typescript
-export const SITE_URL = 'https://lariosincometax.com';
+export const SITE_URL = 'https://www.lariosincometax.com';
 ```
 
 Canonical, hreflang, Open Graph and JSON-LD URLs are all built from this value.
@@ -20,7 +20,7 @@ The deploy workflows read the `SITE_URL` variable of the GitHub environment and 
 site. To use it, read the variable in `site.constants.ts` with a fallback:
 
 ```typescript
-export const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'https://lariosincometax.com';
+export const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'https://www.lariosincometax.com';
 ```
 
 !!! warning

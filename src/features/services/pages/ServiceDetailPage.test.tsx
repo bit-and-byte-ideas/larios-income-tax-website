@@ -167,7 +167,7 @@ describe('ServiceDetailPage', () => {
   });
 
   describe('SEO', () => {
-    const SITE = 'https://lariosincometax.com';
+    const SITE = 'https://www.lariosincometax.com';
 
     afterEach(resetHead);
 

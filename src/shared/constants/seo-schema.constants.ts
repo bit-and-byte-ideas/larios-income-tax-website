@@ -1,4 +1,5 @@
 import { BUSINESS_INFO } from './business-info.constants';
+import { SITE_URL } from './site.constants';
 import type { Service } from '../models/service.model';
 import type { JsonLd } from '../models/seo.model';
 
@@ -10,11 +11,11 @@ export function getOrganizationSchema(): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    '@id': 'https://lariosincometax.com/#organization',
+    '@id': `${SITE_URL}/#organization`,
     name: BUSINESS_INFO.nameFull,
     alternateName: BUSINESS_INFO.name,
-    url: 'https://lariosincometax.com',
-    logo: 'https://lariosincometax.com/assets/images/larios_tax_logo_transparent.avif',
+    url: SITE_URL,
+    logo: `${SITE_URL}/assets/images/larios_tax_logo_transparent.avif`,
     description: BUSINESS_INFO.tagline,
     sameAs: [BUSINESS_INFO.socialMedia.facebook, BUSINESS_INFO.socialMedia.instagram],
     contactPoint: [
@@ -38,10 +39,10 @@ export function getUSLocalBusinessSchema(): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://lariosincometax.com/contact/united-states#localbusiness',
+    '@id': `${SITE_URL}/contact/united-states#localbusiness`,
     name: `${BUSINESS_INFO.nameFull} - San Diego`,
-    image: 'https://lariosincometax.com/assets/images/larios_tax_logo_transparent.avif',
-    url: 'https://lariosincometax.com',
+    image: `${SITE_URL}/assets/images/larios_tax_logo_transparent.avif`,
+    url: SITE_URL,
     telephone: usLocation.contact.phoneFormatted,
     email: usLocation.contact.email,
     priceRange: '$$',
@@ -110,10 +111,10 @@ export function getMexicoLocalBusinessSchema(): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    '@id': 'https://lariosincometax.com/contact/mexico#localbusiness',
+    '@id': `${SITE_URL}/contact/mexico#localbusiness`,
     name: `${BUSINESS_INFO.nameFull} - Tijuana`,
-    image: 'https://lariosincometax.com/assets/images/larios_tax_logo_transparent.avif',
-    url: 'https://lariosincometax.com',
+    image: `${SITE_URL}/assets/images/larios_tax_logo_transparent.avif`,
+    url: SITE_URL,
     telephone: mexicoLocation.contact.phoneFormatted,
     email: mexicoLocation.contact.email,
     priceRange: '$$',
@@ -181,14 +182,14 @@ export function getServiceSchema(service: Service): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    '@id': `https://lariosincometax.com/services/${service.id}#service`,
+    '@id': `${SITE_URL}/services/${service.id}#service`,
     serviceType: service.title,
     name: service.title,
     description: service.description,
     provider: {
       '@type': 'Organization',
       name: BUSINESS_INFO.nameFull,
-      url: 'https://lariosincometax.com',
+      url: SITE_URL,
     },
     areaServed: [
       {
@@ -236,7 +237,7 @@ export function getServicesListSchema(services: Service[]): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    '@id': 'https://lariosincometax.com/services#serviceslist',
+    '@id': `${SITE_URL}/services#serviceslist`,
     name: 'Tax and Immigration Services',
     description: 'Complete list of services offered by Larios Income Tax and Immigration',
     numberOfItems: services.length,
@@ -245,10 +246,10 @@ export function getServicesListSchema(services: Service[]): JsonLd {
       position: index + 1,
       item: {
         '@type': 'Service',
-        '@id': `https://lariosincometax.com/services/${service.id}#service`,
+        '@id': `${SITE_URL}/services/${service.id}#service`,
         name: service.title,
         description: service.briefDescription,
-        url: `https://lariosincometax.com/services/${service.id}`,
+        url: `${SITE_URL}/services/${service.id}`,
       },
     })),
   };
@@ -262,12 +263,12 @@ export function getWebSiteSchema(): JsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    '@id': 'https://lariosincometax.com/#website',
-    url: 'https://lariosincometax.com',
+    '@id': `${SITE_URL}/#website`,
+    url: SITE_URL,
     name: BUSINESS_INFO.nameFull,
     description: BUSINESS_INFO.tagline,
     publisher: {
-      '@id': 'https://lariosincometax.com/#organization',
+      '@id': `${SITE_URL}/#organization`,
     },
     inLanguage: ['en-US', 'es-MX'],
   };

@@ -12,10 +12,13 @@ URL, hreflang alternates and JSON-LD structured data. The work happens in the br
   JSON-LD when the page unmounts. Pass a memoized value so the effect runs only when the page changes. Passing `null`
   applies nothing.
 - `src/core/seo/localized-urls.ts` builds the URLs for a page in a locale. `getLocalizedUrl(path, locale)` returns the
-  absolute URL (`('/services', 'es-MX')` gives `https://lariosincometax.com/es/services`). `getAlternateLocales(path)`
+  absolute URL (`('/services', 'es-MX')` gives `https://www.lariosincometax.com/es/services`). `getAlternateLocales(path)`
   returns the hreflang alternates for the languages the page exists in (both, except English-only `/appointments`).
   `getOgLocale(locale)` returns `en_US` or `es_MX`.
-- `src/shared/constants/site.constants.ts` holds `SITE_URL`, the origin used for every absolute URL.
+- `src/shared/constants/site.constants.ts` holds `SITE_URL`, the origin used for every absolute URL:
+  `https://www.lariosincometax.com`. The hosting redirects the bare domain to `www` with a 301, so canonical, hreflang,
+  sitemap and JSON-LD URLs must use `www` too, or they point search engines at a redirect.
+  `src/shared/constants/site.constants.test.ts` fails if `index.html` or a file in `public/` uses another origin.
 
 ## Localized Metadata
 

@@ -158,8 +158,8 @@ the calendar does not load from `http://localhost`. The e2e suite stubs it with 
 
 One build serves both languages; the locale comes from the URL:
 
-- English (en-US, primary market United States): `https://lariosincometax.com/`
-- Spanish (es-MX, secondary market Mexico): `https://lariosincometax.com/es/`
+- English (en-US, primary market United States): `https://www.lariosincometax.com/`
+- Spanish (es-MX, secondary market Mexico): `https://www.lariosincometax.com/es/`
 
 `src/i18n/` holds the pieces:
 

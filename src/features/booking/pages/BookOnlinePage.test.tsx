@@ -6,7 +6,7 @@ import { getHeadSeo, resetHead } from '../../../test/head';
 import { renderWithProviders } from '../../../test/render';
 import { BookOnlinePage } from './BookOnlinePage';
 
-const SITE = 'https://lariosincometax.com';
+const SITE = 'https://www.lariosincometax.com';
 
 function renderPage() {
   return renderWithProviders(<BookOnlinePage />, { path: '/appointments' });
