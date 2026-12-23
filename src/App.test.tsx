@@ -60,13 +60,18 @@ describe('App', () => {
     expect(screen.queryByTitle(/calendar|calendario/i)).not.toBeInTheDocument();
   });
 
-  it('switching the booking page to Spanish shows the Spanish contact page', async () => {
-    const user = userEvent.setup();
-    renderApp('/appointments');
-    await user.click(screen.getByRole('button', { name: 'Switch to Español' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'CONTÁCTENOS' })).toBeInTheDocument();
-    expect(document.documentElement.lang).toBe('es-MX');
-  });
+  // The router also serves the booking page at /appointments/ and /Appointments.
+  it.each(['/appointments', '/appointments/', '/Appointments'])(
+    'switching the booking page (%s) to Spanish shows the Spanish contact page',
+    async path => {
+      const user = userEvent.setup();
+      renderApp(path);
+      expect(screen.getByRole('heading', { level: 1, name: 'Book Online' })).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: 'Switch to Español' }));
+      expect(screen.getByRole('heading', { level: 1, name: 'CONTÁCTENOS' })).toBeInTheDocument();
+      expect(document.documentElement.lang).toBe('es-MX');
+    },
+  );
 
   it('shows a not-found page for unknown URLs in each locale', () => {
     const { unmount } = renderApp('/no-such-page');

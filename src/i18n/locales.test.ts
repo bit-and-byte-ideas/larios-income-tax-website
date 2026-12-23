@@ -59,10 +59,20 @@ describe('page locales', () => {
     expect(isPageAvailable('/appointments', 'es-MX')).toBe(false);
   });
 
+  it('matches the booking page with any case and a trailing slash, as the router does', () => {
+    expect(getPageLocales('/appointments/')).toEqual(['en-US']);
+    expect(isPageAvailable('/Appointments', 'es-MX')).toBe(false);
+    expect(getPageLocales('/')).toEqual(LOCALES);
+  });
+
   it.each([
     ['/services/itins', 'es-MX', '/services/itins'],
     ['/appointments', 'en-US', '/appointments'],
     ['/appointments', 'es-MX', '/contact'],
+    // React Router matches these to the booking page too.
+    ['/appointments/', 'es-MX', '/contact'],
+    ['/Appointments', 'es-MX', '/contact'],
+    ['/APPOINTMENTS//', 'es-MX', '/contact'],
   ] as const)('getPageInLocale(%s, %s) is %s', (path, locale, expected) => {
     expect(getPageInLocale(path, locale)).toBe(expected);
   });

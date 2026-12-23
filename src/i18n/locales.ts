@@ -56,9 +56,18 @@ const SINGLE_LOCALE_PAGES: Readonly<Record<string, SingleLocalePage>> = {
   '/appointments': { locale: 'en-US', fallback: '/contact' },
 };
 
+/**
+ * Looks a path up in `SINGLE_LOCALE_PAGES` the way React Router matches routes: ignoring case
+ * and a trailing slash, so `/Appointments/` is the same page as `/appointments`.
+ */
+function getSingleLocalePage(path: string): SingleLocalePage | undefined {
+  const normalized = path.toLowerCase().replace(/(.)\/+$/, '$1');
+  return SINGLE_LOCALE_PAGES[normalized];
+}
+
 /** The locales an app path (without locale prefix) exists in. */
 export function getPageLocales(path: string): readonly Locale[] {
-  const page = SINGLE_LOCALE_PAGES[path];
+  const page = getSingleLocalePage(path);
   return page ? [page.locale] : LOCALES;
 }
 
@@ -72,5 +81,5 @@ export function isPageAvailable(path: string, locale: Locale): boolean {
  * page does not exist in that language. `('/appointments', 'es-MX')` -> `/contact`.
  */
 export function getPageInLocale(path: string, locale: Locale): string {
-  return isPageAvailable(path, locale) ? path : (SINGLE_LOCALE_PAGES[path]?.fallback ?? '/');
+  return isPageAvailable(path, locale) ? path : (getSingleLocalePage(path)?.fallback ?? '/');
 }
