@@ -9,6 +9,7 @@ export const es: Record<MessageKey, string> = {
   'nav.home': 'Inicio',
   'nav.services': 'Servicios',
   'nav.contact': 'Contacto',
+  'language.switchTo': 'Cambiar a',
   'social.facebookAriaLabel': 'Facebook',
   'social.instagramAriaLabel': 'Instagram',
   'hero.title': 'SIENTE LA DIFERENCIA DE\nLARIOS\nINCOME TAX E\nINMIGRACIÓN',
@@ -21,22 +22,19 @@ export const es: Record<MessageKey, string> = {
   'contactSection.intro1':
     'Estamos aquí para ayudarle a navegar sus necesidades fiscales con confianza y facilidad. Ya sea que tenga preguntas sobre nuestros servicios, necesite ayuda con la preparación de impuestos o desee programar una consulta, nuestro experimentado equipo está listo para asistirle. Con oficinas convenientemente ubicadas en San Diego y Tijuana, atendemos a clientes en ambos lados de la frontera.',
   'contactSection.intro2':
-    'Contáctenos hoy para descubrir cómo podemos ayudarle a maximizar sus reembolsos y garantizar el cumplimiento de todas las regulaciones fiscales. Su tranquilidad financiera es nuestra prioridad.',
+    'Contáctenos hoy para saber cómo podemos ayudarle a reclamar las deducciones y los créditos a los que tiene derecho y a cumplir con sus obligaciones fiscales. Su tranquilidad financiera es nuestra prioridad.',
   'contactSection.contactUs': 'Contáctenos',
   'contactSection.socialHeading': 'Manténgase Conectado',
   'contactSection.socialText':
     'Síganos en las redes sociales para obtener los últimos consejos fiscales, recordatorios de fechas límite y actualizaciones sobre cambios en las leyes fiscales que puedan afectarle. Únase a nuestra comunidad para mantenerse informado durante todo el año.',
-  'contactSection.facebookAriaLabel': 'Síguenos en Facebook',
   'contactSection.facebookName': 'Facebook',
   'contactSection.facebookDescription':
     'Obtenga consejos fiscales y actualizaciones en nuestra página de Facebook',
-  'contactSection.instagramAriaLabel': 'Síguenos en Instagram',
   'contactSection.instagramName': 'Instagram',
   'contactSection.instagramDescription':
     'Síguenos para recordatorios de temporada fiscal y consejos',
   'servicesPage.heading': 'Nuestros Servicios',
   'serviceDetail.aboutHeading': 'Acerca de Este Servicio',
-  'serviceDetail.callAriaLabel': 'Llámenos para programar una cita',
   'serviceDetail.callButton': 'Llámenos Para una Cita',
   'serviceDetail.notFound': 'Servicio no encontrado',
   'contactPage.imageAlt': 'Profesionales',
@@ -44,12 +42,26 @@ export const es: Record<MessageKey, string> = {
   'contactPage.subheading':
     'Contáctenos para ver cómo nuestra experiencia y servicios personalizados pueden ahorrarle tiempo, dinero y frustraciones.',
   'contactPage.callButton': 'Llámenos para una Cita',
+  'contactPage.privacyNotice':
+    'Larios Income Tax and Immigration usa los datos de contacto y la información que usted nos envía para responderle y prestarle los servicios que solicita. Puede pedirnos en cualquier momento que limitemos su uso. No envíe números de Seguro Social, números de pasaporte ni copias de documentos de identidad por correo electrónico o WhatsApp.',
+  'contactPage.privacyLink': 'Lea nuestro Aviso de Privacidad',
+  'contactPage.mapNotice':
+    'El mapa lo proporciona Google. Si lo muestra, Google recibe su dirección IP y puede usar cookies.',
+  'contactPage.showMap': 'Mostrar mapa',
+  'contactPage.openMap': 'Abrir en Google Maps',
+  'contactPage.newTab': '(se abre en una pestaña nueva)',
+  'privacy.title': 'Aviso de Privacidad',
+  'privacy.effectiveDate': 'Fecha de vigencia:',
+  'privacy.contactHeading': 'Contáctenos sobre su privacidad',
+  'legal.immigrationDisclosure':
+    'No somos abogados. Ofrecemos ayuda no legal en asuntos migratorios, como completar formularios con las respuestas que usted nos da, traducir y reunir documentos. No damos asesoría legal. Somos una empresa privada y no estamos afiliados a USCIS ni a ninguna otra dependencia gubernamental.',
   'notFound.message': 'Página no encontrada',
   'notFound.backHome': 'Volver a la página de inicio',
   'footer.companyName': 'Larios Income Tax & Inmigración',
   'footer.usHeading': 'Estados Unidos',
   'footer.mexicoHeading': 'México',
   'footer.whatsapp': 'WhatsApp:',
+  'footer.legalLabel': 'Legal',
   'services.freeConsultation': 'Consulta Gratuita',
   'services.duration.30min': '30 min',
   'services.duration.40min': '40 min',
@@ -59,34 +71,34 @@ export const es: Record<MessageKey, string> = {
   'services.duration.1hr50min': '1 hr 50 min',
   'services.tax-preparation.title': 'Preparación de Impuestos',
   'services.tax-preparation.brief':
-    'Preparación experta de impuestos para individuos y empresas con garantía de reembolso máximo.',
+    'Preparación experta de impuestos para individuos y empresas, con las deducciones y los créditos a los que tiene derecho.',
   'services.tax-preparation.description':
-    'Nuestros servicios profesionales de preparación de impuestos garantizan presentaciones precisas y reembolsos máximos tanto para individuos como para empresas. Manejamos todos los formularios de impuestos incluyendo 1040, Schedule C y declaraciones corporativas. Nuestro experimentado equipo se mantiene actualizado con las últimas leyes fiscales y deducciones para optimizar su declaración. Ya sea que tenga ingresos simples W-2 o transacciones comerciales complejas, brindamos servicio personalizado para satisfacer su situación fiscal única. También ofrecemos asesoramiento de planificación fiscal durante todo el año para ayudarle a tomar decisiones financieras informadas.',
+    'Preparamos declaraciones de impuestos para individuos y empresas, y buscamos las deducciones y los créditos a los que tiene derecho. Manejamos todos los formularios de impuestos incluyendo 1040, Schedule C y declaraciones corporativas. Nuestro experimentado equipo se mantiene actualizado con las últimas leyes fiscales y deducciones. Ya sea que tenga ingresos simples W-2 o transacciones comerciales complejas, brindamos servicio personalizado para satisfacer su situación fiscal única. También ofrecemos asesoramiento de planificación fiscal durante todo el año para ayudarle a tomar decisiones financieras informadas.',
   'services.immigration-services.title': 'Servicios de Inmigración',
   'services.immigration-services.brief':
-    'Asistencia integral de inmigración incluyendo solicitudes de visa, tarjetas verdes y peticiones familiares.',
+    'Ayuda con formularios de inmigración, incluyendo solicitudes de visa, tarjetas verdes y peticiones familiares.',
   'services.immigration-services.description':
-    'Navegue el complejo proceso de inmigración con confianza a través de nuestros servicios integrales de inmigración. Asistimos con peticiones familiares, visas de empleo, solicitudes de tarjeta verde, naturalización, renovaciones DACA y ajuste de estatus. Nuestro equipo experto proporciona orientación paso a paso en cada etapa de su viaje migratorio, asegurando que todos los documentos se completen con precisión y se presenten a tiempo. Le ayudamos a comprender sus opciones, preparar la documentación requerida y comunicarse efectivamente con USCIS. Permítanos manejar los detalles mientras usted se enfoca en construir su futuro en los Estados Unidos.',
+    'Le ayudamos a completar los documentos de su proceso migratorio. Asistimos con los formularios de peticiones familiares, visas de empleo, solicitudes de tarjeta verde, naturalización, renovaciones DACA y ajuste de estatus. Nuestro equipo bilingüe llena los formularios con las respuestas que usted nos da, traduce sus respuestas y documentos, le ayuda a reunir los documentos de apoyo y presenta los formularios completos ante USCIS cuando usted lo solicita. Para recibir asesoría legal sobre sus opciones o su caso, consulte a un abogado o a un representante acreditado.',
   'services.translations.title': 'Traducciones',
   'services.translations.brief':
     'Servicios de traducción certificada para documentos legales, de inmigración y oficiales.',
   'services.translations.description':
-    'Servicios profesionales de traducción para todas sus necesidades de documentos legales, de inmigración y oficiales. Proporcionamos traducciones certificadas aceptadas por USCIS, tribunales, universidades y agencias gubernamentales. Nuestros traductores experimentados manejan certificados de nacimiento, certificados de matrimonio, decretos de divorcio, expedientes académicos, documentos financieros, contratos y más. Cada traducción se revisa cuidadosamente para garantizar precisión e incluye un certificado de autenticidad de traducción. Mantenemos estricta confidencialidad y garantizamos tiempos de entrega rápidos sin comprometer la calidad. Confíe en nosotros para eliminar las barreras del idioma en su documentación importante.',
-  'services.e-file-rapid-refund.title': 'Presentación Electrónica y Reembolso Rápido',
+    'Servicios profesionales de traducción para todas sus necesidades de documentos legales, de inmigración y oficiales. Proporcionamos traducciones certificadas para presentarse ante USCIS, tribunales, universidades y agencias gubernamentales. Los requisitos varían, así que consulte con la institución que recibirá sus documentos. Nuestros traductores experimentados manejan certificados de nacimiento, certificados de matrimonio, decretos de divorcio, expedientes académicos, documentos financieros, contratos y más. Cada traducción se revisa cuidadosamente e incluye un certificado de autenticidad de traducción. Mantenemos estricta confidencialidad y trabajamos para entregar con rapidez sin comprometer la calidad. Confíe en nosotros para eliminar las barreras del idioma en su documentación importante.',
+  'services.e-file-rapid-refund.title': 'Presentación Electrónica y Préstamos de Anticipo de Reembolso',
   'services.e-file-rapid-refund.brief':
-    'Presentación electrónica rápida con opciones de reembolso rápido aprobadas por el IRS.',
+    'Presentación electrónica con Depósito Directo y préstamos de anticipo de reembolso para contribuyentes que califiquen.',
   'services.e-file-rapid-refund.description':
-    'Obtenga su reembolso de impuestos más rápido con nuestros servicios de presentación electrónica y reembolso rápido. Presentamos su declaración electrónicamente directamente al IRS, reduciendo significativamente el tiempo de procesamiento en comparación con la presentación en papel. Nuestras opciones de reembolso rápido pueden poner dinero en sus manos en días, no semanas. Nos asociamos con instituciones financieras confiables para proporcionar préstamos de anticipo de reembolso para contribuyentes calificados. Rastree el estado de su reembolso en tiempo real y reciba notificaciones cuando se acepte su declaración. Toda la presentación electrónica es segura, encriptada y aprobada por el IRS para su tranquilidad.',
+    'Presente su declaración de impuestos electrónicamente y elija el Depósito Directo para su reembolso. El IRS emite la mayoría de los reembolsos en menos de 21 días, pero algunas declaraciones requieren más revisión y tardan más, y ningún preparador puede garantizar una fecha de reembolso. Si necesita dinero antes, los contribuyentes que califiquen pueden solicitar un anticipo de reembolso. El anticipo de reembolso es un préstamo de una institución financiera: usted pide prestado contra el reembolso que espera recibir. No es su reembolso de impuestos, y la institución financiera decide si lo aprueba. Compartimos su información fiscal con la institución financiera solo con su consentimiento por escrito. Puede consultar el estado de su reembolso en cualquier momento en IRS.gov.',
   'services.dual-citizenship.title': 'Doble Ciudadanía',
   'services.dual-citizenship.brief':
-    'Orientación experta para obtener y mantener el estatus de doble ciudadanía.',
+    'Ayuda con los formularios y documentos para la doble ciudadanía.',
   'services.dual-citizenship.description':
-    'Explore los beneficios y requisitos de la doble ciudadanía con nuestra orientación experta. Le ayudamos a comprender los requisitos de elegibilidad, reunir la documentación necesaria y navegar el proceso de solicitud de doble nacionalidad. Ya sea que busque reclamar ciudadanía por descendencia, establecer estatus dual a través del matrimonio o mantener lazos de ciudadanía con su país de origen, brindamos apoyo integral. Nuestros servicios incluyen autenticación de documentos, preparación de solicitudes y consulta continua durante todo el proceso. Explicamos los derechos, responsabilidades e implicaciones potenciales de tener doble ciudadanía para ayudarle a tomar decisiones informadas.',
+    'Le ayudamos con los trámites de la doble ciudadanía. Le compartimos los requisitos publicados, le ayudamos a reunir los documentos necesarios y completamos los formularios de solicitud con la información que usted nos da. Ya sea que busque reclamar ciudadanía por descendencia, establecer estatus dual a través del matrimonio o mantener lazos de ciudadanía con su país de origen, podemos ayudarle a preparar su solicitud. Para recibir asesoría legal sobre cómo le afecta la doble ciudadanía, consulte a un abogado.',
   'services.us-citizenship.title': 'Ciudadanía Estadounidense',
   'services.us-citizenship.brief':
-    'Apoyo completo para solicitudes de naturalización y ciudadanía estadounidense.',
+    'Ayuda con los formularios de solicitud de naturalización y ciudadanía estadounidense.',
   'services.us-citizenship.description':
-    'Logre su sueño de convertirse en ciudadano estadounidense con nuestros servicios integrales de naturalización. Le guiamos a través de cada paso del proceso de ciudadanía, desde determinar la elegibilidad hasta prepararse para su entrevista y ceremonia de juramento. Nuestros servicios incluyen preparación del Formulario N-400, recopilación de documentación, preparación para entrevistas con preguntas de práctica y apoyo para el estudio del examen de educación cívica. Ayudamos a garantizar que su solicitud esté completa y precisa para evitar retrasos o denegaciones. Nuestro equipo permanece con usted durante todo el proceso, brindando aliento y asesoramiento experto. Comience su camino hacia la ciudadanía estadounidense con confianza.',
+    'Dé el siguiente paso hacia la ciudadanía estadounidense con la ayuda de nuestro equipo bilingüe. Completamos el Formulario N-400 con las respuestas que usted nos da, le ayudamos a reunir sus documentos y a estudiar para el examen de educación cívica con preguntas de práctica. Revisamos con usted el formulario completo antes de presentarlo. USCIS decide cada solicitud y no podemos prometer un resultado. Si tiene dudas sobre si califica, consulte a un abogado.',
   'services.global-entry-sentri.title': 'Global Entry/Sentri',
   'services.global-entry-sentri.brief':
     'Asistencia con solicitudes para programas de viajeros confiables que agilizan cruces fronterizos.',
@@ -96,10 +108,10 @@ export const es: Record<MessageKey, string> = {
   'services.itins.brief':
     'Solicitudes y renovaciones de Número de Identificación Personal del Contribuyente para presentación de impuestos.',
   'services.itins.description':
-    'Obtenga o renueve su Número de Identificación Personal del Contribuyente (ITIN) para propósitos de declaración de impuestos federales. Los ITINs son esenciales para individuos que tienen requisitos de presentación o reporte de impuestos pero no califican para un Número de Seguro Social. Asistimos con nuevas solicitudes de ITIN, renovaciones de números vencidos e ITINs para dependientes de miembros de la familia. Como Agentes de Aceptación Certificadores autorizados por el IRS, podemos autenticar sus documentos originales, por lo que no tiene que enviarlos por correo al IRS. Nuestro servicio incluye preparación del Formulario W-7, certificación de documentos y presentación de la solicitud. Garantizamos que su solicitud de ITIN se procese correcta y eficientemente.',
+    'Obtenga o renueve su Número de Identificación Personal del Contribuyente (ITIN) para propósitos de declaración de impuestos federales. Los ITINs son esenciales para individuos que tienen requisitos de presentación o reporte de impuestos pero no califican para un Número de Seguro Social. Asistimos con nuevas solicitudes de ITIN, renovaciones de números vencidos e ITINs para dependientes. Como Agentes de Aceptación Certificadores autorizados por el IRS, podemos autenticar la mayoría de los documentos originales, por lo que en la mayoría de los casos no tiene que enviarlos por correo al IRS. Para dependientes, solo podemos autenticar pasaportes y actas de nacimiento. Nuestro servicio incluye preparación del Formulario W-7, certificación de documentos y presentación de la solicitud. Revisamos su solicitud con usted antes de presentarla.',
   'services.tourist-visas.title': 'Visas de Turista',
   'services.tourist-visas.brief':
     'Apoyo para solicitudes de visa de turista para visitantes a los Estados Unidos.',
   'services.tourist-visas.description':
-    'Planifique su visita a los Estados Unidos con nuestros servicios de apoyo para solicitudes de visa de turista. Ayudamos con solicitudes de visa de visitante B-1/B-2 para turismo, visitas familiares, tratamiento médico o actividades comerciales. Nuestros servicios incluyen completar el formulario DS-160, preparación para entrevistas de visa, orientación sobre documentación de apoyo y programación de citas consulares. Le ayudamos a demostrar lazos fuertes con su país de origen y declarar claramente el propósito de su visita para maximizar las posibilidades de aprobación. Nuestro equipo proporciona asesoramiento específico según su país y circunstancias, y le ayuda a evitar errores comunes que llevan a denegaciones de visa. Haga realidad sus planes de viaje a los EE. UU.',
+    'Planifique su visita a los Estados Unidos con nuestros servicios de apoyo para solicitudes de visa de turista. Ayudamos con solicitudes de visa de visitante B-1/B-2 para turismo, visitas familiares, tratamiento médico o actividades comerciales. Nuestros servicios incluyen completar el formulario DS-160, información general sobre la entrevista de visa, ayuda para reunir los documentos de apoyo y programación de citas consulares. Completamos los formularios con las respuestas que usted nos da y los revisamos con usted antes de presentarlos. Un funcionario consular de EE. UU. decide cada solicitud de visa y no podemos prometer un resultado.',
 };

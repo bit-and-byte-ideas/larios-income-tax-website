@@ -32,6 +32,7 @@ The English site shows the San Diego office on the contact page. The Spanish sit
 - [Features](features/index.md): pages and behavior
 - [Services Catalog](features/services.md): the services list and how to change it
 - [Contact Page](features/contact.md): office selection by locale
+- [Compliance](guides/compliance.md): privacy, advertising and disclosure rules
 - [SEO](features/seo.md): page metadata, hreflang and structured data
 - [Styling and Themes](features/themes.md): design tokens and palettes
 - [Guides](guides/testing.md): testing, code quality, CI/CD, deployment and content changes

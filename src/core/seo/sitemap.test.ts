@@ -13,6 +13,7 @@ const APP_PATHS = [
   '/services',
   ...BUSINESS_SERVICES.map(service => `/services/${service.id}`),
   '/contact',
+  '/privacy',
 ];
 
 const sitemap = new DOMParser().parseFromString(sitemapXml, 'application/xml');

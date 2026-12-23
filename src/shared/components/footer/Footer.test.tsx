@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { BUSINESS_INFO, getCopyright } from '../../constants/business-info.constants';
 import { renderWithProviders } from '../../../test/render';
@@ -17,6 +18,15 @@ describe('Footer', () => {
   it('shows the copyright with the current year', () => {
     const { container } = renderWithProviders(<Footer />);
     expect(container.querySelector('.footer-bottom')?.textContent).toContain(getCopyright());
+  });
+
+  it.each([
+    ['en-US', '/', 'Privacy Policy', '/privacy', 'We are not attorneys.'],
+    ['es-MX', '/es/', 'Aviso de Privacidad', '/es/privacy', 'No somos abogados.'],
+  ] as const)('links to the privacy policy and shows the disclosure (%s)', (locale, path, name, href, text) => {
+    const { container } = renderWithProviders(<Footer />, { path, locale });
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+    expect(container.querySelector('.footer-disclosure')).toHaveTextContent(text);
   });
 
   it('translates the office headings in Spanish', () => {

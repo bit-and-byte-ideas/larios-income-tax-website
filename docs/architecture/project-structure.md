@@ -16,11 +16,13 @@ larios-income-tax-website/
 │   ├── features/
 │   │   ├── home/            HomePage; Hero, ServicesOverview, ContactSection
 │   │   ├── services/        ServicesPage, ServiceDetailPage
-│   │   ├── contact/         ContactPage, location-data.ts
+│   │   ├── contact/         ContactPage, OfficeMap, location-data.ts
+│   │   ├── privacy/         PrivacyPage, privacy-policy.content.ts
 │   │   └── not-found/       NotFoundPage
 │   ├── i18n/                Locales, message catalogs, translate, hooks, LocaleProvider
 │   ├── shared/
-│   │   ├── components/      Layout, Header, Footer, LanguageSwitcher, icons
+│   │   ├── components/      Layout, Header, Footer, LanguageSwitcher, ImmigrationDisclosure,
+│   │   │                    icons
 │   │   ├── constants/       Services catalog, business info, site URL, SEO schemas, social links
 │   │   └── models/          Service and SEO types
 │   ├── test/                Render helpers: renderWithProviders, renderApp

@@ -29,7 +29,8 @@ guide lists every file a new service touches. The catalog itself is described in
    },
    ```
 
-   Set `featured: true` only if the service should appear on the home page.
+   Set `featured: true` only if the service should appear on the home page. Add `immigration: true` for any immigration
+   service, so the page shows the required disclosure.
 
 4. **Add the image.** Place it in `public/assets/images/`. If there is no image yet, use
    `/assets/images/larios_tax_logo_transparent.avif`.
@@ -45,7 +46,9 @@ guide lists every file a new service touches. The catalog itself is described in
    `public/sitemap.xml`. Give each `<url>` the two `xhtml:link` hreflang alternates, as the other entries have.
    `pnpm test` fails until the sitemap matches the catalog.
 
-8. **Check it.**
+8. **Check the wording.** Read the text against [Compliance](compliance.md).
+
+9. **Check it.**
 
    ```bash
    pnpm typecheck
@@ -55,7 +58,7 @@ guide lists every file a new service touches. The catalog itself is described in
    pnpm test:e2e
    ```
 
-9. **Update the docs.** Add the service to the table in [Services Catalog](../features/services.md).
+10. **Update the docs.** Add the service to the table in [Services Catalog](../features/services.md).
 
 ## Next Steps
 

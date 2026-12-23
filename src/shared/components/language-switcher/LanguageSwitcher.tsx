@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router';
 import { localizePath, stripLocalePrefix, type Locale } from '../../../i18n/locales';
-import { useLocale } from '../../../i18n/useLocale';
+import { useLocale, useTranslate } from '../../../i18n/useLocale';
 import './LanguageSwitcher.css';
 
 interface Language {
@@ -20,6 +20,7 @@ const LANGUAGES: readonly Language[] = [
  */
 export function LanguageSwitcher() {
   const currentLocale = useLocale();
+  const t = useTranslate();
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
@@ -38,7 +39,7 @@ export function LanguageSwitcher() {
             type="button"
             className={`language-button${isCurrent ? ' active' : ''}`}
             onClick={() => switchLanguage(language)}
-            aria-label={`Switch to ${language.label}`}
+            aria-label={`${t('language.switchTo')} ${language.label}`}
             disabled={isCurrent}
           >
             <img src={language.flagSrc} alt={language.label} className="flag-icon" />

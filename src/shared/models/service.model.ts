@@ -21,6 +21,9 @@ export interface Service {
   /** Whether this service should be featured on the home page */
   featured: boolean;
 
+  /** True for immigration services, whose pages show the "not attorneys" disclosure. */
+  immigration: boolean;
+
   /** Brief description displayed on services list page */
   briefDescription: string;
 

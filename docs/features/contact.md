@@ -24,10 +24,19 @@ canonical URL. On both pages the hreflang links point to `/contact` and `/es/con
 
 ## Map
 
-The page embeds a Google Maps iframe for the office it shows. The embed URL is passed through `getSafeMapSrc()`, which
+The page can show a Google Maps iframe for the office. Google receives the visitor's IP address and may set cookies, so
+the map loads only after the visitor selects **Show map** (`OfficeMap`). The choice is not stored. A link also opens the
+office in Google Maps in a new tab.
+
+The embed URL is passed through `getSafeMapSrc()`, which
 allows only `https://www.google.com` URLs. Any other URL becomes `about:blank`. The production CSP allows framing from that
 origin only (`frame-src https://www.google.com`), so a new map provider needs a deliberate CSP change in
 `public/staticwebapp.config.json`.
+
+## Privacy Notice
+
+A short notice next to the contact details says how the business uses the information and links to the privacy policy.
+See [Compliance](../guides/compliance.md).
 
 ## Next Steps
 

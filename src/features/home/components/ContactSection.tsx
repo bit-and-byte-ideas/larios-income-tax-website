@@ -50,7 +50,6 @@ export function ContactSection() {
                 href={SOCIAL_MEDIA_LINKS.facebook}
                 target="_blank"
                 rel="noopener"
-                aria-label={t('contactSection.facebookAriaLabel')}
                 className="social-link"
               >
                 <span className="social-icon">
@@ -68,7 +67,6 @@ export function ContactSection() {
                 href={SOCIAL_MEDIA_LINKS.instagram}
                 target="_blank"
                 rel="noopener"
-                aria-label={t('contactSection.instagramAriaLabel')}
                 className="social-link"
               >
                 <span className="social-icon">

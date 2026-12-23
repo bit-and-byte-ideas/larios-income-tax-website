@@ -1,3 +1,5 @@
+import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
 import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants';
 import { getHeadSeo, resetHead } from '../../../test/head';
@@ -64,11 +66,32 @@ describe('ContactPage', () => {
       expect(container.querySelectorAll('.info-item').length).toBeGreaterThan(0);
     });
 
-    it('should display Google Maps iframe', () => {
+    it('loads the Google Maps iframe only after the visitor asks for it', async () => {
       const { container } = renderPage();
-      const iframe = container.querySelector('.map-container iframe');
+      expect(container.querySelector('iframe')).not.toBeInTheDocument();
+      expect(container.querySelector('.office-map')).toHaveTextContent('provided by Google');
+
+      await userEvent.click(screen.getByRole('button', { name: 'Show map' }));
+      const iframe = container.querySelector('.office-map iframe');
       expect(iframe).toHaveAttribute('src', BUSINESS_INFO.locations.us.mapEmbed);
       expect(iframe).toHaveAttribute('title');
+    });
+
+    it('links to the address in Google Maps without loading the embed', () => {
+      renderPage();
+      expect(screen.getByRole('link', { name: /Open in Google Maps/ })).toHaveAttribute(
+        'href',
+        expect.stringContaining('query=3317%20El%20Cajon%20Blvd'),
+      );
+    });
+
+    it('shows the short privacy notice with a link to the policy', () => {
+      const { container } = renderPage();
+      expect(container.querySelector('.privacy-notice')).toHaveTextContent('Social Security');
+      expect(screen.getByRole('link', { name: 'Read our Privacy Policy' })).toHaveAttribute(
+        'href',
+        '/privacy',
+      );
     });
 
     it('should have correct email and phone links', () => {
@@ -106,6 +129,16 @@ describe('ContactPage', () => {
       expect(container.querySelector('.contact-subheading')?.textContent).toBe(
         'Contáctenos para ver cómo nuestra experiencia y servicios personalizados pueden ahorrarle tiempo, dinero y frustraciones.',
       );
+    });
+
+    it('shows the privacy notice and map prompt in Spanish', () => {
+      const { container } = renderPage();
+      expect(container.querySelector('.privacy-notice')).toHaveTextContent('Seguro Social');
+      expect(screen.getByRole('link', { name: 'Lea nuestro Aviso de Privacidad' })).toHaveAttribute(
+        'href',
+        '/es/privacy',
+      );
+      expect(screen.getByRole('button', { name: 'Mostrar mapa' })).toBeInTheDocument();
     });
 
     it('should have Spanish call button', () => {

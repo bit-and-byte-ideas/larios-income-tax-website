@@ -49,7 +49,7 @@ describe('ContactSection', () => {
 
   it('should render Facebook link with correct URL and description', () => {
     renderWithProviders(<ContactSection />);
-    const facebookLink = screen.getByRole('link', { name: 'Follow us on Facebook' });
+    const facebookLink = screen.getByRole('link', { name: /^Facebook/ });
     expect(facebookLink).toHaveAttribute('href', SOCIAL_MEDIA_LINKS.facebook);
     expect(facebookLink.querySelector('.social-name')?.textContent).toBe('Facebook');
     expect(facebookLink.querySelector('.social-description')?.textContent).toContain('tax tips');
@@ -57,7 +57,7 @@ describe('ContactSection', () => {
 
   it('should render Instagram link with correct URL and description', () => {
     renderWithProviders(<ContactSection />);
-    const instagramLink = screen.getByRole('link', { name: 'Follow us on Instagram' });
+    const instagramLink = screen.getByRole('link', { name: /^Instagram/ });
     expect(instagramLink).toHaveAttribute('href', SOCIAL_MEDIA_LINKS.instagram);
     expect(instagramLink.querySelector('.social-name')?.textContent).toBe('Instagram');
     expect(instagramLink.querySelector('.social-description')?.textContent).toContain(

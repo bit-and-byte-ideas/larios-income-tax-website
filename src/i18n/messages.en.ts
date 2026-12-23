@@ -9,6 +9,7 @@ export const en = {
   'nav.home': 'Home',
   'nav.services': 'Services',
   'nav.contact': 'Contact',
+  'language.switchTo': 'Switch to',
   'social.facebookAriaLabel': 'Facebook',
   'social.instagramAriaLabel': 'Instagram',
 
@@ -27,15 +28,13 @@ export const en = {
   'contactSection.intro1':
     "We're here to help you navigate your tax needs with confidence and ease. Whether you have questions about our services, need assistance with tax preparation, or want to schedule a consultation, our experienced team is ready to assist you. With offices conveniently located in San Diego and Tijuana, we serve clients on both sides of the border.",
   'contactSection.intro2':
-    'Reach out to us today to discover how we can help maximize your returns and ensure compliance with all tax regulations. Your financial peace of mind is our priority.',
+    'Reach out to us today to find out how we can help you claim the deductions and credits you qualify for and meet your tax filing obligations. Your financial peace of mind is our priority.',
   'contactSection.contactUs': 'Contact Us',
   'contactSection.socialHeading': 'Stay Connected',
   'contactSection.socialText':
     'Follow us on social media for the latest tax tips, deadline reminders, and updates on tax law changes that may affect you. Join our community to stay informed year-round.',
-  'contactSection.facebookAriaLabel': 'Follow us on Facebook',
   'contactSection.facebookName': 'Facebook',
   'contactSection.facebookDescription': 'Get tax tips and updates on our Facebook page',
-  'contactSection.instagramAriaLabel': 'Follow us on Instagram',
   'contactSection.instagramName': 'Instagram',
   'contactSection.instagramDescription': 'Follow us for tax season reminders and insights',
 
@@ -44,7 +43,6 @@ export const en = {
 
   // Service detail page
   'serviceDetail.aboutHeading': 'About This Service',
-  'serviceDetail.callAriaLabel': 'Call us to schedule an appointment',
   'serviceDetail.callButton': 'Call Us For an Appointment',
   'serviceDetail.notFound': 'Service not found',
 
@@ -55,6 +53,24 @@ export const en = {
     'Contact us to see how our expertise and personalized services can save you time, money, and frustration.',
   'contactPage.callButton': 'Call Us for an Appointment',
 
+  'contactPage.privacyNotice':
+    'Larios Income Tax and Immigration uses the contact details and information you send us to answer you and to provide the services you ask for. You can ask us at any time to limit how we use them. Please do not send Social Security numbers, passport numbers or copies of identity documents by email or WhatsApp.',
+  'contactPage.privacyLink': 'Read our Privacy Policy',
+  'contactPage.mapNotice':
+    'The map is provided by Google. If you show it, Google receives your IP address and may use cookies.',
+  'contactPage.showMap': 'Show map',
+  'contactPage.openMap': 'Open in Google Maps',
+  'contactPage.newTab': '(opens in a new tab)',
+
+  // Privacy policy (the policy text is in features/privacy/privacy-policy.content.ts)
+  'privacy.title': 'Privacy Policy',
+  'privacy.effectiveDate': 'Effective date:',
+  'privacy.contactHeading': 'Contact us about privacy',
+
+  // Legal disclosures
+  'legal.immigrationDisclosure':
+    'We are not attorneys. We offer non-legal help with immigration matters, such as completing forms with the answers you give us, translating, and gathering documents. We do not give legal advice. We are a private business and are not affiliated with USCIS or any other government agency.',
+
   // Not found page
   'notFound.message': 'Page not found',
   'notFound.backHome': 'Back to the home page',
@@ -64,6 +80,7 @@ export const en = {
   'footer.usHeading': 'United States',
   'footer.mexicoHeading': 'Mexico',
   'footer.whatsapp': 'WhatsApp:',
+  'footer.legalLabel': 'Legal',
 
   // Services catalog (see shared/constants/services.constants.ts)
   'services.freeConsultation': 'Free Consultation',
@@ -76,39 +93,39 @@ export const en = {
 
   'services.tax-preparation.title': 'Tax Preparation',
   'services.tax-preparation.brief':
-    'Expert tax preparation for individuals and businesses with maximum refund guarantee.',
+    'Expert tax preparation for individuals and businesses, including the deductions and credits you qualify for.',
   'services.tax-preparation.description':
-    'Our professional tax preparation services ensure accurate filing and maximum refunds for both individuals and businesses. We handle all tax forms including 1040, Schedule C, and corporate returns. Our experienced team stays current with the latest tax laws and deductions to optimize your return. Whether you have simple W-2 income or complex business transactions, we provide personalized service to meet your unique tax situation. We also offer year-round tax planning advice to help you make informed financial decisions.',
+    'We prepare tax returns for individuals and businesses, and we look for the deductions and credits you qualify for. We handle all tax forms including 1040, Schedule C, and corporate returns. Our experienced team stays current with the latest tax laws and deductions. Whether you have simple W-2 income or complex business transactions, we provide personalized service to meet your unique tax situation. We also offer year-round tax planning advice to help you make informed financial decisions.',
 
   'services.immigration-services.title': 'Immigration Services',
   'services.immigration-services.brief':
-    'Comprehensive immigration assistance including visa applications, green cards, and family petitions.',
+    'Help with immigration forms, including visa applications, green cards, and family petitions.',
   'services.immigration-services.description':
-    'Navigate the complex immigration process with confidence through our comprehensive immigration services. We assist with family-based petitions, employment visas, green card applications, naturalization, DACA renewals, and adjustment of status. Our knowledgeable team provides step-by-step guidance through each stage of your immigration journey, ensuring all paperwork is completed accurately and submitted on time. We help you understand your options, prepare required documentation, and communicate effectively with USCIS. Let us handle the details while you focus on building your future in the United States.',
+    'We help you complete the paperwork for your immigration process. We assist with forms for family-based petitions, employment visas, green card applications, naturalization, DACA renewals, and adjustment of status. Our bilingual team fills out the forms with the answers you give us, translates your answers and documents, helps you gather supporting documents, and submits the completed forms to USCIS at your request. For legal advice about your options or your case, please consult an attorney or an accredited representative.',
 
   'services.translations.title': 'Translations',
   'services.translations.brief':
     'Certified translation services for legal, immigration, and official documents.',
   'services.translations.description':
-    'Professional translation services for all your legal, immigration, and official document needs. We provide certified translations that are accepted by USCIS, courts, universities, and government agencies. Our experienced translators handle birth certificates, marriage certificates, divorce decrees, academic transcripts, financial documents, contracts, and more. Each translation is carefully reviewed for accuracy and includes a certificate of translation authenticity. We maintain strict confidentiality and ensure quick turnaround times without compromising quality. Trust us to bridge language barriers for your important documentation.',
+    'Professional translation services for all your legal, immigration, and official document needs. We provide certified translations for use with USCIS, courts, universities, and government agencies. Requirements vary, so please check with the agency that will receive your documents. Our experienced translators handle birth certificates, marriage certificates, divorce decrees, academic transcripts, financial documents, contracts, and more. Each translation is carefully reviewed for accuracy and includes a certificate of translation authenticity. We maintain strict confidentiality and work to deliver quickly without compromising quality. Trust us to bridge language barriers for your important documentation.',
 
-  'services.e-file-rapid-refund.title': 'E-File & Rapid Refund',
+  'services.e-file-rapid-refund.title': 'E-File & Refund Advance Loans',
   'services.e-file-rapid-refund.brief':
-    'Fast electronic filing with IRS-approved rapid refund options.',
+    'Electronic filing with Direct Deposit, and refund advance loans for taxpayers who qualify.',
   'services.e-file-rapid-refund.description':
-    'Get your tax refund faster with our electronic filing and rapid refund services. We submit your return electronically directly to the IRS, reducing processing time significantly compared to paper filing. Our rapid refund options can get money in your hands within days, not weeks. We partner with trusted financial institutions to provide refund advance loans for qualifying taxpayers. Track your refund status in real-time and receive notifications when your return is accepted. All e-filing is secure, encrypted, and IRS-approved for your peace of mind.',
+    'File your tax return electronically and choose Direct Deposit for your refund. The IRS issues most refunds in less than 21 days, but some returns need more review and take longer, and no preparer can guarantee a refund date. If you need money sooner, taxpayers who qualify can apply for a refund advance. A refund advance is a loan from a financial institution: you borrow against your expected refund. It is not your tax refund, and the lender decides whether to approve it. We share your tax information with the lender only with your written consent. You can check the status of your refund at any time on IRS.gov.',
 
   'services.dual-citizenship.title': 'Dual Citizenship',
   'services.dual-citizenship.brief':
-    'Expert guidance for obtaining and maintaining dual citizenship status.',
+    'Help with the forms and documents for dual citizenship.',
   'services.dual-citizenship.description':
-    'Explore the benefits and requirements of dual citizenship with our expert guidance. We help you understand eligibility requirements, gather necessary documentation, and navigate the application process for dual nationality. Whether you are seeking to reclaim citizenship by descent, establish dual status through marriage, or maintain citizenship ties to your country of origin, we provide comprehensive support. Our services include document authentication, application preparation, and ongoing consultation throughout the process. We explain the rights, responsibilities, and potential implications of holding dual citizenship to help you make informed decisions.',
+    'We help you with the paperwork for dual citizenship. We share the published requirements, help you gather the necessary documents, and complete the application forms with the information you give us. Whether you are seeking to reclaim citizenship by descent, establish dual status through marriage, or maintain citizenship ties to your country of origin, we can help you prepare your application. For legal advice about how dual citizenship affects you, please consult an attorney.',
 
   'services.us-citizenship.title': 'U.S. Citizenship',
   'services.us-citizenship.brief':
-    'Complete support for naturalization and U.S. citizenship applications.',
+    'Help with naturalization and U.S. citizenship application forms.',
   'services.us-citizenship.description':
-    'Achieve your dream of becoming a U.S. citizen with our comprehensive naturalization services. We guide you through every step of the citizenship process, from determining eligibility to preparing for your interview and oath ceremony. Our services include Form N-400 preparation, documentation gathering, interview preparation with practice questions, and civics test study support. We help ensure your application is complete and accurate to avoid delays or denials. Our team stays with you throughout the entire process, providing encouragement and expert advice. Start your journey to U.S. citizenship with confidence.',
+    'Take the next step toward becoming a U.S. citizen with help from our bilingual team. We complete Form N-400 with the answers you give us, help you gather your documents, and help you study for the civics test with practice questions. We review the completed form with you before it is submitted. USCIS decides every application, and we cannot promise a result. If you have questions about whether you qualify, please consult an attorney.',
 
   'services.global-entry-sentri.title': 'Global Entry/Sentri',
   'services.global-entry-sentri.brief':
@@ -120,13 +137,13 @@ export const en = {
   'services.itins.brief':
     'Individual Taxpayer Identification Number applications and renewals for tax filing.',
   'services.itins.description':
-    'Obtain or renew your Individual Taxpayer Identification Number (ITIN) for federal tax reporting purposes. ITINs are essential for individuals who have tax filing or reporting requirements but do not qualify for a Social Security Number. We assist with new ITIN applications, renewals for expired numbers, and dependent ITINs for family members. As IRS-authorized Certifying Acceptance Agents, we can authenticate your original documents, so you do not have to mail them to the IRS. Our service includes Form W-7 preparation, document certification, and application submission. We ensure your ITIN application is processed correctly and efficiently.',
+    'Obtain or renew your Individual Taxpayer Identification Number (ITIN) for federal tax reporting purposes. ITINs are essential for individuals who have tax filing or reporting requirements but do not qualify for a Social Security Number. We assist with new ITIN applications, renewals for expired numbers, and dependent ITINs for family members. As IRS-authorized Certifying Acceptance Agents, we can authenticate most original documents, so in most cases you do not have to mail them to the IRS. For dependents, we can authenticate only passports and birth certificates. Our service includes Form W-7 preparation, document certification, and application submission. We review your application with you before it is submitted.',
 
   'services.tourist-visas.title': 'Tourist Visas',
   'services.tourist-visas.brief':
     'Tourist visa application support for visitors to the United States.',
   'services.tourist-visas.description':
-    'Plan your visit to the United States with our tourist visa application support services. We help with B-1/B-2 visitor visa applications for tourism, family visits, medical treatment, or business activities. Our services include DS-160 form completion, visa interview preparation, supporting documentation guidance, and consular appointment scheduling. We help you demonstrate strong ties to your home country and clearly state the purpose of your visit to maximize approval chances. Our team provides country-specific advice based on your circumstances and helps you avoid common mistakes that lead to visa denials. Make your U.S. travel plans a reality.',
+    'Plan your visit to the United States with our tourist visa application support services. We help with B-1/B-2 visitor visa applications for tourism, family visits, medical treatment, or business activities. Our services include DS-160 form completion, general information about the visa interview, help gathering supporting documents, and consular appointment scheduling. We complete the forms with the answers you give us and review them with you before they are submitted. A U.S. consular officer decides every visa application, and we cannot promise a result.',
 } as const;
 
 export type MessageKey = keyof typeof en;

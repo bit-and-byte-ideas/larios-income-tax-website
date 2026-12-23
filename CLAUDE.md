@@ -87,7 +87,7 @@ src/
 ├── index.css                # Design tokens (CSS custom properties) and global styles
 ├── core/seo/                # Meta tags, canonical, hreflang, JSON-LD; usePageSeo(); localized SEO URLs
 ├── i18n/                    # Locales, message catalogs, useLocale()/useTranslate()/useLocalizedPath()
-├── features/<feature>/      # pages/ and components/ per feature: home, services, contact, not-found
+├── features/<feature>/      # pages/ and components/ per feature: home, services, contact, privacy, not-found
 ├── shared/components/       # Layout, header, footer, language switcher, icons
 ├── shared/constants/        # Business info, services catalog, SEO schemas, social links
 ├── shared/models/           # Shared types
@@ -104,12 +104,12 @@ src/
 
 ## Services management
 
-`src/shared/constants/services.constants.ts` is the **single source of truth** for the business services. Each
-entry in `BUSINESS_SERVICES` holds the `id` (kebab-case, used in `/services/:id`), the `image`, the `duration`
-message key and `featured` (shown on the home page). The service's text lives in the message catalogs under
-`services.<id>.title`, `services.<id>.brief` (1–2 sentences, services list) and `services.<id>.description`
-(3–5 sentences, detail page). Use `getAllServices(locale)`, `getFeaturedServices(locale)` and
-`getServiceById(id, locale)`.
+`src/shared/constants/services.constants.ts` is the **single source of truth** for the business services. Each entry
+in `BUSINESS_SERVICES` holds the `id` (kebab-case, used in `/services/:id`), the `image`, the `duration` message key,
+`featured` (shown on the home page) and `immigration` (shows the "not attorneys" disclosure). The service's text
+lives in the message catalogs under `services.<id>.title`, `services.<id>.brief` (1–2 sentences, services list) and
+`services.<id>.description` (3–5 sentences, detail page). Use `getAllServices(locale)`, `getFeaturedServices(locale)`
+and `getServiceById(id, locale)`.
 
 Online booking is temporarily disabled; service details are reached through `/services` and `/services/:id`.
 
@@ -124,8 +124,15 @@ To add a service:
 5. Add the id to `e2e/routes.ts` and the English and Spanish URLs, with their hreflang alternates, to
    `public/sitemap.xml` (`pnpm test` fails until they are there), and update the counts in the tests.
 
-Current services: Tax Preparation, Immigration Services and Translations (featured); E-File & Rapid Refund, Dual
-Citizenship, U.S. Citizenship, Global Entry/Sentri, ITINs, Tourist Visas.
+Current services: Tax Preparation, Immigration Services and Translations (featured); E-File & Refund Advance
+Loans (id `e-file-rapid-refund`), Dual Citizenship, U.S. Citizenship, Global Entry/Sentri, ITINs, Tourist Visas.
+
+## Compliance
+
+Read `docs/guides/compliance.md` before changing marketing text or adding a form, cookie, analytics tool or embed. In
+short: no refund or immigration outcome promises, no "notario", refund advances are loans, immigration services carry
+the disclosure, and the privacy policy (`src/features/privacy/privacy-policy.content.ts`) must match what the site does.
+The Google map on the contact page loads only on request.
 
 ## Internationalization (i18n)
 
@@ -197,7 +204,7 @@ The site deploys to **Azure Static Web Apps** (static `dist/` upload, `skip_app_
   "Creating a new website" guide in the Confluence Guidance Documents.
 - Azure resources, DNS and custom domains live in `bit-and-byte-ideas/platform-foundation`, not in this repo.
 - `public/staticwebapp.config.json` holds the security headers (strict CSP: no inline scripts or styles,
-  same-origin only, plus `frame-src https://www.google.com` for the contact page's Google Maps embeds), cache
+  same-origin only, plus `frame-src https://www.google.com` for the contact page's opt-in Google Maps embeds), cache
   headers, the real-404 mapping and the `navigationFallback` that serves `index.html` for client-side routes in
   both languages. Extend `script-src`/`connect-src`/`img-src`/`frame-src` deliberately when adding a third-party
   origin.

@@ -1,5 +1,6 @@
+import { Link } from 'react-router';
 import { BUSINESS_INFO, getCopyright } from '../../constants/business-info.constants';
-import { useTranslate } from '../../../i18n/useLocale';
+import { useLocalizedPath, useTranslate } from '../../../i18n/useLocale';
 import { PhoneIcon } from '../icons';
 import './Footer.css';
 
@@ -47,6 +48,7 @@ function WhatsAppIcon() {
 
 export function Footer() {
   const t = useTranslate();
+  const localize = useLocalizedPath();
   const usLocation = BUSINESS_INFO.locations.us;
   const mexicoLocation = BUSINESS_INFO.locations.mexico;
   const whatsappPhone = usLocation.additionalPhones?.[0];
@@ -119,6 +121,10 @@ export function Footer() {
 
       <div className="footer-bottom">
         <div className="container">
+          <p className="footer-disclosure">{t('legal.immigrationDisclosure')}</p>
+          <nav className="footer-legal" aria-label={t('footer.legalLabel')}>
+            <Link to={localize('/privacy')}>{t('privacy.title')}</Link>
+          </nav>
           <p>{getCopyright()}</p>
         </div>
       </div>

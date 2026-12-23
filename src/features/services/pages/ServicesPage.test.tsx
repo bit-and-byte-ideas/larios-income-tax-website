@@ -30,7 +30,7 @@ describe('ServicesPage', () => {
     expect(titles).toContain('TAX PREPARATION');
     expect(titles).toContain('IMMIGRATION SERVICES');
     expect(titles).toContain('TRANSLATIONS');
-    expect(titles).toContain('E-FILE & RAPID REFUND');
+    expect(titles).toContain('E-FILE & REFUND ADVANCE LOANS');
     expect(titles).toContain('DUAL CITIZENSHIP');
   });
 
@@ -58,11 +58,11 @@ describe('ServicesPage', () => {
     expect(hrefs).toEqual(getAllServices().map(service => `/services/${service.id}`));
   });
 
-  it('should have aria-label for accessibility', () => {
+  it('names each card by its visible text', () => {
     const { container } = renderWithProviders(<ServicesPage />);
-    expect(container.querySelector('.service-card')?.getAttribute('aria-label')).toContain(
-      'View details for',
-    );
+    const card = container.querySelector('.service-card');
+    expect(card).not.toHaveAttribute('aria-label');
+    expect(card).toHaveAccessibleName(/^TAX PREPARATION /);
   });
 
   it('should navigate to service detail page when card is clicked', async () => {
@@ -73,16 +73,16 @@ describe('ServicesPage', () => {
       </Routes>,
       { path: '/services' },
     );
-    await userEvent.click(screen.getByRole('link', { name: 'View details for Tax Preparation' }));
+    await userEvent.click(screen.getByRole('link', { name: /^TAX PREPARATION/ }));
     expect(screen.getByText('detail page')).toBeInTheDocument();
   });
 
   it('should link to the correct service from each card', () => {
     renderWithProviders(<ServicesPage />);
     expect(
-      screen.getByRole('link', { name: 'View details for Immigration Services' }),
+      screen.getByRole('link', { name: /^IMMIGRATION SERVICES/ }),
     ).toHaveAttribute('href', '/services/immigration-services');
-    expect(screen.getByRole('link', { name: 'View details for Translations' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^TRANSLATIONS/ })).toHaveAttribute(
       'href',
       '/services/translations',
     );
@@ -91,7 +91,7 @@ describe('ServicesPage', () => {
   it('shows Spanish titles and Spanish links in Spanish', () => {
     renderWithProviders(<ServicesPage />, { path: '/es/services', locale: 'es-MX' });
     expect(
-      screen.getByRole('link', { name: 'View details for Preparación de Impuestos' }),
+      screen.getByRole('link', { name: /^PREPARACIÓN DE IMPUESTOS/ }),
     ).toHaveAttribute('href', '/es/services/tax-preparation');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Nuestros Servicios');
   });
@@ -109,6 +109,7 @@ describe('ServicesPage', () => {
       renderWithProviders(<ServicesPage />, { path: '/services' });
       const seo = getHeadSeo();
       expect(seo.title).toBe('Our Services | Tax, Immigration & Translation | Larios Income Tax');
+      expect(seo.keywords).not.toContain('attorney');
       expect(seo.canonical).toBe(`${SITE}/services`);
       expect(seo.ogUrl).toBe(`${SITE}/services`);
       expect(seo.ogLocale).toBe('en_US');

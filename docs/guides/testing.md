@@ -72,6 +72,7 @@ E2E_BASE_URL=https://lariosincometax.com pnpm test:e2e
 - `e2e/routes.ts` lists every page in both languages. Specs iterate over it.
 - `health.spec.ts` checks each page for console errors, CSP violations, failed requests and HTTP errors from the
   site's own assets.
+- `privacy.spec.ts` checks that no page sets cookies, uses browser storage or contacts a third party on its own.
 - Other specs cover the header, navigation, home, services, contact, layout, i18n and SEO.
 
 ## Next Steps

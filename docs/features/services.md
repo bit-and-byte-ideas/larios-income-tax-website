@@ -6,31 +6,32 @@ languages.
 
 ## Services
 
-| Service               | ID                     | Duration    | Featured on home |
-| --------------------- | ---------------------- | ----------- | ---------------- |
-| Tax Preparation       | `tax-preparation`      | 50 min      | Yes              |
-| Immigration Services  | `immigration-services` | 50 min      | Yes              |
-| Translations          | `translations`         | 1 hr 50 min | Yes              |
-| E-File & Rapid Refund | `e-file-rapid-refund`  | 30 min      | No               |
-| Dual Citizenship      | `dual-citizenship`     | 1 hr        | No               |
-| U.S. Citizenship      | `us-citizenship`       | 1 hr        | No               |
-| Global Entry/Sentri   | `global-entry-sentri`  | 45 min      | No               |
-| ITINs                 | `itins`                | 40 min      | No               |
-| Tourist Visas         | `tourist-visas`        | 45 min      | No               |
+| Service                       | ID                     | Duration    | Featured on home |
+| ----------------------------- | ---------------------- | ----------- | ---------------- |
+| Tax Preparation               | `tax-preparation`      | 50 min      | Yes              |
+| Immigration Services          | `immigration-services` | 50 min      | Yes              |
+| Translations                  | `translations`         | 1 hr 50 min | Yes              |
+| E-File & Refund Advance Loans | `e-file-rapid-refund`  | 30 min      | No               |
+| Dual Citizenship              | `dual-citizenship`     | 1 hr        | No               |
+| U.S. Citizenship              | `us-citizenship`       | 1 hr        | No               |
+| Global Entry/Sentri           | `global-entry-sentri`  | 45 min      | No               |
+| ITINs                         | `itins`                | 40 min      | No               |
+| Tourist Visas                 | `tourist-visas`        | 45 min      | No               |
 
 Durations are shown in English here. Every service carries the consultation label "Free Consultation"
-(`services.freeConsultation`).
+(`services.freeConsultation`). The id `e-file-rapid-refund` is older than its title; it stays so that existing links work.
 
 ## Data Model
 
 Each entry in `BUSINESS_SERVICES` holds only what is not text:
 
-| Field      | Purpose                                                                  |
-| ---------- | ------------------------------------------------------------------------ |
-| `id`       | Kebab-case identifier. It is also the URL segment and the key prefix.    |
-| `image`    | Path under `public/`, for example `/assets/images/tax-preparation.avif`. |
-| `duration` | A duration key, such as `services.duration.50min`.                       |
-| `featured` | `true` shows the service on the home page.                               |
+| Field         | Purpose                                                                  |
+| ------------- | ------------------------------------------------------------------------ |
+| `id`          | Kebab-case identifier. It is also the URL segment and the key prefix.    |
+| `image`       | Path under `public/`, for example `/assets/images/tax-preparation.avif`. |
+| `duration`    | A duration key, such as `services.duration.50min`.                       |
+| `featured`    | `true` shows the service on the home page.                               |
+| `immigration` | Optional. `true` shows the "not attorneys" disclosure on the page.       |
 
 The text comes from three message keys per service: `services.<id>.title`, `services.<id>.brief` (services list) and
 `services.<id>.description` (detail page). The helpers resolve everything into the `Service` model

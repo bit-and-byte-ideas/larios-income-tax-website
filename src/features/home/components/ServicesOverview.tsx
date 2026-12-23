@@ -20,9 +20,8 @@ export function ServicesOverview() {
               key={service.id}
               to={localize(`/services/${service.id}`)}
               className="service-card"
-              aria-label={`Learn more about ${service.title}`}
             >
-              <img src={service.image} alt={service.title} />
+              <img src={service.image} alt="" />
               <div className="service-card-content">
                 <h3 className="service-title">{service.title.toUpperCase()}</h3>
               </div>

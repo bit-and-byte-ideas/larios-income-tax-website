@@ -34,6 +34,7 @@ The search text is kept in a typed table for each locale, next to the page that 
 | Home                 | `HOME_SEO_TEXT` in `HomePage.tsx`                                | `Record<Locale, SeoText>`                    |
 | Services             | `SERVICES_SEO_TEXT` in `ServicesPage.tsx`                        | `Record<Locale, SeoText>`                    |
 | Service detail pages | `SERVICE_METADATA` in `ServiceDetailPage.tsx`                    | `Record<ServiceId, Record<Locale, SeoText>>` |
+| Privacy policy       | `PRIVACY_SEO_TEXT` in `PrivacyPage.tsx`                          | `Record<Locale, SeoText>`                    |
 | Contact              | `getUnitedStatesSeo()` and `getMexicoSeo()` in `ContactPage.tsx` | One function per locale                      |
 
 `SeoText` (`src/shared/models/seo.model.ts`) holds a title, a description and keywords. Because each table is a full
@@ -105,11 +106,11 @@ Schema builders live in `src/shared/constants/seo-schema.constants.ts`: `getOrga
 
 ## Sitemap and Robots
 
-`public/sitemap.xml` lists every page in English and in Spanish: `/`, `/services`, the nine `/services/<id>` pages and
-`/contact`, and the `/es/` version of each. Every `<url>` entry has two `xhtml:link` hreflang alternates (`en-US` and
-`es-MX`), the same ones the page sets in its head. The file is maintained by hand. `src/core/seo/sitemap.test.ts`
-builds the expected list from the routes and `BUSINESS_SERVICES`, so `pnpm test` fails if a page is missing, a URL does
-not exist, or an alternate is wrong.
+`public/sitemap.xml` lists every page in English and in Spanish: `/`, `/services`, the nine `/services/<id>` pages,
+`/contact` and `/privacy`, and the `/es/` version of each. Every `<url>` entry has two `xhtml:link` hreflang
+alternates (`en-US` and `es-MX`), the same ones the page sets in its head. The file is maintained by hand.
+`src/core/seo/sitemap.test.ts` builds the expected list from the routes and `BUSINESS_SERVICES`, so `pnpm test` fails
+if a page is missing, a URL does not exist, or an alternate is wrong.
 
 `robots.txt` allows crawling and points to the sitemap. The dev site is kept out of search results by the `noindex`
 header described in [Azure Configuration](../reference/azure-config.md).

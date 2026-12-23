@@ -25,6 +25,7 @@ describe('App', () => {
     ['/services', 'OUR SERVICES'],
     ['/services/tax-preparation', 'Tax Preparation'],
     ['/contact', 'CONTACT US'],
+    ['/privacy', 'Privacy Policy'],
   ])('renders the English page at %s', (path, heading) => {
     renderApp(path);
     expect(screen.getByRole('heading', { level: 1, name: new RegExp(heading, 'i') })).toBeInTheDocument();
@@ -36,6 +37,7 @@ describe('App', () => {
     ['/es/services', 'NUESTROS SERVICIOS'],
     ['/es/services/tax-preparation', 'Preparación de Impuestos'],
     ['/es/contact', 'CONTÁCTENOS'],
+    ['/es/privacy', 'Aviso de Privacidad'],
   ])('renders the Spanish page at %s', (path, heading) => {
     renderApp(path);
     expect(screen.getByRole('heading', { level: 1, name: new RegExp(heading, 'i') })).toBeInTheDocument();
@@ -55,7 +57,7 @@ describe('App', () => {
     renderApp('/');
     await user.click(screen.getByRole('link', { name: 'Services' }));
     expect(screen.getByRole('heading', { level: 1, name: /our services/i })).toBeInTheDocument();
-    await user.click(screen.getByRole('link', { name: 'View details for Translations' }));
+    await user.click(screen.getByRole('link', { name: /^TRANSLATIONS/ }));
     expect(screen.getByRole('heading', { level: 1, name: 'Translations' })).toBeInTheDocument();
     await user.click(screen.getByRole('link', { name: 'Contact' }));
     expect(screen.getByRole('heading', { level: 1, name: 'CONTACT US' })).toBeInTheDocument();
@@ -67,7 +69,7 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Switch to Español' }));
     expect(screen.getByRole('heading', { level: 1, name: /nuestros servicios/i })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('es-MX');
-    await user.click(screen.getByRole('button', { name: 'Switch to English' }));
+    await user.click(screen.getByRole('button', { name: 'Cambiar a English' }));
     expect(screen.getByRole('heading', { level: 1, name: /our services/i })).toBeInTheDocument();
   });
 });

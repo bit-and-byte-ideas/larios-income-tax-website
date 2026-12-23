@@ -124,15 +124,15 @@
   opacity: 0.7;
 }
 
-.contact-page .map-container {
-  width: 100%;
-  height: 400px;
+.contact-page .privacy-notice {
+  margin: 0;
+  color: var(--color-primary-text);
+  font-size: 0.95rem;
 }
 
-.contact-page .map-container iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
+.contact-page .privacy-notice a {
+  color: var(--color-primary-text);
+  text-decoration: underline;
 }
 
 .contact-page .error-message {
@@ -152,10 +152,6 @@
   .contact-page .contact-content {
     grid-template-columns: 1fr;
     gap: var(--spacing-lg);
-  }
-
-  .contact-page .map-container {
-    height: 300px;
   }
 }
 

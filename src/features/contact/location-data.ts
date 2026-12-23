@@ -22,6 +22,11 @@ export function getSafeMapSrc(url: string): string {
   return 'about:blank';
 }
 
+/** A Google Maps search for an address, opened as a normal link instead of an embed. */
+export function getMapLink(address: string): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+}
+
 /**
  * The office shown on the contact page follows the locale:
  * English shows the United States office, Spanish the Mexico office.
