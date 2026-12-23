@@ -17,6 +17,7 @@ const PAGE_PATHS = [
   '/appointments',
   '/contact',
   '/privacy',
+  '/terms',
 ].flatMap(path => getPageLocales(path).map(locale => localizePath(path, locale)));
 
 describe('SEO title and description length', () => {

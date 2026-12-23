@@ -17,6 +17,17 @@ test.describe('Footer', () => {
     await page.goto('/es/');
     await expect(page.locator('.footer-location-title')).toHaveText(['Estados Unidos', 'México']);
   });
+
+  test('links to the terms and conditions in each language', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Terms and Conditions' }).click();
+    await expect(page).toHaveURL(/\/terms$/);
+    await expect(page.locator('h1')).toHaveText('Terms and Conditions');
+
+    await page.getByRole('button', { name: 'Switch to Español' }).click();
+    await expect(page).toHaveURL(/\/es\/terms$/);
+    await expect(page.locator('h1')).toHaveText('Términos y Condiciones');
+  });
 });
 
 test.describe('Not found', () => {

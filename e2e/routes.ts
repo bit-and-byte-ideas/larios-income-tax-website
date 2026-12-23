@@ -18,6 +18,7 @@ const APP_PATHS = [
   '/appointments',
   '/contact',
   '/privacy',
+  '/terms',
 ];
 
 /** Pages on the English site only: booking is for the San Diego office. */

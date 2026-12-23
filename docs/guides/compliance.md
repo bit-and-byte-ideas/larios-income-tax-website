@@ -1,7 +1,8 @@
 # Compliance
 
 This guide lists the privacy, advertising and disclosure rules the website follows, and what to update when you change
-it. It is engineering guidance, not legal advice. Have a lawyer review changes to the privacy policy or the disclosures.
+it. It is engineering guidance, not legal advice. Have a lawyer review changes to the privacy policy, the
+terms and conditions or the disclosures.
 
 ## Privacy
 
@@ -25,6 +26,16 @@ Before you add a form, cookie, analytics tool, booking tool or embed:
 5. Update `e2e/privacy.spec.ts` to describe the new behavior.
 
 Do not ask visitors to send Social Security numbers, passport numbers or identity documents by email or WhatsApp.
+
+## Terms and Conditions
+
+The terms are at `/terms` and `/es/terms`, and the footer links to them on every page. Their text is in
+`src/features/terms/terms.content.ts`. They cover the use of the website. The written agreement for each service covers
+the work done for a client.
+
+- Change both languages together, and update `TERMS_EFFECTIVE_DATE` in the same file.
+- Update the terms when the site starts to take payments, list fees, offer accounts or use another booking tool.
+- Do not add a fee, refund, cancellation, arbitration or liability rule that the business has not approved.
 
 ## Immigration Services
 
@@ -55,7 +66,8 @@ visible text and be in the page's language.
 | ----------------------------------------------- | ----------------------------------------------------------------- |
 | `src/i18n/messages.test.ts`                     | Banned claims, such as guaranteed refunds or "notario"            |
 | `src/features/services/pages/*.test.tsx`        | A missing notice on immigration services, and banned search text  |
-| `src/shared/components/footer/Footer.test.tsx`  | A missing footer disclosure or privacy link                       |
+| `src/shared/components/footer/Footer.test.tsx`  | A missing footer disclosure, privacy link or terms link           |
+| `src/features/terms/pages/TermsPage.test.tsx`   | Missing disclosures or banned claims in the terms                 |
 | `e2e/privacy.spec.ts`                           | Cookies, storage or an unexpected third party                     |
 
 The checks catch known wording only. Read new text against this guide.

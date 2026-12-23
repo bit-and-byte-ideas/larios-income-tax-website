@@ -29,6 +29,14 @@ describe('Footer', () => {
     expect(container.querySelector('.footer-disclosure')).toHaveTextContent(text);
   });
 
+  it.each([
+    ['en-US', '/', 'Terms and Conditions', '/terms'],
+    ['es-MX', '/es/', 'Términos y Condiciones', '/es/terms'],
+  ] as const)('links to the terms and conditions (%s)', (locale, path, name, href) => {
+    renderWithProviders(<Footer />, { path, locale });
+    expect(screen.getByRole('link', { name })).toHaveAttribute('href', href);
+  });
+
   it('translates the office headings in Spanish', () => {
     const { container } = renderWithProviders(<Footer />, { path: '/es/', locale: 'es-MX' });
     const headings = [...container.querySelectorAll('.footer-location-title')].map(

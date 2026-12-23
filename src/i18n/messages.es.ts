@@ -66,8 +66,10 @@ export const es: Record<MessageKey, string> = {
   'contactPage.openMap': 'Abrir en Google Maps',
   'contactPage.newTab': '(se abre en una pestaña nueva)',
   'privacy.title': 'Aviso de Privacidad',
-  'privacy.effectiveDate': 'Fecha de vigencia:',
   'privacy.contactHeading': 'Contáctenos sobre su privacidad',
+  'terms.title': 'Términos y Condiciones',
+  'terms.contactHeading': 'Contáctenos sobre estos términos',
+  'legal.effectiveDate': 'Fecha de vigencia:',
   'legal.immigrationDisclosure':
     'No somos abogados. Ofrecemos ayuda no legal en asuntos migratorios, como completar formularios con las respuestas que usted nos da, traducir y reunir documentos. No damos asesoría legal. Somos una empresa privada y no estamos afiliados a USCIS ni a ninguna otra dependencia gubernamental.',
   'notFound.message': 'Página no encontrada',

@@ -1,53 +1,53 @@
-.privacy-page {
+.legal-document {
   padding: var(--spacing-xl) 0;
   background-color: var(--color-background);
   color: var(--color-primary-text);
 }
 
-.privacy-page .container {
+.legal-document .container {
   max-width: 800px;
 }
 
-.privacy-page h1 {
+.legal-document h1 {
   font-weight: 300;
   letter-spacing: 0.05em;
 }
 
-.privacy-page h2 {
+.legal-document h2 {
   margin-top: var(--spacing-md);
   font-size: 1.5rem;
   font-weight: 500;
 }
 
-.privacy-page .effective-date {
+.legal-document .effective-date {
   color: var(--color-secondary-text);
 }
 
-.privacy-page ul {
+.legal-document ul {
   margin: 0 0 var(--spacing-sm);
   padding-left: 1.5rem;
 }
 
-.privacy-page li {
+.legal-document li {
   margin-bottom: var(--spacing-xs);
 }
 
-.privacy-page address {
+.legal-document address {
   margin-bottom: var(--spacing-sm);
   font-style: normal;
 }
 
-.privacy-page a {
+.legal-document a {
   color: var(--color-primary-text);
   text-decoration: underline;
 }
 
 @media (max-width: 640px) {
-  .privacy-page {
+  .legal-document {
     padding: var(--spacing-lg) 0;
   }
 
-  .privacy-page .container {
+  .legal-document .container {
     padding: 0 var(--spacing-sm);
   }
 }

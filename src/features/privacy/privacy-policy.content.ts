@@ -1,4 +1,5 @@
 import type { Locale } from '../../i18n/locales';
+import type { LegalContent } from '../../shared/models/legal-document.model';
 
 /**
  * The privacy policy text in each language.
@@ -12,31 +13,10 @@ import type { Locale } from '../../i18n/locales';
  * the same change that adds a cookie, a form, analytics, an embed or another third party.
  */
 
-export interface PolicySection {
-  id: string;
-  heading: string;
-  paragraphs: string[];
-  items?: string[];
-  /** Paragraphs shown after the list. */
-  closing?: string[];
-}
-
-export interface PrivacyPolicy {
-  intro: string[];
-  sections: PolicySection[];
-}
-
 /** ISO date the current policy text took effect. */
 export const PRIVACY_EFFECTIVE_DATE = '2026-12-23';
 
-/** The effective date as text: `December 23, 2026` or `23 de diciembre de 2026`. */
-export function formatEffectiveDate(locale: Locale): string {
-  return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(
-    new Date(PRIVACY_EFFECTIVE_DATE),
-  );
-}
-
-export const PRIVACY_POLICY: Record<Locale, PrivacyPolicy> = {
+export const PRIVACY_POLICY: Record<Locale, LegalContent> = {
   'en-US': {
     intro: [
       'This policy explains what personal information Larios Income Tax and Immigration (“we”) handles through this website and when you contact us by phone, email, WhatsApp or social media, and the choices you have.',

@@ -88,7 +88,7 @@ src/
 ├── index.css                # Design tokens (CSS custom properties) and global styles
 ├── core/seo/                # Meta tags, canonical, hreflang, JSON-LD; usePageSeo(); localized SEO URLs
 ├── i18n/                    # Locales, message catalogs, useLocale()/useTranslate()/useLocalizedPath()
-├── features/<feature>/      # pages/ and components/ per feature: home, services, booking, contact, privacy, not-found
+├── features/<feature>/      # pages/ and components/: home, services, booking, contact, privacy, terms, not-found
 ├── shared/components/       # Layout, header, footer, language switcher, icons
 ├── shared/constants/        # Business info, services catalog, SEO schemas, social links
 ├── shared/models/           # Shared types
@@ -134,6 +134,8 @@ Loans (id `e-file-rapid-refund`), Dual Citizenship, U.S. Citizenship, Global Ent
 Read `docs/guides/compliance.md` before changing marketing text or adding a form, cookie, analytics tool or embed. In
 short: no refund or immigration outcome promises, no "notario", refund advances are loans, immigration services carry
 the disclosure, and the privacy policy (`src/features/privacy/privacy-policy.content.ts`) must match what the site does.
+The terms and conditions (`src/features/terms/terms.content.ts`) cover the use of the website; both legal pages share
+the `LegalDocument` layout.
 The Google map on the contact page loads only on request.
 
 Cloudflare Web Analytics (snippet in `index.html`) is the only third party that loads without a click; see
