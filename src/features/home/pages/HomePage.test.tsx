@@ -37,15 +37,4 @@ describe('HomePage SEO', () => {
     expect(seo.ogLocale).toBe('es_MX');
     expect(seo.alternates).toEqual(ALTERNATES);
   });
-
-  // Search results cut titles past about 60 characters and descriptions past about 160.
-  it.each([
-    ['/', 'en-US'],
-    ['/es/', 'es-MX'],
-  ] as const)('keeps the %s title and description short enough for search results', (path, locale) => {
-    renderWithProviders(<HomePage />, { path, locale });
-    const seo = getHeadSeo();
-    expect(seo.title.length).toBeLessThanOrEqual(60);
-    expect(seo.description?.length).toBeLessThanOrEqual(160);
-  });
 });

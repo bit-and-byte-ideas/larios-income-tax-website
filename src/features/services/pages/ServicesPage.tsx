@@ -24,9 +24,9 @@ import './ServicesPage.css';
 
 const SERVICES_SEO_TEXT: Record<Locale, SeoText> = {
   'en-US': {
-    title: 'Our Services | Tax, Immigration & Translation | Larios Income Tax',
+    title: 'Tax, Immigration & Translation Services | Larios Income Tax',
     description:
-      'Complete tax preparation, immigration assistance, certified translations, ITIN applications, citizenship services, and more. Serving San Diego and Tijuana with bilingual expertise. View all our professional services.',
+      'Tax preparation, immigration forms, certified translations, ITIN applications, citizenship help and more. Bilingual service in San Diego and Tijuana.',
     keywords: [
       'tax services',
       'immigration services',
@@ -43,9 +43,9 @@ const SERVICES_SEO_TEXT: Record<Locale, SeoText> = {
     ],
   },
   'es-MX': {
-    title: 'Nuestros Servicios | Impuestos, Inmigración y Traducciones | Larios Income Tax',
+    title: 'Impuestos, Inmigración y Traducciones | Larios Income Tax',
     description:
-      'Preparación de impuestos, asistencia migratoria, traducciones certificadas, trámite de ITIN, servicios de ciudadanía y más. Atendemos San Diego y Tijuana con experiencia bilingüe. Conozca todos nuestros servicios profesionales.',
+      'Preparación de impuestos, formularios de inmigración, traducciones certificadas, trámite de ITIN, ciudadanía y más. Servicio bilingüe en San Diego y Tijuana.',
     keywords: [
       'servicios de impuestos',
       'servicios de inmigración',

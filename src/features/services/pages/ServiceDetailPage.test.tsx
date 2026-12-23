@@ -174,9 +174,7 @@ describe('ServiceDetailPage', () => {
     it('sets English metadata, canonical and breadcrumbs', () => {
       renderService('itins');
       const seo = getHeadSeo();
-      expect(seo.title).toBe(
-        'ITIN Application Services San Diego | Individual Taxpayer ID Number',
-      );
+      expect(seo.title).toBe('ITIN Application Services in San Diego | Larios Income Tax');
       expect(seo.canonical).toBe(`${SITE}/services/itins`);
       expect(seo.ogUrl).toBe(`${SITE}/services/itins`);
       expect(seo.ogLocale).toBe('en_US');
@@ -194,9 +192,7 @@ describe('ServiceDetailPage', () => {
     it('sets Spanish metadata, a self-referencing canonical and Spanish breadcrumbs', () => {
       renderService('translations', 'es-MX');
       const seo = getHeadSeo();
-      expect(seo.title).toBe(
-        'Traducciones Certificadas en San Diego y Tijuana | Larios Income Tax',
-      );
+      expect(seo.title).toBe('Traducciones Certificadas en San Diego y Tijuana | Larios');
       expect(seo.description).toContain('Traducciones certificadas');
       expect(seo.keywords).toContain('traducciones certificadas');
       expect(seo.canonical).toBe(`${SITE}/es/services/translations`);

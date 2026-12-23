@@ -45,6 +45,11 @@ The search text is kept in a typed table for each locale, next to the page that 
 rather than in the message catalogs. Breadcrumb names come from the catalogs (`nav.home`, `nav.services`,
 `nav.contact`).
 
+Keep each title to 60 characters and each description to 160, in both languages, because search results cut longer
+text. Put the service and the city first and the brand last; shorten the brand to "Larios" when the full name does not
+fit. Read [Compliance](../guides/compliance.md) before you change this text: immigration pages keep "We are not
+attorneys" / "No somos abogados", and no text may suggest an outcome, faster processing or IRS endorsement.
+
 ## Using usePageSeo
 
 ```tsx
@@ -129,6 +134,8 @@ header described in [Azure Configuration](../reference/azure-config.md).
 - Each page's unit test (`HomePage.test.tsx`, `ServicesPage.test.tsx`, `ServiceDetailPage.test.tsx`,
   `ContactPage.test.tsx`) renders the page in both languages and checks the title, canonical, `og:url`, `og:locale`,
   hreflang alternates and breadcrumbs. `src/test/head.ts` reads these back from `document.head`.
+- `src/core/seo/seo-length.test.ts` renders every page in each of its languages and fails when a title is longer
+  than 60 characters or a description longer than 160. It checks the static `index.html` too.
 - `src/core/seo/seo-images.test.ts` checks that every local image in `index.html` and in each page's SEO tags and
   JSON-LD exists in `public/`.
 - `e2e/seo.spec.ts` checks every page in the built site: each page is canonical for itself, English pages have
