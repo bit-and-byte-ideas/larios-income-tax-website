@@ -5,11 +5,13 @@ guide lists every file a new service touches. The catalog itself is described in
 
 ## Steps
 
-1. **Add the message keys in English.** In `src/i18n/messages.en.ts`, add `services.<id>.title`, `services.<id>.brief`
-   and `services.<id>.description`. Add a duration key (`services.duration.*`) if none of the existing ones fits.
+1. **Add the message keys in English.** In `src/i18n/messages.en.ts`, add `services.<id>.title`,
+   `services.<id>.imageAlt`, `services.<id>.brief` and `services.<id>.description`. Add a duration key
+   (`services.duration.*`) if none of the existing ones fits.
 
    ```typescript
    'services.my-service.title': 'My Service',
+   'services.my-service.imageAlt': 'What the image shows, in one sentence.',
    'services.my-service.brief': 'One or two sentences for the services list.',
    'services.my-service.description': 'Three to five sentences for the detail page.',
    ```
@@ -18,12 +20,14 @@ guide lists every file a new service touches. The catalog itself is described in
    fails `pnpm typecheck`.
 
 3. **Add the catalog entry.** In `BUSINESS_SERVICES` in `src/shared/constants/services.constants.ts`, add an object with
-   `id`, `image`, `duration` and `featured`. The `id` must match the message keys, and TypeScript enforces this.
+   `id`, `image`, `imagePosition`, `duration` and `featured`. The `id` must match the message keys, and
+   TypeScript enforces this.
 
    ```typescript
    {
      id: 'my-service',
      image: '/assets/images/my-service.avif',
+     imagePosition: '50% 50%',
      duration: 'services.duration.45min',
      featured: false,
    },
@@ -32,8 +36,8 @@ guide lists every file a new service touches. The catalog itself is described in
    Set `featured: true` only if the service should appear on the home page. Add `immigration: true` for any immigration
    service, so the page shows the required disclosure.
 
-4. **Add the image.** Place it in `public/assets/images/`. If there is no image yet, use
-   `/assets/images/larios_tax_logo_transparent.avif`.
+4. **Add the image.** Save it as `public/assets/images/<id>.avif` (1536 × 1024). Then set `imagePosition` so that the
+   subject stays in frame in the wide card on `/services`.
 
 5. **Add the SEO metadata.** Add an entry for the id to `SERVICE_METADATA` in
    `src/features/services/pages/ServiceDetailPage.tsx`, with a title, a description and keywords for `en-US` and for

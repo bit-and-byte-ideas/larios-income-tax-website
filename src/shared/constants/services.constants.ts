@@ -12,6 +12,8 @@ export type ServiceId = ServiceIdOf<MessageKey>;
 interface ServiceDefinition {
   id: ServiceId;
   image: string;
+  /** CSS `object-position` that keeps the subject in frame in the wide cards on the services list. */
+  imagePosition: string;
   duration: DurationKey;
   featured: boolean;
   /**
@@ -28,67 +30,76 @@ interface ServiceDefinition {
  * as `featured: true` also appear on the home page.
  *
  * To add a new service:
- * 1. Add its `services.<id>.title`, `.brief` and `.description` strings to
+ * 1. Add its `services.<id>.title`, `.imageAlt`, `.brief` and `.description` strings to
  *    `src/i18n/messages.en.ts` and `src/i18n/messages.es.ts`.
  * 2. Add an entry to this array (the `id` must match the message keys).
- * 3. Use an image in `public/assets/images/`, or the logo placeholder.
+ * 3. Save its image as `public/assets/images/<id>.avif`.
  */
 export const BUSINESS_SERVICES: readonly ServiceDefinition[] = [
   {
     id: 'tax-preparation',
     image: '/assets/images/tax-preparation.avif',
+    imagePosition: '50% 25%',
     duration: 'services.duration.50min',
     featured: true,
   },
   {
     id: 'immigration-services',
     image: '/assets/images/immigration-services.avif',
+    imagePosition: '50% 30%',
     duration: 'services.duration.50min',
     featured: true,
     immigration: true,
   },
   {
     id: 'translations',
-    image: '/assets/images/transaltion-services.avif',
+    image: '/assets/images/translations.avif',
+    imagePosition: '50% 55%',
     duration: 'services.duration.1hr50min',
     featured: true,
   },
   {
     id: 'e-file-rapid-refund',
     image: '/assets/images/e-file-rapid-refund.avif',
+    imagePosition: '50% 50%',
     duration: 'services.duration.30min',
     featured: false,
   },
   {
     id: 'dual-citizenship',
-    image: '/assets/images/larios_tax_logo_transparent.avif',
+    image: '/assets/images/dual-citizenship.avif',
+    imagePosition: '50% 38%',
     duration: 'services.duration.1hr',
     featured: false,
     immigration: true,
   },
   {
     id: 'us-citizenship',
-    image: '/assets/images/larios_tax_logo_transparent.avif',
+    image: '/assets/images/us-citizenship.avif',
+    imagePosition: '50% 12%',
     duration: 'services.duration.1hr',
     featured: false,
     immigration: true,
   },
   {
     id: 'global-entry-sentri',
-    image: '/assets/images/larios_tax_logo_transparent.avif',
+    image: '/assets/images/global-entry-sentri.avif',
+    imagePosition: '50% 60%',
     duration: 'services.duration.45min',
     featured: false,
     immigration: true,
   },
   {
     id: 'itins',
-    image: '/assets/images/larios_tax_logo_transparent.avif',
+    image: '/assets/images/itins.avif',
+    imagePosition: '50% 50%',
     duration: 'services.duration.40min',
     featured: false,
   },
   {
     id: 'tourist-visas',
-    image: '/assets/images/larios_tax_logo_transparent.avif',
+    image: '/assets/images/tourist-visas.avif',
+    imagePosition: '50% 35%',
     duration: 'services.duration.45min',
     featured: false,
     immigration: true,
@@ -101,6 +112,8 @@ function toService(definition: ServiceDefinition, locale: Locale): Service {
     id: definition.id,
     title: t(`services.${definition.id}.title`),
     image: definition.image,
+    imagePosition: definition.imagePosition,
+    imageAlt: t(`services.${definition.id}.imageAlt`),
     duration: t(definition.duration),
     consultation: t('services.freeConsultation'),
     featured: definition.featured,

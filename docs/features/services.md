@@ -25,17 +25,18 @@ Durations are shown in English here. Every service carries the consultation labe
 
 Each entry in `BUSINESS_SERVICES` holds only what is not text:
 
-| Field         | Purpose                                                                  |
-| ------------- | ------------------------------------------------------------------------ |
-| `id`          | Kebab-case identifier. It is also the URL segment and the key prefix.    |
-| `image`       | Path under `public/`, for example `/assets/images/tax-preparation.avif`. |
-| `duration`    | A duration key, such as `services.duration.50min`.                       |
-| `featured`    | `true` shows the service on the home page.                               |
-| `immigration` | Optional. `true` shows the "not attorneys" disclosure on the page.       |
+| Field           | Purpose                                                                              |
+| --------------- | ------------------------------------------------------------------------------------ |
+| `id`            | Kebab-case identifier. It is also the URL segment and the key prefix.                |
+| `image`         | Path under `public/`, for example `/assets/images/tax-preparation.avif`.             |
+| `imagePosition` | CSS `object-position` for the wide crop on the services list, for example `50% 25%`. |
+| `duration`      | A duration key, such as `services.duration.50min`.                                   |
+| `featured`      | `true` shows the service on the home page.                                           |
+| `immigration`   | Optional. `true` shows the "not attorneys" disclosure on the page.                   |
 
-The text comes from three message keys per service: `services.<id>.title`, `services.<id>.brief` (services list) and
-`services.<id>.description` (detail page). The helpers resolve everything into the `Service` model
-(`src/shared/models/service.model.ts`) for one locale:
+The text comes from four message keys per service: `services.<id>.title`, `services.<id>.imageAlt` (image description,
+detail page), `services.<id>.brief` (services list) and `services.<id>.description` (detail page). The helpers resolve
+everything into the `Service` model (`src/shared/models/service.model.ts`) for one locale:
 
 ```typescript
 import { getAllServices, getFeaturedServices, getServiceById } from './services.constants';
@@ -56,12 +57,15 @@ The `id` type is derived from the English message keys. A new `id` therefore fai
 
 ## Images
 
-Most services use their own image. Services without one use the logo placeholder,
-`/assets/images/larios_tax_logo_transparent.avif`. Files live in `public/assets/images/`.
+Every service has its own image, `public/assets/images/<id>.avif`: AVIF, 1536 × 1024, the same file for both languages.
 
-!!! note
-    The translations image is named `transaltion-services.avif`. The misspelling is in the file name and in the
-    catalog entry. Rename both together if you fix it.
+- **Home and detail pages** crop the image to 4:3 from the center.
+- **Services page** crops it to a wide strip. `imagePosition` keeps faces and other subjects in frame.
+- **Alternative text:** the detail page uses `services.<id>.imageAlt`. The cards use an empty `alt`, because the link
+  already names the service.
+
+The images are AI-generated illustrations. The people are not staff or customers, and the documents are not official
+forms, so do not present them as such. The home page hero has its own file, `hero-background.avif`.
 
 ## SEO Metadata
 

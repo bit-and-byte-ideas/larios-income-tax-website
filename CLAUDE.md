@@ -105,18 +105,19 @@ src/
 ## Services management
 
 `src/shared/constants/services.constants.ts` is the **single source of truth** for the business services. Each entry
-in `BUSINESS_SERVICES` holds the `id` (kebab-case, used in `/services/:id`), the `image`, the `duration` message key,
-`featured` (shown on the home page) and `immigration` (shows the "not attorneys" disclosure). The service's text
-lives in the message catalogs under `services.<id>.title`, `services.<id>.brief` (1–2 sentences, services list) and
-`services.<id>.description` (3–5 sentences, detail page). Use `getAllServices(locale)`, `getFeaturedServices(locale)`
-and `getServiceById(id, locale)`.
+in `BUSINESS_SERVICES` holds the `id` (kebab-case, used in `/services/:id`), the `image`, its `imagePosition` (CSS
+`object-position` for the wide crop on the services list), the `duration` message key, `featured` (shown on the home
+page) and `immigration` (shows the "not attorneys" disclosure). The service's text lives in the message catalogs under
+`services.<id>.title`, `services.<id>.imageAlt` (image description, detail page), `services.<id>.brief` (1–2
+sentences, services list) and `services.<id>.description` (3–5 sentences, detail page). Use `getAllServices(locale)`,
+`getFeaturedServices(locale)` and `getServiceById(id, locale)`.
 
 To add a service:
 
 1. Add the entry to `BUSINESS_SERVICES`.
-2. Add `services.<id>.title`, `.brief` and `.description` to `src/i18n/messages.en.ts` and the Spanish text to
-   `src/i18n/messages.es.ts` (a missing Spanish key fails `pnpm typecheck`).
-3. Put the image in `public/assets/images/` (or use `/assets/images/larios_tax_logo_transparent.avif`).
+2. Add `services.<id>.title`, `.imageAlt`, `.brief` and `.description` to `src/i18n/messages.en.ts` and the Spanish
+   text to `src/i18n/messages.es.ts` (a missing Spanish key fails `pnpm typecheck`).
+3. Save the image as `public/assets/images/<id>.avif` (1536 × 1024).
 4. Add its English and Spanish SEO text to `SERVICE_METADATA` in
    `src/features/services/pages/ServiceDetailPage.tsx` (a missing entry fails `pnpm typecheck`).
 5. Add the id to `e2e/routes.ts` and the English and Spanish URLs, with their hreflang alternates, to

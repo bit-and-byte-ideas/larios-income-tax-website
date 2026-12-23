@@ -47,7 +47,10 @@ describe('ServicesPage', () => {
     const { container } = renderWithProviders(<ServicesPage />);
     const images = container.querySelectorAll<HTMLImageElement>('.service-image img');
     expect(images).toHaveLength(9);
-    images.forEach(img => expect(img.src).toBeTruthy());
+    getAllServices().forEach((service, index) => {
+      expect(images[index]).toHaveAttribute('src', service.image);
+      expect(images[index].style.objectPosition).toBe(service.imagePosition);
+    });
   });
 
   it('should have service cards that are links to each detail page', () => {

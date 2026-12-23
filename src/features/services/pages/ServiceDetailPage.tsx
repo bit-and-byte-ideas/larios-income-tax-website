@@ -325,7 +325,7 @@ export function ServiceDetailPage() {
         <div className="service-layout">
           <div className="service-left">
             <div className="service-image-card">
-              <img src={service.image} alt={service.title} />
+              <img src={service.image} alt={service.imageAlt} />
             </div>
 
             {service.immigration && <ImmigrationDisclosure />}

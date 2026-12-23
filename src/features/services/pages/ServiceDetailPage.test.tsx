@@ -69,7 +69,7 @@ describe('ServiceDetailPage', () => {
       const img = container.querySelector('.service-image-card img') as HTMLImageElement;
       expect(img).toBeTruthy();
       expect(img.src).toContain('tax-preparation.avif');
-      expect(img.alt).toBe('Tax Preparation');
+      expect(img.alt).toBe('A tax preparer reviews a return with a client.');
     });
 
     it('should display service description section', () => {
@@ -120,10 +120,11 @@ describe('ServiceDetailPage', () => {
     });
   });
 
-  it('should display placeholder image for new services', () => {
-    const { container } = renderService('dual-citizenship');
+  it('describes the image in Spanish on the Spanish page', () => {
+    const { container } = renderService('dual-citizenship', 'es-MX');
     const img = container.querySelector('.service-image-card img') as HTMLImageElement;
-    expect(img.src).toContain('larios_tax_logo_transparent.avif');
+    expect(img.src).toContain('dual-citizenship.avif');
+    expect(img.alt).toBe('Las banderas de Estados Unidos y México están juntas sobre un escritorio.');
   });
 
   it('should display Spanish content in Spanish', () => {
