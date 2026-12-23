@@ -44,4 +44,14 @@ test.describe('Home Page', () => {
       await expect(images.nth(i)).toHaveAttribute('src', /.+/);
     }
   });
+
+  test('service card images keep their 4:3 crop', async ({ page }) => {
+    const images = page.locator('.services-grid .service-card img');
+    await images.first().scrollIntoViewIfNeeded();
+    for (const image of await images.all()) {
+      const box = await image.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.width / box!.height).toBeCloseTo(4 / 3, 1);
+    }
+  });
 });

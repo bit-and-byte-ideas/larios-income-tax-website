@@ -15,25 +15,40 @@ Because of the fallback, `/es/services` and every other page URL load the same a
 
 ## Caching
 
-| Route                           | Header                                               |
-| ------------------------------- | ---------------------------------------------------- |
-| `/assets/*.{js,css,woff2,woff}` | `Cache-Control: public, max-age=31536000, immutable` |
+| Route                           | Header                                                                |
+| ------------------------------- | --------------------------------------------------------------------- |
+| `/assets/*.{js,css,woff2,woff}` | `Cache-Control: public, max-age=31536000, immutable`                  |
+| `/assets/images/*`              | `Cache-Control: public, max-age=604800, stale-while-revalidate=86400` |
+| `/favicon.ico`                  | `Cache-Control: public, max-age=604800, stale-while-revalidate=86400` |
 
-Vite gives built JS and CSS files content hashes in their names, so a cached copy never goes stale. Images are not in
-this rule and use the default caching.
+Vite gives built JS and CSS files content hashes in their names, so a cached copy never goes stale. Images and the
+favicon keep the same name when they change, so they are cached for a week rather than a year: a replaced image
+reaches every visitor within a week. To publish a changed image sooner, save it under a new name.
+
+## MIME Types
+
+Azure Static Web Apps does not know `.avif` and would send AVIF images as `application/octet-stream`. `mimeTypes` maps
+`.avif` to `image/avif`.
 
 ## Security Headers
 
 These headers are sent on every response (`globalHeaders`):
 
-| Header                       | Value                                          |
-| ---------------------------- | ---------------------------------------------- |
-| `X-Frame-Options`            | `DENY`                                         |
-| `X-Content-Type-Options`     | `nosniff`                                      |
-| `Referrer-Policy`            | `strict-origin-when-cross-origin`              |
-| `Permissions-Policy`         | `camera=(), microphone=(), geolocation=()`     |
-| `Strict-Transport-Security`  | `max-age=31536000; includeSubDomains; preload` |
-| `Cross-Origin-Opener-Policy` | `same-origin`                                  |
+| Header                         | Value                                          |
+| ------------------------------ | ---------------------------------------------- |
+| `X-Frame-Options`              | `DENY`                                         |
+| `X-Content-Type-Options`       | `nosniff`                                      |
+| `Referrer-Policy`              | `strict-origin-when-cross-origin`              |
+| `Permissions-Policy`           | `camera=(), microphone=(), geolocation=()`     |
+| `Strict-Transport-Security`    | `max-age=31536000; includeSubDomains; preload` |
+| `Cross-Origin-Opener-Policy`   | `same-origin`                                  |
+| `Cross-Origin-Resource-Policy` | `same-origin`                                  |
+
+`/assets/images/*` overrides `Cross-Origin-Resource-Policy` with `cross-origin`, so other sites can show the
+link-preview image and the logo that the structured data points to.
+
+`Cross-Origin-Embedder-Policy` is not set: it would block the Google Maps and Microsoft Bookings frames, which do not
+opt in to it.
 
 ### Content Security Policy
 

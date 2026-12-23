@@ -21,9 +21,9 @@ import { ContactSection } from '../components/ContactSection';
 
 const HOME_SEO_TEXT: Record<Locale, SeoText> = {
   'en-US': {
-    title: 'Larios Income Tax & Immigration | San Diego & Tijuana | Bilingual Services',
+    title: 'Larios Income Tax & Immigration | San Diego & Tijuana',
     description:
-      'Professional bilingual tax preparation and immigration services in San Diego, CA and Tijuana, Mexico. Expert ITIN applications, citizenship assistance, translations, and tax filing. Free consultation available.',
+      'Bilingual tax preparation and immigration services in San Diego, CA and Tijuana, Mexico: ITINs, citizenship, translations and tax filing. Free consultation.',
     keywords: [
       'income tax services San Diego',
       'immigration services San Diego',
@@ -40,9 +40,9 @@ const HOME_SEO_TEXT: Record<Locale, SeoText> = {
     ],
   },
   'es-MX': {
-    title: 'Larios Income Tax e Inmigración | San Diego y Tijuana | Servicios Bilingües',
+    title: 'Larios Income Tax e Inmigración | San Diego y Tijuana',
     description:
-      'Servicios profesionales y bilingües de preparación de impuestos e inmigración en San Diego, CA y Tijuana, México. Trámite de ITIN, asistencia con la ciudadanía, traducciones y declaración de impuestos. Consulta gratuita disponible.',
+      'Preparación de impuestos e inmigración bilingüe en San Diego y Tijuana, México: ITIN, ciudadanía, traducciones y declaraciones. Consulta gratuita.',
     keywords: [
       'servicios de impuestos San Diego',
       'servicios de inmigración San Diego',

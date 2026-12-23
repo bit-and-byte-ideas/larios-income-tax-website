@@ -33,7 +33,8 @@ interface ServiceDefinition {
  * 1. Add its `services.<id>.title`, `.imageAlt`, `.brief` and `.description` strings to
  *    `src/i18n/messages.en.ts` and `src/i18n/messages.es.ts`.
  * 2. Add an entry to this array (the `id` must match the message keys).
- * 3. Save its image as `public/assets/images/<id>.avif`.
+ * 3. Save its image as `public/assets/images/<id>.avif`, 1536 x 1024 px, and make its smaller
+ *    copies with `scripts/make-image-variants.sh public/assets/images/<id>.avif 384 768`.
  */
 export const BUSINESS_SERVICES: readonly ServiceDefinition[] = [
   {
@@ -106,12 +107,28 @@ export const BUSINESS_SERVICES: readonly ServiceDefinition[] = [
   },
 ];
 
+/** Size of every service photo, so a page reserves its space before the photo loads. */
+export const SERVICE_IMAGE_SIZE = { width: 1536, height: 1024 } as const;
+
+/** Widths of the smaller copy of each photo, saved as `<id>-<width>.avif` next to it. */
+export const SERVICE_IMAGE_WIDTHS = [384, 768] as const;
+
+/** `srcset` for a service photo: the smaller copies, then the full-size photo. */
+function serviceImageSrcSet(image: string): string {
+  const base = image.replace(/\.avif$/, '');
+  return [
+    ...SERVICE_IMAGE_WIDTHS.map(width => `${base}-${width}.avif ${width}w`),
+    `${image} ${SERVICE_IMAGE_SIZE.width}w`,
+  ].join(', ');
+}
+
 function toService(definition: ServiceDefinition, locale: Locale): Service {
   const t = (key: MessageKey) => translate(locale, key);
   return {
     id: definition.id,
     title: t(`services.${definition.id}.title`),
     image: definition.image,
+    imageSrcSet: serviceImageSrcSet(definition.image),
     imagePosition: definition.imagePosition,
     imageAlt: t(`services.${definition.id}.imageAlt`),
     duration: t(definition.duration),
