@@ -20,6 +20,8 @@ Do this for `dev` and for `prod`:
    repository level.
 4. Add the variable `SITE_URL` with the public URL, for example `https://lariosincometax.com`.
 5. On `prod` only, add required reviewers.
+6. On `dev` only, under **Deployment branches and tags**, allow the branch patterns `main` and `refs/pull/*/merge`. Pull
+   request previews need the second one. GitHub does not give secrets to pull requests from forks.
 
 The team's "Creating a new website" guide in the Confluence Guidance Documents has the full checklist.
 
@@ -28,6 +30,7 @@ The team's "Creating a new website" guide in the Confluence Guidance Documents h
 | Environment | How                                                                                        |
 | ----------- | ------------------------------------------------------------------------------------------ |
 | Dev         | Push to `main`, which runs automatically. Or run `deploy-app-dev` manually.                |
+| Preview     | Open a pull request to `main`. Closing it deletes the preview.                             |
 | Prod        | Publish a GitHub release with a `v*` tag. Or run `deploy-app-prod` manually with that tag. |
 
 ## Checklist After a Deploy
@@ -38,12 +41,18 @@ The team's "Creating a new website" guide in the Confluence Guidance Documents h
 - [ ] An unknown page such as `/no-such-page` shows "Page not found".
 - [ ] Response headers include the Content Security Policy and `X-Frame-Options`. Check them with
   `curl -I https://<site>/`.
-- [ ] On dev only: `X-Robots-Tag: noindex, nofollow` is present.
+- [ ] On dev and previews only: `X-Robots-Tag: noindex, nofollow` is present.
 
 ## Troubleshooting
 
 - **The deploy step fails with an authentication error.** The `AZURE_STATIC_WEB_APPS_API_TOKEN` in that environment is
   missing or belongs to a different Static Web App. Dev and prod have different tokens.
+- **The preview job fails with "not allowed to deploy to dev".** The `dev` environment does not allow
+  `refs/pull/*/merge`. See the setup steps above.
+- **The preview deploy fails because there are too many environments.** The Free plan allows three. Close a pull request,
+  or delete a leftover preview in the Azure portal under the dev app's **Environments**, then run the job again.
+- **A preview is still there after its pull request closed.** GitHub does not run the workflow for a pull request that has
+  a merge conflict. Delete the preview in the Azure portal.
 - **A valid page shows "Page not found".** Check that the route exists in `src/App.tsx`. Check the production build
   locally with `pnpm build && pnpm preview`.
 - **The contact map is blank.** The map URL is not from `https://www.google.com`, so the page shows `about:blank`

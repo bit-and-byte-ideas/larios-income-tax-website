@@ -1,7 +1,8 @@
 // Marks a built site as not-for-indexing by adding `X-Robots-Tag: noindex, nofollow`
 // to globalHeaders in dist/staticwebapp.config.json.
-// Run only by the dev deploy (deploy-app-dev.yml), after `pnpm build`: dev and prod
-// ship the same build, and only production should appear in search results.
+// Run only by the dev and preview deploys (deploy-app-dev.yml, deploy-app-preview.yml), after
+// `pnpm build`: every environment ships the same build, and only production should appear in
+// search results.
 //
 // robots.txt is left allowing crawls on purpose: a crawler blocked by robots.txt never
 // fetches the page, so it never sees this header and already-indexed URLs linger.

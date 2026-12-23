@@ -188,6 +188,10 @@ The site deploys to **Azure Static Web Apps** (static `dist/` upload, `skip_app_
 
 - `.github/workflows/deploy-app-dev.yml` deploys on every push to `main` (and manually). It runs
   `scripts/add-noindex-header.mjs` so the dev site is never indexed.
+- `.github/workflows/deploy-app-preview.yml` deploys each pull request to `main` to a preview environment of the dev
+  Static Web App (noindex too), comments the URL on the pull request and deletes the preview on close. Forks and
+  Dependabot get no token, so they are skipped; never use `pull_request_target`. The `dev` environment must allow the
+  branch pattern `refs/pull/*/merge`.
 - `.github/workflows/deploy-app-prod.yml` deploys when a GitHub release is published, or manually for an existing
   `v*` release tag. Never add a branch/SHA trigger to it.
 - Both jobs declare `environment: dev` / `environment: prod`. Per environment they read the **secret**
