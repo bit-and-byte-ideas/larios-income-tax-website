@@ -58,6 +58,10 @@ The `id` type is derived from the English message keys. A new `id` therefore fai
 ## Images
 
 Every service has its own image, `public/assets/images/<id>.avif`: AVIF, 1536 × 1024, the same file for both languages.
+Next to it are two smaller copies, `<id>-384.avif` and `<id>-768.avif`, made with `scripts/make-image-variants.sh`.
+Every `<img>` lists all three in `srcset` with a `sizes` that matches its layout, so the browser downloads the copy
+closest to the size it shows. The `width` and `height` attributes (`SERVICE_IMAGE_SIZE`) reserve the image's space
+before it loads, so the page does not jump.
 
 - **Home and detail pages** crop the image to 4:3 from the center.
 - **Services page** crops it to a wide strip. `imagePosition` keeps faces and other subjects in frame.

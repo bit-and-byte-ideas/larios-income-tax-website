@@ -49,7 +49,14 @@ export function LanguageSwitcher() {
             aria-label={`${t('language.switchTo')} ${language.label}`}
             disabled={isCurrent}
           >
-            <img src={language.flagSrc} alt={language.label} className="flag-icon" />
+            <img
+              src={language.flagSrc}
+              alt={language.label}
+              width={60}
+              height={36}
+              decoding="async"
+              className="flag-icon"
+            />
           </button>
         );
       })}

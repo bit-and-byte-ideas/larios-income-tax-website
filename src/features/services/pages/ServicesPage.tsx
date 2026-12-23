@@ -8,7 +8,10 @@ import {
 import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
 import type { Locale } from '../../../i18n/locales';
 import { translate } from '../../../i18n/translate';
-import { getAllServices } from '../../../shared/constants/services.constants';
+import {
+  getAllServices,
+  SERVICE_IMAGE_SIZE,
+} from '../../../shared/constants/services.constants';
 import {
   getBreadcrumbSchema,
   getServicesListSchema,
@@ -102,8 +105,13 @@ export function ServicesPage() {
             <div className="service-image">
               <img
                 src={service.image}
+                srcSet={service.imageSrcSet}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                width={SERVICE_IMAGE_SIZE.width}
+                height={SERVICE_IMAGE_SIZE.height}
                 alt=""
                 loading={index < 2 ? 'eager' : 'lazy'}
+                decoding="async"
                 style={{ objectPosition: service.imagePosition }}
               />
             </div>

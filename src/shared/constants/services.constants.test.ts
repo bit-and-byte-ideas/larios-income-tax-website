@@ -4,6 +4,7 @@ import {
   getAllServices,
   getFeaturedServices,
   getServiceById,
+  SERVICE_IMAGE_WIDTHS,
 } from './services.constants';
 
 describe('services catalog', () => {
@@ -44,6 +45,26 @@ describe('services catalog', () => {
         expect(service.duration).toBeTruthy();
         expect(service.briefDescription.length).toBeGreaterThan(20);
         expect(service.description.length).toBeGreaterThan(service.briefDescription.length);
+      }
+    }
+  });
+
+  it('offers the smaller copies of every photo in its srcset', () => {
+    const [service] = getAllServices();
+    expect(service.imageSrcSet).toBe(
+      '/assets/images/tax-preparation-384.avif 384w, /assets/images/tax-preparation-768.avif 768w, /assets/images/tax-preparation.avif 1536w',
+    );
+  });
+
+  it('has every photo and its smaller copies in public/assets/images', () => {
+    const files = Object.keys(import.meta.glob('/public/assets/images/*.avif')).map(file =>
+      file.replace(/^\/public/, ''),
+    );
+    for (const service of getAllServices()) {
+      const base = service.image.replace(/\.avif$/, '');
+      expect(files).toContain(service.image);
+      for (const width of SERVICE_IMAGE_WIDTHS) {
+        expect(files).toContain(`${base}-${width}.avif`);
       }
     }
   });

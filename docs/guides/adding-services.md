@@ -37,7 +37,13 @@ guide lists every file a new service touches. The catalog itself is described in
    service, so the page shows the required disclosure.
 
 4. **Add the image.** Save it as `public/assets/images/<id>.avif` (1536 × 1024). Then set `imagePosition` so that the
-   subject stays in frame in the wide card on `/services`.
+   subject stays in frame in the wide card on `/services`. Make the smaller copies that the pages offer in `srcset`:
+
+   ```sh
+   scripts/make-image-variants.sh public/assets/images/<id>.avif 384 768
+   ```
+
+   The script uses `sips`, so it runs on macOS. `pnpm test` fails until `<id>-384.avif` and `<id>-768.avif` exist.
 
 5. **Add the SEO metadata.** Add an entry for the id to `SERVICE_METADATA` in
    `src/features/services/pages/ServiceDetailPage.tsx`, with a title, a description and keywords for `en-US` and for

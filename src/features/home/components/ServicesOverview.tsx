@@ -1,5 +1,8 @@
 import { Link } from 'react-router';
-import { getFeaturedServices } from '../../../shared/constants/services.constants';
+import {
+  getFeaturedServices,
+  SERVICE_IMAGE_SIZE,
+} from '../../../shared/constants/services.constants';
 import { useLocale, useLocalizedPath, useTranslate } from '../../../i18n/useLocale';
 import './ServicesOverview.css';
 
@@ -21,7 +24,16 @@ export function ServicesOverview() {
               to={localize(`/services/${service.id}`)}
               className="service-card"
             >
-              <img src={service.image} alt="" />
+              <img
+                src={service.image}
+                srcSet={service.imageSrcSet}
+                sizes="(max-width: 968px) 100vw, 320px"
+                width={SERVICE_IMAGE_SIZE.width}
+                height={SERVICE_IMAGE_SIZE.height}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
               <div className="service-card-content">
                 <h3 className="service-title">{service.title.toUpperCase()}</h3>
               </div>

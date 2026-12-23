@@ -23,8 +23,14 @@ export function Header() {
       {/* Top section: logo */}
       <div className="header-top">
         <div className="header-top-content">
+          {/* width and height reserve the logo's space, so the page does not jump when it loads. */}
           <img
             src="/assets/images/larios_header_logo_transparent.avif"
+            srcSet="/assets/images/larios_header_logo_transparent-600.avif 600w, /assets/images/larios_header_logo_transparent-1200.avif 1200w, /assets/images/larios_header_logo_transparent.avif 1728w"
+            sizes="(max-width: 640px) 300px, (max-width: 968px) 400px, (max-width: 1200px) 500px, 600px"
+            width={1728}
+            height={340}
+            decoding="async"
             alt={`${BUSINESS_INFO.name} Logo`}
             className="header-logo-icon"
           />

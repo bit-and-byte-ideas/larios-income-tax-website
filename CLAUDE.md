@@ -117,7 +117,9 @@ To add a service:
 1. Add the entry to `BUSINESS_SERVICES`.
 2. Add `services.<id>.title`, `.imageAlt`, `.brief` and `.description` to `src/i18n/messages.en.ts` and the Spanish
    text to `src/i18n/messages.es.ts` (a missing Spanish key fails `pnpm typecheck`).
-3. Save the image as `public/assets/images/<id>.avif` (1536 × 1024).
+3. Save the image as `public/assets/images/<id>.avif` (1536 × 1024), then run
+   `scripts/make-image-variants.sh public/assets/images/<id>.avif 384 768` (macOS) for the smaller copies the
+   `srcset` uses (`pnpm test` fails until they exist).
 4. Add its English and Spanish SEO text to `SERVICE_METADATA` in
    `src/features/services/pages/ServiceDetailPage.tsx` (a missing entry fails `pnpm typecheck`).
 5. Add the id to `e2e/routes.ts` and the English and Spanish URLs, with their hreflang alternates, to
