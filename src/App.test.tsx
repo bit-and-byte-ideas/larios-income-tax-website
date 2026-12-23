@@ -24,7 +24,7 @@ describe('App', () => {
     ['/', 'FEEL THE LARIOS'],
     ['/services', 'OUR SERVICES'],
     ['/services/tax-preparation', 'Tax Preparation'],
-    ['/book-online', 'Book Online'],
+    ['/appointments', 'Book Online'],
     ['/contact', 'CONTACT US'],
     ['/privacy', 'Privacy Policy'],
   ])('renders the English page at %s', (path, heading) => {
@@ -45,15 +45,15 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('es-MX');
   });
 
-  it('has no Spanish booking page: /es/book-online is not found', () => {
-    renderApp('/es/book-online');
+  it('has no Spanish booking page: /es/appointments is not found', () => {
+    renderApp('/es/appointments');
     expect(screen.getByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument();
     expect(screen.queryByTitle(/calendar|calendario/i)).not.toBeInTheDocument();
   });
 
   it('switching the booking page to Spanish shows the Spanish contact page', async () => {
     const user = userEvent.setup();
-    renderApp('/book-online');
+    renderApp('/appointments');
     await user.click(screen.getByRole('button', { name: 'Switch to Español' }));
     expect(screen.getByRole('heading', { level: 1, name: 'CONTÁCTENOS' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('es-MX');

@@ -15,13 +15,13 @@ const APP_PATHS = [
   '/',
   '/services',
   ...SERVICE_IDS.map(id => `/services/${id}`),
-  '/book-online',
+  '/appointments',
   '/contact',
   '/privacy',
 ];
 
 /** Pages on the English site only: booking is for the San Diego office. */
-export const ENGLISH_ONLY_PATHS = ['/book-online'];
+export const ENGLISH_ONLY_PATHS = ['/appointments'];
 
 export const ENGLISH_PATHS = APP_PATHS;
 export const SPANISH_PATHS = APP_PATHS.filter(path => !ENGLISH_ONLY_PATHS.includes(path)).map(

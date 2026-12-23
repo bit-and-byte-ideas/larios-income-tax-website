@@ -342,8 +342,8 @@ export function ServiceDetailPage() {
             </div>
 
             <div className="service-actions">
-              {isPageAvailable('/book-online', locale) && (
-                <Link className="book-online-button" to={localize('/book-online')}>
+              {isPageAvailable('/appointments', locale) && (
+                <Link className="book-online-button" to={localize('/appointments')}>
                   <span>{t('serviceDetail.bookButton')}</span>
                 </Link>
               )}

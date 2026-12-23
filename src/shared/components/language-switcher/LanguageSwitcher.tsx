@@ -22,7 +22,7 @@ const LANGUAGES: readonly Language[] = [
 /**
  * US / Mexico flag buttons. Switching keeps the current page:
  * `/services` <-> `/es/services`, `/` <-> `/es/`. A page that does not exist in the other
- * language goes to its fallback: `/book-online` -> `/es/contact`.
+ * language goes to its fallback: `/appointments` -> `/es/contact`.
  */
 export function LanguageSwitcher() {
   const currentLocale = useLocale();

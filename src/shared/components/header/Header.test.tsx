@@ -36,7 +36,7 @@ describe('Header', () => {
     expect([...navLinks].map(link => link.getAttribute('href'))).toEqual([
       '/',
       '/services',
-      '/book-online',
+      '/appointments',
       '/contact',
     ]);
   });
@@ -49,11 +49,11 @@ describe('Header', () => {
       'Servicios',
       'Contacto',
     ]);
-    expect(container.querySelector('a[href*="book-online"]')).not.toBeInTheDocument();
+    expect(container.querySelector('a[href*="appointments"]')).not.toBeInTheDocument();
   });
 
   it('marks Book Online as active on the booking page', () => {
-    renderWithProviders(<Header />, { path: '/book-online' });
+    renderWithProviders(<Header />, { path: '/appointments' });
     expect(screen.getByRole('link', { name: 'Book Online' })).toHaveClass('active-link');
     expect(screen.getByRole('link', { name: 'Services' })).not.toHaveClass('active-link');
   });

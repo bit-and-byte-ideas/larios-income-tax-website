@@ -29,18 +29,18 @@ function getBookOnlineSeo(): PageSeo {
         'free tax consultation',
         'bilingual tax services',
       ],
-      url: getLocalizedUrl('/book-online', LOCALE),
+      url: getLocalizedUrl('/appointments', LOCALE),
       image: `${SITE_URL}/assets/images/og-image.jpg`,
       type: 'website',
       locale: getOgLocale(LOCALE),
-      alternateLocales: getAlternateLocales('/book-online'),
+      alternateLocales: getAlternateLocales('/appointments'),
     },
     structuredData: [
       getBreadcrumbSchema([
         { name: translate(LOCALE, 'nav.home'), url: getLocalizedUrl('/', LOCALE) },
         {
           name: translate(LOCALE, 'nav.bookOnline'),
-          url: getLocalizedUrl('/book-online', LOCALE),
+          url: getLocalizedUrl('/appointments', LOCALE),
         },
       ]),
     ],

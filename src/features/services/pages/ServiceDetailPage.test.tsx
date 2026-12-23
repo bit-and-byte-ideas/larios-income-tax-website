@@ -52,7 +52,7 @@ describe('ServiceDetailPage', () => {
       renderService('tax-preparation');
       const link = screen.getByRole('link', { name: 'Book Online' });
       expect(link).toHaveClass('book-online-button');
-      expect(link).toHaveAttribute('href', '/book-online');
+      expect(link).toHaveAttribute('href', '/appointments');
     });
 
     it('should show Book Online before the call button', () => {

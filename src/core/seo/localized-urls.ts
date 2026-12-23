@@ -12,7 +12,7 @@ export function getLocalizedUrl(path: string, locale: Locale): string {
 
 /**
  * The hreflang alternates of an app path: one link per locale the page exists in, whichever
- * locale is showing. An English-only page (`/book-online`) lists English only.
+ * locale is showing. An English-only page (`/appointments`) lists English only.
  */
 export function getAlternateLocales(path: string): AlternateLocale[] {
   return getPageLocales(path).map(locale => ({ hreflang: locale, href: getLocalizedUrl(path, locale) }));

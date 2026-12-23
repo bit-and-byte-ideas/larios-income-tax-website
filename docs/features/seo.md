@@ -13,7 +13,7 @@ URL, hreflang alternates and JSON-LD structured data. The work happens in the br
   applies nothing.
 - `src/core/seo/localized-urls.ts` builds the URLs for a page in a locale. `getLocalizedUrl(path, locale)` returns the
   absolute URL (`('/services', 'es-MX')` gives `https://lariosincometax.com/es/services`). `getAlternateLocales(path)`
-  returns the hreflang alternates for the languages the page exists in (both, except English-only `/book-online`).
+  returns the hreflang alternates for the languages the page exists in (both, except English-only `/appointments`).
   `getOgLocale(locale)` returns `en_US` or `es_MX`.
 - `src/shared/constants/site.constants.ts` holds `SITE_URL`, the origin used for every absolute URL.
 
@@ -25,7 +25,7 @@ Every page sets its metadata in the language of its URL. On a Spanish page (`/es
 - `og:locale` is `es_MX`. English pages use `en_US`.
 - The canonical URL and `og:url` are the page's own Spanish URL. Each language version is canonical for itself, so
   search engines index both.
-- The hreflang alternates list both languages, on every page except English-only `/book-online`, which lists
+- The hreflang alternates list both languages, on every page except English-only `/appointments`, which lists
   `en-US` only.
 - Breadcrumb JSON-LD uses Spanish names (Inicio, Servicios, Contacto) and `/es/` URLs.
 

@@ -134,10 +134,10 @@ The Google map on the contact page loads only on request.
 
 ## Online booking
 
-`/book-online` embeds the San Diego office's Microsoft Bookings calendar in an iframe, with a "Schedule online" link
+`/appointments` embeds the San Diego office's Microsoft Bookings calendar in an iframe, with a "Schedule online" link
 that opens it in a new tab. Booking is for the San Diego office only, so the page is **English only**:
 `SINGLE_LOCALE_PAGES` in `src/i18n/locales.ts` marks it `en-US` with fallback `/contact`, and `isPageAvailable()`
-gates the route, the header link and the service detail button. `/es/book-online` is not found, the language
+gates the route, the header link and the service detail button. `/es/appointments` is not found, the language
 switcher sends a visitor on the page to `/es/contact`, and its hreflang and sitemap entry are English only.
 
 The URL is `BOOKING_URL` in `src/shared/constants/booking.constants.ts`; its origin must stay in the CSP `frame-src`
@@ -171,12 +171,12 @@ Locale-aware behavior:
 - Every page sets its SEO metadata in the page's own language: title, description, keywords, Open Graph tags
   (`og:locale` `en_US` or `es_MX`) and breadcrumb JSON-LD. The canonical URL and `og:url` are the page's own URL
   (`/es/services` is canonical for itself), and both hreflang alternates (`en-US`, `es-MX`) are set on every page except
-  English-only `/book-online` (`en-US` only; `getAlternateLocales()` handles it). Build
+  English-only `/appointments` (`en-US` only; `getAlternateLocales()` handles it). Build
   these URLs with `getLocalizedUrl()`, `getAlternateLocales()` and `getOgLocale()` from
   `src/core/seo/localized-urls.ts`. The SEO text is a typed per-locale table (`Record<Locale, SeoText>`) next to
   each page's `get…Seo(locale)` function; `SERVICE_METADATA` is `Record<ServiceId, Record<Locale, SeoText>>`, so a
   service or language without SEO text fails `pnpm typecheck`.
-- `public/sitemap.xml` lists every page in both languages (`/book-online` in English only) with `xhtml:link`
+- `public/sitemap.xml` lists every page in both languages (`/appointments` in English only) with `xhtml:link`
   hreflang alternates.
   `src/core/seo/sitemap.test.ts` checks it against the routes and `BUSINESS_SERVICES`.
 
@@ -222,7 +222,7 @@ The site deploys to **Azure Static Web Apps** (static `dist/` upload, `skip_app_
 - Azure resources, DNS and custom domains live in `bit-and-byte-ideas/platform-foundation`, not in this repo.
 - `public/staticwebapp.config.json` holds the security headers (strict CSP: no inline scripts or styles,
   same-origin only, plus `frame-src https://www.google.com https://bookings.cloud.microsoft` for the contact page's
-  opt-in Google Maps embeds and the book-online page's Microsoft Bookings calendar), cache
+  opt-in Google Maps embeds and the appointments page's Microsoft Bookings calendar), cache
   headers, the real-404 mapping and the `navigationFallback` that serves `index.html` for client-side routes in
   both languages. Extend `script-src`/`connect-src`/`img-src`/`frame-src` deliberately when adding a third-party
   origin.

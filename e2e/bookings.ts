@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-/** The Microsoft Bookings page the book-online page embeds (see booking.constants.ts). */
+/** The Microsoft Bookings page the appointments page embeds (see booking.constants.ts). */
 export const BOOKING_URL =
   'https://bookings.cloud.microsoft/book/LariosIncomeTaxImmigrationSanDiego@lariosincometax.com/?ismsaljsauthenabled';
 export const BOOKING_ORIGIN = 'https://bookings.cloud.microsoft';

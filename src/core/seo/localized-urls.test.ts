@@ -20,8 +20,8 @@ describe('localized SEO URLs', () => {
   });
 
   it('lists only English for the English-only booking page', () => {
-    expect(getAlternateLocales('/book-online')).toEqual([
-      { hreflang: 'en-US', href: 'https://lariosincometax.com/book-online' },
+    expect(getAlternateLocales('/appointments')).toEqual([
+      { hreflang: 'en-US', href: 'https://lariosincometax.com/appointments' },
     ]);
   });
 

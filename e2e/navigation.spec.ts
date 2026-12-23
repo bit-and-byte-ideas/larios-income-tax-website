@@ -22,7 +22,7 @@ test.describe('Navigation', () => {
 
   test('Book Online nav link is active on the booking page', async ({ page }) => {
     await stubBookings(page);
-    await page.goto('/book-online');
+    await page.goto('/appointments');
     const bookButton = page.locator('nav.main-nav a', { hasText: 'Book Online' });
     await expect(bookButton).toHaveClass(/active-link/);
   });
@@ -36,11 +36,11 @@ test.describe('Navigation', () => {
     }
   });
 
-  test('Clicking Book Online nav link navigates to /book-online', async ({ page }) => {
+  test('Clicking Book Online nav link navigates to /appointments', async ({ page }) => {
     await stubBookings(page);
     await page.goto('/');
     await page.locator('nav.main-nav a', { hasText: 'Book Online' }).click();
-    await expect(page).toHaveURL(/\/book-online$/);
+    await expect(page).toHaveURL(/\/appointments$/);
   });
 
   test('Clicking Services nav link navigates to /services', async ({ page }) => {

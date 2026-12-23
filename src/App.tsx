@@ -20,8 +20,8 @@ function LocaleRoutes({ locale }: { locale: Locale }) {
           <Route path="services" element={<ServicesPage />} />
           <Route path="services/:id" element={<ServiceDetailPage />} />
           {/* Booking is for the San Diego office: English site only. */}
-          {isPageAvailable('/book-online', locale) && (
-            <Route path="book-online" element={<BookOnlinePage />} />
+          {isPageAvailable('/appointments', locale) && (
+            <Route path="appointments" element={<BookOnlinePage />} />
           )}
           <Route path="contact" element={<ContactPage />} />
           <Route path="privacy" element={<PrivacyPage />} />

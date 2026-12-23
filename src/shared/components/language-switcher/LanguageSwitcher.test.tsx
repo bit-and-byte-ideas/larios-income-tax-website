@@ -39,7 +39,7 @@ describe('LanguageSwitcher', () => {
   });
 
   it('moves the English-only booking page to the Spanish contact page', async () => {
-    renderWithProviders(<SwitcherWithPath />, { path: '/book-online' });
+    renderWithProviders(<SwitcherWithPath />, { path: '/appointments' });
     await userEvent.click(screen.getByRole('button', { name: 'Switch to Español' }));
     expect(screen.getByRole('status')).toHaveTextContent(/^\/es\/contact$/);
   });

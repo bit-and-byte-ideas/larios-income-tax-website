@@ -12,7 +12,7 @@ const APP_PATHS = [
   '/',
   '/services',
   ...BUSINESS_SERVICES.map(service => `/services/${service.id}`),
-  '/book-online',
+  '/appointments',
   '/contact',
   '/privacy',
 ];
@@ -50,9 +50,9 @@ describe('public/robots.txt', () => {
 
   it('lists the booking page in English only', () => {
     const listed = urls.map(url => url.querySelector('loc')?.textContent);
-    expect(listed).toContain('https://lariosincometax.com/book-online');
-    expect(listed).not.toContain('https://lariosincometax.com/es/book-online');
-    expect(sitemapXml).not.toContain('/es/book-online');
+    expect(listed).toContain('https://lariosincometax.com/appointments');
+    expect(listed).not.toContain('https://lariosincometax.com/es/appointments');
+    expect(sitemapXml).not.toContain('/es/appointments');
   });
 
   it('lets crawlers reach every page, the booking page included', () => {

@@ -75,7 +75,7 @@ breadcrumb JSON-LD with `/es/` URLs. See [SEO](seo.md) for the details.
 
 ## Online Booking
 
-On the English site, each service detail page has a "Book Online" button that opens the book-online page, above the
+On the English site, each service detail page has a "Book Online" button that opens the appointments page, above the
 "Call Us For an Appointment" button. Spanish service pages show the call button only, because booking is for the San
 Diego office. See [Online Booking](booking.md).
 

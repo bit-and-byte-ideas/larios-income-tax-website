@@ -41,8 +41,8 @@ export function Header() {
             <NavLink to={localize('/services')} className={navClass}>
               {t('nav.services')}
             </NavLink>
-            {isPageAvailable('/book-online', locale) && (
-              <NavLink to={localize('/book-online')} className={navClass}>
+            {isPageAvailable('/appointments', locale) && (
+              <NavLink to={localize('/appointments')} className={navClass}>
                 {t('nav.bookOnline')}
               </NavLink>
             )}

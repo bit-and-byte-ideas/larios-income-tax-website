@@ -1,8 +1,8 @@
 # Online Booking
 
-Visitors book appointments on the book-online page, which embeds the San Diego office's Microsoft Bookings calendar.
+Visitors book appointments on the appointments page, which embeds the San Diego office's Microsoft Bookings calendar.
 
-Booking is available for the San Diego office only, so the page is on the English site only, at `/book-online`. The
+Booking is available for the San Diego office only, so the page is on the English site only, at `/appointments`. The
 Spanish site, which shows the Tijuana office, has no booking page or booking links.
 
 ## Page
@@ -18,20 +18,20 @@ The calendar's own text comes from Microsoft Bookings, not from the site's messa
 
 ## English Only
 
-`SINGLE_LOCALE_PAGES` in `src/i18n/locales.ts` lists `/book-online` as an `en-US` page with `/contact` as its
+`SINGLE_LOCALE_PAGES` in `src/i18n/locales.ts` lists `/appointments` as an `en-US` page with `/contact` as its
 fallback. That entry drives the rest:
 
-| Where                 | English site                  | Spanish site                             |
-| --------------------- | ----------------------------- | ---------------------------------------- |
-| Route (`App.tsx`)     | `/book-online` is mounted     | `/es/book-online` shows "Page not found" |
-| Header                | "Book Online" nav link        | No booking link                          |
-| Service detail pages  | "Book Online" button          | Call button only                         |
-| Language switcher     | Spanish flag → `/es/contact`  | Not applicable                           |
-| hreflang and sitemap  | `en-US` alternate only        | Not listed                               |
+| Where                | English site                 | Spanish site                              |
+| -------------------- | ---------------------------- | ----------------------------------------- |
+| Route (`App.tsx`)    | `/appointments` is mounted   | `/es/appointments` shows "Page not found" |
+| Header               | "Book Online" nav link       | No booking link                           |
+| Service detail pages | "Book Online" button         | Call button only                          |
+| Language switcher    | Spanish flag → `/es/contact` | Not applicable                            |
+| hreflang and sitemap | `en-US` alternate only       | Not listed                                |
 
 The Spanish catalog still holds the booking strings (`nav.bookOnline`, `serviceDetail.bookButton`, `bookOnline.*`),
 because every key needs a Spanish value. They are not shown today. To offer booking in Spanish too, remove the
-`/book-online` entry from `SINGLE_LOCALE_PAGES`, add the Spanish SEO text and the `/es/book-online` sitemap entry, and
+`/appointments` entry from `SINGLE_LOCALE_PAGES`, add the Spanish SEO text and the `/es/appointments` sitemap entry, and
 update the tests that check the page is English only.
 
 ## Where Visitors Find It
@@ -60,7 +60,7 @@ The production CSP allows the iframe with `frame-src https://bookings.cloud.micr
 ## SEO
 
 The page sets an English title, description and keywords, a self-referencing canonical URL, an `en-US` hreflang
-alternate only, and breadcrumb JSON-LD (Home > Book Online). `public/sitemap.xml` lists `/book-online` with its
+alternate only, and breadcrumb JSON-LD (Home > Book Online). `public/sitemap.xml` lists `/appointments` with its
 `en-US` alternate only.
 
 ## Tests
@@ -69,7 +69,7 @@ alternate only, and breadcrumb JSON-LD (Home > Book Online). `public/sitemap.xml
 - `src/i18n/locales.test.ts`, `src/App.test.tsx` and the header, service detail and language switcher tests: the page
   is English only.
 - `src/shared/constants/booking.constants.test.ts`: the URL and the CSP `frame-src`.
-- `e2e/book-online.spec.ts`: the iframe loads under the production CSP, the new-tab link, the links from the header
+- `e2e/appointments.spec.ts`: the iframe loads under the production CSP, the new-tab link, the links from the header
   and the service pages, and the Spanish site without booking.
 
 The e2e suite answers requests to Microsoft Bookings with a local stub page (`stubBookings()` in `e2e/bookings.ts`).
@@ -79,7 +79,7 @@ browser still applies the site's CSP to the stubbed frame, so a missing `frame-s
 One test loads the real calendar. It runs only against an HTTPS site:
 
 ```bash
-E2E_BASE_URL=https://lariosincometax.com pnpm test:e2e e2e/book-online.spec.ts
+E2E_BASE_URL=https://lariosincometax.com pnpm test:e2e e2e/appointments.spec.ts
 ```
 
 ## Next Steps

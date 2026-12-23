@@ -8,7 +8,7 @@ import { BookOnlinePage } from './BookOnlinePage';
 const SITE = 'https://lariosincometax.com';
 
 function renderPage() {
-  return renderWithProviders(<BookOnlinePage />, { path: '/book-online' });
+  return renderWithProviders(<BookOnlinePage />, { path: '/appointments' });
 }
 
 describe('BookOnlinePage', () => {
@@ -51,14 +51,14 @@ describe('BookOnlinePage', () => {
         'Book an Appointment Online | Larios Income Tax & Immigration San Diego',
       );
       expect(seo.description?.length).toBeGreaterThan(50);
-      expect(seo.canonical).toBe(`${SITE}/book-online`);
-      expect(seo.ogUrl).toBe(`${SITE}/book-online`);
+      expect(seo.canonical).toBe(`${SITE}/appointments`);
+      expect(seo.ogUrl).toBe(`${SITE}/appointments`);
       expect(seo.ogLocale).toBe('en_US');
       // English only: no Spanish alternate, because there is no Spanish booking page.
-      expect(seo.alternates).toEqual([{ hreflang: 'en-US', href: `${SITE}/book-online` }]);
+      expect(seo.alternates).toEqual([{ hreflang: 'en-US', href: `${SITE}/appointments` }]);
       expect(seo.breadcrumbs).toEqual([
         { name: 'Home', url: `${SITE}/` },
-        { name: 'Book Online', url: `${SITE}/book-online` },
+        { name: 'Book Online', url: `${SITE}/appointments` },
       ]);
     });
   });

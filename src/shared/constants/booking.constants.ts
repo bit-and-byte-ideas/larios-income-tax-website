@@ -1,7 +1,7 @@
 /**
  * Online booking runs on Microsoft Bookings, for the San Diego office.
  *
- * The book-online page embeds this URL in an iframe and also links to it, so a visitor can
+ * The appointments page embeds this URL in an iframe and also links to it, so a visitor can
  * open the calendar in its own tab. The iframe is allowed by `frame-src` in the CSP
  * (`public/staticwebapp.config.json`); a change of origin needs a change there too.
  * Microsoft only lets HTTPS pages frame it (`frame-ancestors https:`).

@@ -54,15 +54,15 @@ describe('page locales', () => {
   });
 
   it('has the booking page in English only (San Diego office)', () => {
-    expect(getPageLocales('/book-online')).toEqual(['en-US']);
-    expect(isPageAvailable('/book-online', 'en-US')).toBe(true);
-    expect(isPageAvailable('/book-online', 'es-MX')).toBe(false);
+    expect(getPageLocales('/appointments')).toEqual(['en-US']);
+    expect(isPageAvailable('/appointments', 'en-US')).toBe(true);
+    expect(isPageAvailable('/appointments', 'es-MX')).toBe(false);
   });
 
   it.each([
     ['/services/itins', 'es-MX', '/services/itins'],
-    ['/book-online', 'en-US', '/book-online'],
-    ['/book-online', 'es-MX', '/contact'],
+    ['/appointments', 'en-US', '/appointments'],
+    ['/appointments', 'es-MX', '/contact'],
   ] as const)('getPageInLocale(%s, %s) is %s', (path, locale, expected) => {
     expect(getPageInLocale(path, locale)).toBe(expected);
   });

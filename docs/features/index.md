@@ -10,7 +10,7 @@ book online, which is English only.
 | Home           | `/`              | `/es/`             | Hero, featured services, contact section          |
 | Services       | `/services`      | `/es/services`     | All services as cards with brief descriptions     |
 | Service detail | `/services/:id`  | `/es/services/:id` | Full description; one page per service            |
-| Book online    | `/book-online`   | none               | San Diego Microsoft Bookings calendar             |
+| Book online    | `/appointments`  | none               | San Diego Microsoft Bookings calendar             |
 | Contact        | `/contact`       | `/es/contact`      | Office, phone, map; the office follows the locale |
 | Privacy policy | `/privacy`       | `/es/privacy`      | Linked from the footer and the contact page       |
 | Not found      | any unknown path | any unknown path   | "Page not found" inside the normal layout         |
@@ -21,7 +21,7 @@ book online, which is English only.
   Mexico flag buttons that switch language. See [Internationalization](../architecture/i18n.md).
 - **Footer:** company name, both offices, WhatsApp contact, the immigration disclosure and the privacy policy link.
 - **Scroll reset:** every navigation scrolls to the top of the page.
-- **Booking:** the English-only book-online page embeds the San Diego office's Microsoft Bookings calendar. See
+- **Booking:** the English-only appointments page embeds the San Diego office's Microsoft Bookings calendar. See
   [Online Booking](booking.md).
 
 ## Feature Details
