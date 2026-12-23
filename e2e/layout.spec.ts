@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './test';
 
 test.describe('Footer', () => {
   test('shows both offices with working contact links', async ({ page }) => {

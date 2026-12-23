@@ -49,7 +49,8 @@ End-to-end tests live in `e2e/` and use Playwright (`playwright.config.ts`). By 
 `vite preview` on port 4173, which sends the same security headers as production (see `vite.config.ts`), so a CSP
 violation fails the suite. Set `E2E_BASE_URL` to run them against a deployed site. Projects: `chromium`,
 `Mobile Chrome`, `Mobile Safari`. `e2e/routes.ts` lists every page in each of its languages; `e2e/health.spec.ts` checks
-each one for console errors, CSP violations and broken assets.
+each one for console errors, CSP violations and broken assets. Specs import `test` and `expect` from `e2e/test.ts`,
+which stubs Cloudflare Web Analytics so test visits are never counted.
 
 ## TypeScript layout
 
@@ -132,6 +133,10 @@ Read `docs/guides/compliance.md` before changing marketing text or adding a form
 short: no refund or immigration outcome promises, no "notario", refund advances are loans, immigration services carry
 the disclosure, and the privacy policy (`src/features/privacy/privacy-policy.content.ts`) must match what the site does.
 The Google map on the contact page loads only on request.
+
+Cloudflare Web Analytics (snippet in `index.html`) is the only third party that loads without a click; see
+`docs/features/analytics.md`. Its addresses must stay in the CSP `script-src` and `connect-src`
+(`src/core/analytics.test.ts` checks them).
 
 ## Online booking
 
@@ -223,9 +228,9 @@ The site deploys to **Azure Static Web Apps** (static `dist/` upload, `skip_app_
   "Creating a new website" guide in the Confluence Guidance Documents.
 - Azure resources, DNS and custom domains live in `bit-and-byte-ideas/platform-foundation`, not in this repo.
 - `public/staticwebapp.config.json` holds the security headers (strict CSP: no inline scripts or styles,
-  same-origin only, plus `frame-src https://www.google.com https://bookings.cloud.microsoft` for the contact page's
-  opt-in Google Maps embeds and the appointments page's Microsoft Bookings calendar), cache
-  headers, the real-404 mapping and the `navigationFallback` that serves `index.html` for client-side routes in
+  same-origin only, plus Cloudflare Web Analytics in `script-src` and `connect-src`, and
+  `frame-src https://www.google.com https://bookings.cloud.microsoft` for the contact page's opt-in Google Maps
+  embeds and the appointments page's Microsoft Bookings calendar), cache headers, the real-404 mapping and the `navigationFallback` that serves `index.html` for client-side routes in
   both languages. Extend `script-src`/`connect-src`/`img-src`/`frame-src` deliberately when adding a third-party
   origin.
 - Workflow actions are pinned to commit SHAs (Dependabot, `.github/dependabot.yml`, bumps SHA and version comment).

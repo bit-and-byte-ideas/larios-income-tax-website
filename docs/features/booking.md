@@ -85,7 +85,8 @@ alternate only, and breadcrumb JSON-LD (Home > Book Online). `public/sitemap.xml
 - `src/shared/constants/booking.constants.test.ts`: the URL and the CSP `frame-src`.
 - `e2e/appointments.spec.ts`: the iframe loads on request under the production CSP, the new-tab link, the links from
   the header and the service pages, and the Spanish site without booking.
-- `e2e/privacy.spec.ts`: the page contacts no third party until the visitor asks, then only Microsoft Bookings.
+- `e2e/privacy.spec.ts`: apart from the analytics, the page contacts no third party until the visitor asks,
+  then only Microsoft Bookings.
 
 The e2e suite answers requests to Microsoft Bookings with a local stub page (`stubBookings()` in `e2e/bookings.ts`).
 The real page refuses an HTTP parent, and its scripts log console errors that the health checks would count. The

@@ -20,6 +20,7 @@ nav:
       - Online Booking: features/booking.md
       - Contact Page: features/contact.md
       - SEO: features/seo.md
+      - Web Analytics: features/analytics.md
       - Styling and Themes: features/themes.md
   - Guides:
       - Adding a Service: guides/adding-services.md

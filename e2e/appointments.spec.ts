@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './test';
 import { BOOKING_ORIGIN, BOOKING_URL, BOOKINGS_STUB_TEXT, stubBookings } from './bookings';
 
 /** Records CSP violations so a blocked iframe fails the test. */

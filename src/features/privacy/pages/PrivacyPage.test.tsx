@@ -54,6 +54,12 @@ describe('PrivacyPage', () => {
     expect(container).toHaveTextContent('Secretaría Anticorrupción y Buen Gobierno');
   });
 
+  it.each(['en-US', 'es-MX'] as const)('discloses Cloudflare Web Analytics in %s', locale => {
+    const { container } = renderPage(locale);
+    expect(container.querySelector('#cookies')).toHaveTextContent('Cloudflare Web Analytics');
+    expect(container.querySelector('#sharing')).toHaveTextContent('Cloudflare');
+  });
+
   it('gives the address and email of both offices', () => {
     const { container } = renderPage();
     for (const office of Object.values(BUSINESS_INFO.locations)) {
