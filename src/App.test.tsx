@@ -27,6 +27,7 @@ describe('App', () => {
     ['/appointments', 'Book Online'],
     ['/contact', 'CONTACT US'],
     ['/privacy', 'Privacy Policy'],
+    ['/terms', 'Terms and Conditions'],
   ])('renders the English page at %s', (path, heading) => {
     renderApp(path);
     expect(screen.getByRole('heading', { level: 1, name: new RegExp(heading, 'i') })).toBeInTheDocument();
@@ -39,6 +40,7 @@ describe('App', () => {
     ['/es/services/tax-preparation', 'Preparación de Impuestos'],
     ['/es/contact', 'CONTÁCTENOS'],
     ['/es/privacy', 'Aviso de Privacidad'],
+    ['/es/terms', 'Términos y Condiciones'],
   ])('renders the Spanish page at %s', (path, heading) => {
     renderApp(path);
     expect(screen.getByRole('heading', { level: 1, name: new RegExp(heading, 'i') })).toBeInTheDocument();

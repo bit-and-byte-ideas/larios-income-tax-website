@@ -15,6 +15,7 @@ const APP_PATHS = [
   '/appointments',
   '/contact',
   '/privacy',
+  '/terms',
 ];
 
 const sitemap = new DOMParser().parseFromString(sitemapXml, 'application/xml');

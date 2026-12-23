@@ -124,6 +124,7 @@ export function Footer() {
           <p className="footer-disclosure">{t('legal.immigrationDisclosure')}</p>
           <nav className="footer-legal" aria-label={t('footer.legalLabel')}>
             <Link to={localize('/privacy')}>{t('privacy.title')}</Link>
+            <Link to={localize('/terms')}>{t('terms.title')}</Link>
           </nav>
           <p>{getCopyright()}</p>
         </div>

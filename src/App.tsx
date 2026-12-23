@@ -8,6 +8,7 @@ import { ServiceDetailPage } from './features/services/pages/ServiceDetailPage';
 import { BookOnlinePage } from './features/booking/pages/BookOnlinePage';
 import { ContactPage } from './features/contact/pages/ContactPage';
 import { PrivacyPage } from './features/privacy/pages/PrivacyPage';
+import { TermsPage } from './features/terms/pages/TermsPage';
 import { NotFoundPage } from './features/not-found/pages/NotFoundPage';
 
 /** The site's pages, mounted once per locale. */
@@ -25,6 +26,7 @@ function LocaleRoutes({ locale }: { locale: Locale }) {
           )}
           <Route path="contact" element={<ContactPage />} />
           <Route path="privacy" element={<PrivacyPage />} />
+          <Route path="terms" element={<TermsPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

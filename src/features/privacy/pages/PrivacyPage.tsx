@@ -8,16 +8,11 @@ import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
 import type { Locale } from '../../../i18n/locales';
 import { translate } from '../../../i18n/translate';
 import { useLocale, useTranslate } from '../../../i18n/useLocale';
-import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants';
+import { LegalDocument } from '../../../shared/components/legal-document/LegalDocument';
 import { getBreadcrumbSchema } from '../../../shared/constants/seo-schema.constants';
 import { SITE_URL } from '../../../shared/constants/site.constants';
 import type { SeoText } from '../../../shared/models/seo.model';
-import {
-  formatEffectiveDate,
-  PRIVACY_EFFECTIVE_DATE,
-  PRIVACY_POLICY,
-} from '../privacy-policy.content';
-import './PrivacyPage.css';
+import { PRIVACY_EFFECTIVE_DATE, PRIVACY_POLICY } from '../privacy-policy.content';
 
 const PRIVACY_SEO_TEXT: Record<Locale, SeoText> = {
   'en-US': {
@@ -56,56 +51,15 @@ function getPrivacySeo(locale: Locale): PageSeo {
 export function PrivacyPage() {
   const locale = useLocale();
   const t = useTranslate();
-  const policy = PRIVACY_POLICY[locale];
-  const { us, mexico } = BUSINESS_INFO.locations;
 
   usePageSeo(useMemo(() => getPrivacySeo(locale), [locale]));
 
   return (
-    <div className="privacy-page">
-      <div className="container">
-        <h1>{t('privacy.title')}</h1>
-        <p className="effective-date">
-          {t('privacy.effectiveDate')}{' '}
-          <time dateTime={PRIVACY_EFFECTIVE_DATE}>{formatEffectiveDate(locale)}</time>
-        </p>
-        {policy.intro.map(paragraph => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-
-        {policy.sections.map(section => (
-          <section key={section.id} id={section.id}>
-            <h2>{section.heading}</h2>
-            {section.paragraphs.map(paragraph => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-            {section.items && (
-              <ul>
-                {section.items.map(item => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            )}
-            {section.closing?.map(paragraph => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </section>
-        ))}
-
-        <section id="contact">
-          <h2>{t('privacy.contactHeading')}</h2>
-          <p>{BUSINESS_INFO.nameFull}</p>
-          {[us, mexico].map(office => (
-            <address key={office.name}>
-              {office.address.formattedShort}
-              <br />
-              <a href={office.contact.emailLink}>{office.contact.email}</a>
-              <br />
-              <a href={office.contact.phoneLink}>{office.contact.phoneFormatted}</a>
-            </address>
-          ))}
-        </section>
-      </div>
-    </div>
+    <LegalDocument
+      title={t('privacy.title')}
+      effectiveDate={PRIVACY_EFFECTIVE_DATE}
+      content={PRIVACY_POLICY[locale]}
+      contactHeading={t('privacy.contactHeading')}
+    />
   );
 }

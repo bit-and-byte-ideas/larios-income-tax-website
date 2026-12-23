@@ -13,13 +13,15 @@ book online, which is English only.
 | Book online    | `/appointments`  | none               | San Diego Microsoft Bookings calendar             |
 | Contact        | `/contact`       | `/es/contact`      | Office, phone, map; the office follows the locale |
 | Privacy policy | `/privacy`       | `/es/privacy`      | Linked from the footer and the contact page       |
+| Terms          | `/terms`         | `/es/terms`        | Terms and conditions; linked from the footer      |
 | Not found      | any unknown path | any unknown path   | "Page not found" inside the normal layout         |
 
 ## Shared Behavior
 
 - **Header:** navigation to Home, Services, Book Online (English only) and Contact, social links, and the US and
   Mexico flag buttons that switch language. See [Internationalization](../architecture/i18n.md).
-- **Footer:** company name, both offices, WhatsApp contact, the immigration disclosure and the privacy policy link.
+- **Footer:** company name, both offices, WhatsApp contact, the immigration disclosure, and the privacy policy and
+  terms links.
 - **Scroll reset:** every navigation scrolls to the top of the page.
 - **Booking:** the English-only appointments page embeds the San Diego office's Microsoft Bookings calendar. See
   [Online Booking](booking.md).

@@ -132,8 +132,11 @@
 }
 
 .site-footer .footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-xs) var(--spacing-md);
   margin-bottom: var(--spacing-sm);
-  text-align: center;
 }
 
 .site-footer .footer-legal a {

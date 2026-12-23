@@ -40,6 +40,7 @@ The search text is kept in a typed table for each locale, next to the page that 
 | Services             | `SERVICES_SEO_TEXT` in `ServicesPage.tsx`                        | `Record<Locale, SeoText>`                    |
 | Service detail pages | `SERVICE_METADATA` in `ServiceDetailPage.tsx`                    | `Record<ServiceId, Record<Locale, SeoText>>` |
 | Privacy policy       | `PRIVACY_SEO_TEXT` in `PrivacyPage.tsx`                          | `Record<Locale, SeoText>`                    |
+| Terms and conditions | `TERMS_SEO_TEXT` in `TermsPage.tsx`                              | `Record<Locale, SeoText>`                    |
 | Contact              | `getUnitedStatesSeo()` and `getMexicoSeo()` in `ContactPage.tsx` | One function per locale                      |
 | Book online          | `getBookOnlineSeo()` in `BookOnlinePage.tsx`                     | English only                                 |
 
@@ -124,7 +125,7 @@ Its text must follow the [Compliance](../guides/compliance.md) guide.
 ## Sitemap and Robots
 
 `public/sitemap.xml` lists every page in English and in Spanish: `/`, `/services`, the nine `/services/<id>` pages,
-`/contact` and `/privacy`, and the `/es/` version of each. Every `<url>` entry has two `xhtml:link` hreflang
+`/contact`, `/privacy` and `/terms`, and the `/es/` version of each. Every `<url>` entry has two `xhtml:link` hreflang
 alternates (`en-US` and `es-MX`), the same ones the page sets in its head. The file is maintained by hand.
 `src/core/seo/sitemap.test.ts` builds the expected list from the routes and `BUSINESS_SERVICES`, so `pnpm test` fails
 if a page is missing, a URL does not exist, or an alternate is wrong.

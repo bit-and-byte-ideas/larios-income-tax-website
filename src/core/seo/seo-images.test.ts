@@ -19,6 +19,7 @@ const PAGE_PATHS = [
   '/appointments',
   '/contact',
   '/privacy',
+  '/terms',
 ].flatMap(path => getPageLocales(path).map(locale => localizePath(path, locale)));
 
 /** A JPEG on this site: social crawlers do not reliably support AVIF. */

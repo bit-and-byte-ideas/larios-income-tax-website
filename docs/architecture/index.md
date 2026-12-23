@@ -18,6 +18,7 @@ main.tsx                  BrowserRouter, font imports, index.css
                 ├── ServiceDetailPage   /services/:id
                 ├── ContactPage         /contact
                 ├── PrivacyPage         /privacy
+                ├── TermsPage           /terms
                 └── NotFoundPage        any other path
 ```
 

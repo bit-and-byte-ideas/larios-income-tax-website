@@ -78,10 +78,14 @@ export const en = {
 
   // Privacy policy (the policy text is in features/privacy/privacy-policy.content.ts)
   'privacy.title': 'Privacy Policy',
-  'privacy.effectiveDate': 'Effective date:',
   'privacy.contactHeading': 'Contact us about privacy',
 
-  // Legal disclosures
+  // Terms and conditions (the text is in features/terms/terms.content.ts)
+  'terms.title': 'Terms and Conditions',
+  'terms.contactHeading': 'Contact us about these terms',
+
+  // Legal pages and disclosures
+  'legal.effectiveDate': 'Effective date:',
   'legal.immigrationDisclosure':
     'We are not attorneys. We offer non-legal help with immigration matters, such as completing forms with the answers you give us, translating, and gathering documents. We do not give legal advice. We are a private business and are not affiliated with USCIS or any other government agency.',
 

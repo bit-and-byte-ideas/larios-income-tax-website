@@ -229,4 +229,21 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <!-- Terms and conditions -->
+  <url>
+    <loc>https://www.lariosincometax.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.lariosincometax.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.lariosincometax.com/es/terms"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://www.lariosincometax.com/es/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.lariosincometax.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.lariosincometax.com/es/terms"/>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>
