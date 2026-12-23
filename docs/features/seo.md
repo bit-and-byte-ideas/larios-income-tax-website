@@ -107,6 +107,12 @@ Schema builders live in `src/shared/constants/seo-schema.constants.ts`: `getOrga
 `getUSLocalBusinessSchema`, `getMexicoLocalBusinessSchema`, `getWebSiteSchema`, `getServicesListSchema`,
 `getServiceSchema` and `getBreadcrumbSchema`.
 
+## Share Image
+
+Link previews on Facebook, WhatsApp and X use `public/assets/images/og-image.jpg` for `og:image` and `twitter:image`,
+on every page, in every language. Keep it a 1200x630 JPEG, because social crawlers do not reliably support AVIF.
+Its text must follow the [Compliance](../guides/compliance.md) guide.
+
 ## Sitemap and Robots
 
 `public/sitemap.xml` lists every page in English and in Spanish: `/`, `/services`, the nine `/services/<id>` pages,
@@ -123,6 +129,8 @@ header described in [Azure Configuration](../reference/azure-config.md).
 - Each page's unit test (`HomePage.test.tsx`, `ServicesPage.test.tsx`, `ServiceDetailPage.test.tsx`,
   `ContactPage.test.tsx`) renders the page in both languages and checks the title, canonical, `og:url`, `og:locale`,
   hreflang alternates and breadcrumbs. `src/test/head.ts` reads these back from `document.head`.
+- `src/core/seo/seo-images.test.ts` checks that every local image in `index.html` and in each page's SEO tags and
+  JSON-LD exists in `public/`.
 - `e2e/seo.spec.ts` checks every page in the built site: each page is canonical for itself, English pages have
   `og:locale` `en_US`, Spanish pages have `es_MX`, and Spanish breadcrumbs point to `/es/` URLs.
 
