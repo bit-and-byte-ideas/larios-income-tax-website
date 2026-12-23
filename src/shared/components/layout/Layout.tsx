@@ -7,7 +7,12 @@ import { Footer } from '../footer/Footer';
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // Instant, not the smooth scrolling set in index.css. A smooth scroll that is still running can
+    // override the reset (WebKit) or shift it (Chromium), so repeat it on the next frame.
+    const reset = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    reset();
+    const frame = requestAnimationFrame(reset);
+    return () => cancelAnimationFrame(frame);
   }, [pathname]);
   return null;
 }

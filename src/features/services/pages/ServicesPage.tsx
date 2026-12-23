@@ -93,14 +93,19 @@ export function ServicesPage() {
       <h1 className="services-page-heading">{t('servicesPage.heading')}</h1>
 
       <div className="services-list">
-        {services.map(service => (
+        {services.map((service, index) => (
           <Link
             key={service.id}
             to={localize(`/services/${service.id}`)}
             className="service-card"
           >
             <div className="service-image">
-              <img src={service.image} alt="" />
+              <img
+                src={service.image}
+                alt=""
+                loading={index < 2 ? 'eager' : 'lazy'}
+                style={{ objectPosition: service.imagePosition }}
+              />
             </div>
             <div className="service-content">
               <h2>{service.title.toUpperCase()}</h2>

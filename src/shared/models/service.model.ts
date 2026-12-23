@@ -12,6 +12,12 @@ export interface Service {
   /** Path to the service image */
   image: string;
 
+  /** CSS `object-position` for the wide crop on the services list */
+  imagePosition: string;
+
+  /** Alternative text for the image where it stands alone (detail page) */
+  imageAlt: string;
+
   /** Estimated duration of the service */
   duration: string;
 

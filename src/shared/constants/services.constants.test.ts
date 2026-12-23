@@ -38,7 +38,9 @@ describe('services catalog', () => {
     for (const locale of ['en-US', 'es-MX'] as const) {
       for (const service of getAllServices(locale)) {
         expect(service.title).toBeTruthy();
-        expect(service.image).toMatch(/^\/assets\/images\/.+\.avif$/);
+        expect(service.image).toBe(`/assets/images/${service.id}.avif`);
+        expect(service.imagePosition).toMatch(/^\d+% \d+%$/);
+        expect(service.imageAlt).toBeTruthy();
         expect(service.duration).toBeTruthy();
         expect(service.briefDescription.length).toBeGreaterThan(20);
         expect(service.description.length).toBeGreaterThan(service.briefDescription.length);
