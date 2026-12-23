@@ -7,7 +7,7 @@ import { renderWithProviders } from '../../../test/render';
 import { PRIVACY_POLICY } from '../privacy-policy.content';
 import { PrivacyPage } from './PrivacyPage';
 
-const SITE = 'https://lariosincometax.com';
+const SITE = 'https://www.lariosincometax.com';
 
 const renderPage = (locale: Locale = 'en-US') =>
   renderWithProviders(<PrivacyPage />, {

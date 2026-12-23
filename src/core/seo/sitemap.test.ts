@@ -45,13 +45,13 @@ describe('public/sitemap.xml', () => {
 
 describe('public/robots.txt', () => {
   it('points to the sitemap', () => {
-    expect(robotsTxt).toContain('Sitemap: https://lariosincometax.com/sitemap.xml');
+    expect(robotsTxt).toContain('Sitemap: https://www.lariosincometax.com/sitemap.xml');
   });
 
   it('lists the booking page in English only', () => {
     const listed = urls.map(url => url.querySelector('loc')?.textContent);
-    expect(listed).toContain('https://lariosincometax.com/appointments');
-    expect(listed).not.toContain('https://lariosincometax.com/es/appointments');
+    expect(listed).toContain('https://www.lariosincometax.com/appointments');
+    expect(listed).not.toContain('https://www.lariosincometax.com/es/appointments');
     expect(sitemapXml).not.toContain('/es/appointments');
   });
 

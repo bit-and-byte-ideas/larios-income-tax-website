@@ -28,12 +28,12 @@ for example `pnpm test src/i18n/messages.test.ts`.
 
 ## Useful Variants
 
-| Command                                                  | What it does                              |
-| -------------------------------------------------------- | ----------------------------------------- |
-| `pnpm test src/path/to/file.test.tsx`                    | Run one unit test file                    |
-| `pnpm exec playwright test e2e/contact.spec.ts`          | Run one end-to-end spec                   |
-| `pnpm exec playwright test --project=chromium`           | Run one browser project                   |
-| `E2E_BASE_URL=https://lariosincometax.com pnpm test:e2e` | Run the e2e suite against a deployed site |
+| Command                                                      | What it does                              |
+| ------------------------------------------------------------ | ----------------------------------------- |
+| `pnpm test src/path/to/file.test.tsx`                        | Run one unit test file                    |
+| `pnpm exec playwright test e2e/contact.spec.ts`              | Run one end-to-end spec                   |
+| `pnpm exec playwright test --project=chromium`               | Run one browser project                   |
+| `E2E_BASE_URL=https://www.lariosincometax.com pnpm test:e2e` | Run the e2e suite against a deployed site |
 
 !!! note
     Commands from the previous Angular version, such as `npm start`, `npm run start:es`, `npm run build:i18n`,

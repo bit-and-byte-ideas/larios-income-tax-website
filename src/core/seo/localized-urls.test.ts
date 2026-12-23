@@ -3,25 +3,25 @@ import { getAlternateLocales, getLocalizedUrl, getOgLocale } from './localized-u
 
 describe('localized SEO URLs', () => {
   it.each([
-    ['/', 'en-US', 'https://lariosincometax.com/'],
-    ['/', 'es-MX', 'https://lariosincometax.com/es/'],
-    ['/services', 'en-US', 'https://lariosincometax.com/services'],
-    ['/services', 'es-MX', 'https://lariosincometax.com/es/services'],
-    ['/services/itins', 'es-MX', 'https://lariosincometax.com/es/services/itins'],
+    ['/', 'en-US', 'https://www.lariosincometax.com/'],
+    ['/', 'es-MX', 'https://www.lariosincometax.com/es/'],
+    ['/services', 'en-US', 'https://www.lariosincometax.com/services'],
+    ['/services', 'es-MX', 'https://www.lariosincometax.com/es/services'],
+    ['/services/itins', 'es-MX', 'https://www.lariosincometax.com/es/services/itins'],
   ] as const)('getLocalizedUrl(%s, %s) is %s', (path, locale, url) => {
     expect(getLocalizedUrl(path, locale)).toBe(url);
   });
 
   it('lists an alternate for each locale', () => {
     expect(getAlternateLocales('/contact')).toEqual([
-      { hreflang: 'en-US', href: 'https://lariosincometax.com/contact' },
-      { hreflang: 'es-MX', href: 'https://lariosincometax.com/es/contact' },
+      { hreflang: 'en-US', href: 'https://www.lariosincometax.com/contact' },
+      { hreflang: 'es-MX', href: 'https://www.lariosincometax.com/es/contact' },
     ]);
   });
 
   it('lists only English for the English-only booking page', () => {
     expect(getAlternateLocales('/appointments')).toEqual([
-      { hreflang: 'en-US', href: 'https://lariosincometax.com/appointments' },
+      { hreflang: 'en-US', href: 'https://www.lariosincometax.com/appointments' },
     ]);
   });
 

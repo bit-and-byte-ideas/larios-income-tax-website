@@ -100,7 +100,7 @@ describe('ServicesPage', () => {
   });
 
   describe('SEO', () => {
-    const SITE = 'https://lariosincometax.com';
+    const SITE = 'https://www.lariosincometax.com';
     const ALTERNATES = [
       { hreflang: 'en-US', href: `${SITE}/services` },
       { hreflang: 'es-MX', href: `${SITE}/es/services` },

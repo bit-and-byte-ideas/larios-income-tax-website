@@ -64,7 +64,7 @@ production, so a Content Security Policy violation fails the test. The suite run
 To test a deployed site instead, skip the local server by setting `E2E_BASE_URL`:
 
 ```bash
-E2E_BASE_URL=https://lariosincometax.com pnpm test:e2e
+E2E_BASE_URL=https://www.lariosincometax.com pnpm test:e2e
 ```
 
 ### Analytics Stub

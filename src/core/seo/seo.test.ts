@@ -10,12 +10,12 @@ const metadata: PageMetadata = {
   title: 'Test Page | Larios Income Tax',
   description: 'A test page.',
   keywords: ['taxes', 'immigration'],
-  url: 'https://lariosincometax.com/test',
-  image: 'https://lariosincometax.com/assets/images/og-image.jpg',
+  url: 'https://www.lariosincometax.com/test',
+  image: 'https://www.lariosincometax.com/assets/images/og-image.jpg',
   locale: 'en_US',
   alternateLocales: [
-    { hreflang: 'en-US', href: 'https://lariosincometax.com/test' },
-    { hreflang: 'es-MX', href: 'https://lariosincometax.com/es/test' },
+    { hreflang: 'en-US', href: 'https://www.lariosincometax.com/test' },
+    { hreflang: 'es-MX', href: 'https://www.lariosincometax.com/es/test' },
   ],
 };
 
@@ -38,10 +38,10 @@ describe('SEO', () => {
 
   it('keeps one canonical link and replaces the alternate links', () => {
     setPageMetadata(metadata);
-    setPageMetadata({ ...metadata, url: 'https://lariosincometax.com/other' });
+    setPageMetadata({ ...metadata, url: 'https://www.lariosincometax.com/other' });
     const canonicals = document.head.querySelectorAll('link[rel="canonical"]');
     expect(canonicals).toHaveLength(1);
-    expect(canonicals[0].getAttribute('href')).toBe('https://lariosincometax.com/other');
+    expect(canonicals[0].getAttribute('href')).toBe('https://www.lariosincometax.com/other');
     const alternates = [...document.head.querySelectorAll('link[rel="alternate"]')];
     expect(alternates.map(link => link.getAttribute('hreflang'))).toEqual(['en-US', 'es-MX']);
   });

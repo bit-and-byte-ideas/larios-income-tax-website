@@ -21,6 +21,9 @@ const PAGE_PATHS = [
   '/privacy',
 ].flatMap(path => getPageLocales(path).map(locale => localizePath(path, locale)));
 
+/** A JPEG on this site: social crawlers do not reliably support AVIF. */
+const SOCIAL_IMAGE = new RegExp(`^${SITE_URL.replace(/\./g, '\\.')}/.+\\.jpg$`);
+
 const IMAGE_EXTENSION = /\.(?:avif|gif|ico|jpe?g|png|svg|webp)$/i;
 
 /** Paths of the site's own images in some HTML: absolute (`SITE_URL/...`) or root-relative, JSON-LD included. */
@@ -47,7 +50,7 @@ describe('SEO images', () => {
     const { head } = new DOMParser().parseFromString(indexHtml, 'text/html');
     // Social crawlers do not reliably support AVIF, so the share images are JPEG.
     for (const image of getSocialImages(head)) {
-      expect(image).toMatch(/^https:\/\/lariosincometax\.com\/.+\.jpg$/);
+      expect(image).toMatch(SOCIAL_IMAGE);
     }
     const images = getLocalImages(indexHtml);
     expect(images).toContain('/favicon.ico');
@@ -57,7 +60,7 @@ describe('SEO images', () => {
   it.each(PAGE_PATHS)('%s uses SEO images that exist in public/', path => {
     renderApp(path);
     for (const image of getSocialImages(document.head)) {
-      expect(image).toMatch(/^https:\/\/lariosincometax\.com\/.+\.jpg$/);
+      expect(image).toMatch(SOCIAL_IMAGE);
     }
     expect(getMissingFiles(getLocalImages(document.head.innerHTML))).toEqual([]);
   });

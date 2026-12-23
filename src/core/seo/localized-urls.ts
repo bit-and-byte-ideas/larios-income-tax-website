@@ -4,7 +4,7 @@ import type { AlternateLocale } from '../../shared/models/seo.model';
 
 /**
  * Absolute URL of an app path in a locale, used as the page's canonical and `og:url`:
- * `('/services', 'es-MX')` -> `https://lariosincometax.com/es/services`.
+ * `('/services', 'es-MX')` -> `https://www.lariosincometax.com/es/services`.
  */
 export function getLocalizedUrl(path: string, locale: Locale): string {
   return `${SITE_URL}${localizePath(path, locale)}`;

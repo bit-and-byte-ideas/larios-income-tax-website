@@ -158,7 +158,7 @@ describe('ContactPage', () => {
   });
 
   describe('SEO', () => {
-    const SITE = 'https://lariosincometax.com';
+    const SITE = 'https://www.lariosincometax.com';
     const ALTERNATES = [
       { hreflang: 'en-US', href: `${SITE}/contact` },
       { hreflang: 'es-MX', href: `${SITE}/es/contact` },

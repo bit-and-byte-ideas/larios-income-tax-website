@@ -6,7 +6,7 @@ import { defineConfig, devices } from '@playwright/test';
  * By default the suite runs against the production build served by `vite preview`
  * (run `pnpm build` first), which sends the same security headers as Azure Static
  * Web Apps, so a CSP violation fails the tests. Set E2E_BASE_URL to test a deployed
- * site instead, e.g. E2E_BASE_URL=https://lariosincometax.com pnpm test:e2e
+ * site instead, e.g. E2E_BASE_URL=https://www.lariosincometax.com pnpm test:e2e
  */
 const PORT = 4173;
 const externalBaseUrl = process.env['E2E_BASE_URL'];

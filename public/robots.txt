@@ -4,7 +4,7 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://lariosincometax.com/sitemap.xml
+Sitemap: https://www.lariosincometax.com/sitemap.xml
 
 # Crawl delay (be nice to servers)
 Crawl-delay: 1
