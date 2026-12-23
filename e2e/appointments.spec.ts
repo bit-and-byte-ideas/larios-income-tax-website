@@ -131,6 +131,15 @@ test.describe('Spanish site (booking is for the San Diego office only)', () => {
   });
 });
 
+test.describe('Old booking URL', () => {
+  test('/book-online is not found and embeds no calendar', async ({ page }) => {
+    await stubBookings(page);
+    await page.goto('/book-online');
+    await expect(page.locator('main')).toContainText('Page not found');
+    await expect(page.locator('iframe.booking-frame')).toHaveCount(0);
+  });
+});
+
 /**
  * Against a deployed HTTPS site (E2E_BASE_URL=https://…), check the real calendar loads:
  * Microsoft refuses to be framed by an http page, so this cannot run against `vite preview`.

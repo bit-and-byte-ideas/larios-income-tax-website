@@ -45,6 +45,15 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('es-MX');
   });
 
+  it.each([
+    ['/book-online', 'Page not found'],
+    ['/es/book-online', 'Página no encontrada'],
+  ])('no longer serves the old booking URL %s', (path, notFound) => {
+    renderApp(path);
+    expect(screen.getByRole('heading', { name: notFound })).toBeInTheDocument();
+    expect(screen.queryByTitle(/calendar|calendario/i)).not.toBeInTheDocument();
+  });
+
   it('has no Spanish booking page: /es/appointments is not found', () => {
     renderApp('/es/appointments');
     expect(screen.getByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument();
