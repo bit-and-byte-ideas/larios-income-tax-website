@@ -48,6 +48,18 @@ test.describe('Behaviour', () => {
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   });
 
+  test('navigating during a smooth scroll still opens the page at the top', async ({ page }) => {
+    await page.goto('/services');
+    await page.locator('.service-card').last().evaluate((card: HTMLElement) => {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.click();
+    });
+    await expect(page).toHaveURL(/\/services\/tourist-visas$/);
+    // Wait until the interrupted scroll would have finished: it can start at 0 and move later.
+    await page.waitForTimeout(1000);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
   test('service cards can be opened with the keyboard', async ({ page, isMobile }) => {
     test.skip(isMobile, 'keyboard navigation is a desktop interaction');
     await page.goto('/services');
