@@ -19,6 +19,12 @@ describe('localized SEO URLs', () => {
     ]);
   });
 
+  it('lists only English for the English-only booking page', () => {
+    expect(getAlternateLocales('/appointments')).toEqual([
+      { hreflang: 'en-US', href: 'https://lariosincometax.com/appointments' },
+    ]);
+  });
+
   it('converts locales to the Open Graph form', () => {
     expect(getOgLocale('en-US')).toBe('en_US');
     expect(getOgLocale('es-MX')).toBe('es_MX');

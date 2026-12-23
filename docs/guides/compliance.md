@@ -71,3 +71,4 @@ The checks catch known wording only. Read new text against this guide.
 
 - [Adding a Service](adding-services.md): where to set the `immigration` flag
 - [Contact Page](../features/contact.md): how the map waits for the visitor
+- [Online Booking](../features/booking.md): how the booking calendar waits for the visitor

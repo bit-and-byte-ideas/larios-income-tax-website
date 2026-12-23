@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
-import { useParams } from 'react-router';
+import { Link, useParams } from 'react-router';
 import {
   getAlternateLocales,
   getLocalizedUrl,
   getOgLocale,
 } from '../../../core/seo/localized-urls';
 import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
-import type { Locale } from '../../../i18n/locales';
+import { isPageAvailable, type Locale } from '../../../i18n/locales';
 import { translate } from '../../../i18n/translate';
 import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants';
 import { ImmigrationDisclosure } from '../../../shared/components/immigration-disclosure/ImmigrationDisclosure';
@@ -21,7 +21,7 @@ import {
 import { SITE_URL } from '../../../shared/constants/site.constants';
 import type { PageMetadata, SeoText } from '../../../shared/models/seo.model';
 import type { Service } from '../../../shared/models/service.model';
-import { useLocale, useTranslate } from '../../../i18n/useLocale';
+import { useLocale, useLocalizedPath, useTranslate } from '../../../i18n/useLocale';
 import './ServiceDetailPage.css';
 
 /** Service-specific SEO text in each locale. A missing service or locale is a type error. */
@@ -299,6 +299,7 @@ export function ServiceDetailPage() {
   const { id = '' } = useParams();
   const locale = useLocale();
   const t = useTranslate();
+  const localize = useLocalizedPath();
   const service = useMemo(() => getServiceById(id, locale) ?? null, [id, locale]);
   const phoneLink = BUSINESS_INFO.locations.us.contact.phoneLink;
 
@@ -340,9 +341,16 @@ export function ServiceDetailPage() {
               <span className="service-chip">{service.consultation}</span>
             </div>
 
-            <a className="book-now-button" href={phoneLink}>
-              <span>{t('serviceDetail.callButton')}</span>
-            </a>
+            <div className="service-actions">
+              {isPageAvailable('/appointments', locale) && (
+                <Link className="book-online-button" to={localize('/appointments')}>
+                  <span>{t('serviceDetail.bookButton')}</span>
+                </Link>
+              )}
+              <a className="book-now-button" href={phoneLink}>
+                <span>{t('serviceDetail.callButton')}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

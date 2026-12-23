@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { stubBookings } from './bookings';
 
 test.describe('Navigation', () => {
   test('Home nav link is active on home page', async ({ page }) => {
@@ -19,12 +20,27 @@ test.describe('Navigation', () => {
     await expect(contactButton).toHaveClass(/active-link/);
   });
 
+  test('Book Online nav link is active on the booking page', async ({ page }) => {
+    await stubBookings(page);
+    await page.goto('/appointments');
+    const bookButton = page.locator('nav.main-nav a', { hasText: 'Book Online' });
+    await expect(bookButton).toHaveClass(/active-link/);
+  });
+
   test('Inactive nav links do not have active-link class', async ({ page }) => {
     await page.goto('/');
-    const servicesButton = page.locator('nav.main-nav a', { hasText: 'Services' });
-    const contactButton = page.locator('nav.main-nav a', { hasText: 'Contact' });
-    await expect(servicesButton).not.toHaveClass(/active-link/);
-    await expect(contactButton).not.toHaveClass(/active-link/);
+    for (const label of ['Services', 'Book Online', 'Contact']) {
+      await expect(page.locator('nav.main-nav a', { hasText: label })).not.toHaveClass(
+        /active-link/,
+      );
+    }
+  });
+
+  test('Clicking Book Online nav link navigates to /appointments', async ({ page }) => {
+    await stubBookings(page);
+    await page.goto('/');
+    await page.locator('nav.main-nav a', { hasText: 'Book Online' }).click();
+    await expect(page).toHaveURL(/\/appointments$/);
   });
 
   test('Clicking Services nav link navigates to /services', async ({ page }) => {

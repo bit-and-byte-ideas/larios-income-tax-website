@@ -47,11 +47,11 @@ export const PRIVACY_POLICY: Record<Locale, PrivacyPolicy> = {
         id: 'information',
         heading: 'Information we collect',
         paragraphs: [
-          'This website has no forms, accounts or payments. It does not ask you for personal information. We handle:',
+          'This website has no forms, accounts or payments of its own. Only the online booking calendar, described below, asks you for personal information. We handle:',
         ],
         items: [
           'Technical data: the company that hosts this website, Microsoft Azure, processes standard request data, such as your IP address, browser type and the pages you request, to deliver and protect the site.',
-          'Contact data: your name, phone number, email address and what you tell us when you call, write or message us.',
+          'Contact data: your name, phone number, email address and what you tell us when you call, write or message us, or book an appointment online.',
           'Service data: if you ask us for a service, the information that service needs. This can include identification documents, tax and financial information, family information and immigration information. We ask you for it directly, not through this website.',
         ],
         closing: [
@@ -65,6 +65,7 @@ export const PRIVACY_POLICY: Record<Locale, PrivacyPolicy> = {
           'This website does not set cookies, does not store information in your browser, and does not use analytics or advertising trackers. That is why you do not see a cookie banner.',
           'Because we do not track you over time or across other websites, this website works the same way whether or not your browser sends a “Do Not Track” or Global Privacy Control signal.',
           'The contact page can show a Google map. It loads only if you select “Show map”. Google then receives your IP address, may use cookies, and may collect information about your online activity over time and across websites, under Google’s own privacy policy (policies.google.com/privacy).',
+          'The appointments page (/appointments, in English) can show our Microsoft Bookings calendar. It loads only if you select “Show booking calendar” or open the “Schedule online” link. Microsoft then receives your IP address and may use cookies, under Microsoft’s privacy statement (privacy.microsoft.com/privacystatement). If you book an appointment, the name, email address, phone number and notes you enter reach us through Microsoft Bookings.',
           'We link to Facebook, Instagram and Google Maps. When you open those links, the privacy policies of those companies apply.',
         ],
       },
@@ -89,7 +90,7 @@ export const PRIVACY_POLICY: Record<Locale, PrivacyPolicy> = {
           'We do not sell personal information. We share it only with:',
         ],
         items: [
-          'Companies that provide our website and messages, such as Microsoft (hosting), Google (email) and WhatsApp.',
+          'Companies that provide our website and messages, such as Microsoft (hosting and online booking), Google (email) and WhatsApp.',
           'Government agencies, when you ask us to file something for you. Examples are the IRS, the California Franchise Tax Board and USCIS.',
           'Financial institutions, for a refund-related loan or product you apply for, and only with your written consent.',
           'Authorities, when the law requires it.',
@@ -149,11 +150,11 @@ export const PRIVACY_POLICY: Record<Locale, PrivacyPolicy> = {
         id: 'information',
         heading: 'Datos personales que tratamos',
         paragraphs: [
-          'Este sitio web no tiene formularios, cuentas ni pagos. No le pide datos personales. Tratamos:',
+          'Este sitio web no tiene formularios, cuentas ni pagos propios. Solo el calendario de citas en línea, descrito más abajo, le pide datos personales. Tratamos:',
         ],
         items: [
           'Datos técnicos: la empresa que aloja este sitio web, Microsoft Azure, procesa datos estándar de cada solicitud, como su dirección IP, el tipo de navegador y las páginas que solicita, para mostrar y proteger el sitio.',
-          'Datos de contacto: su nombre, teléfono, correo electrónico y lo que usted nos dice cuando nos llama, nos escribe o nos envía un mensaje.',
+          'Datos de contacto: su nombre, teléfono, correo electrónico y lo que usted nos dice cuando nos llama, nos escribe, nos envía un mensaje o agenda una cita en línea.',
           'Datos para el servicio: si nos solicita un servicio, la información que ese servicio necesita. Puede incluir documentos de identificación, información fiscal y financiera, información familiar e información migratoria. Se la pedimos directamente a usted, no a través de este sitio web.',
         ],
         closing: [
@@ -167,6 +168,7 @@ export const PRIVACY_POLICY: Record<Locale, PrivacyPolicy> = {
           'Este sitio web no instala cookies, no guarda información en su navegador y no usa herramientas de análisis ni rastreadores publicitarios. Por eso no ve un aviso de cookies.',
           'Como no le rastreamos a lo largo del tiempo ni en otros sitios web, este sitio funciona igual si su navegador envía o no una señal de “No rastrear” (Do Not Track) o de Control Global de Privacidad.',
           'La página de contacto puede mostrar un mapa de Google. Se carga solo si usted selecciona “Mostrar mapa”. En ese caso, Google recibe su dirección IP, puede usar cookies y puede recopilar información sobre su actividad en línea a lo largo del tiempo y en distintos sitios web, conforme a la política de privacidad de Google (policies.google.com/privacy).',
+          'La página de citas (/appointments, en inglés) puede mostrar nuestro calendario de Microsoft Bookings. Se carga solo si usted selecciona “Show booking calendar” o abre el enlace “Schedule online”. En ese caso, Microsoft recibe su dirección IP y puede usar cookies, conforme a la declaración de privacidad de Microsoft (privacy.microsoft.com/privacystatement). Si agenda una cita, el nombre, el correo electrónico, el teléfono y las notas que escriba nos llegan a través de Microsoft Bookings.',
           'Tenemos enlaces a Facebook, Instagram y Google Maps. Cuando abre esos enlaces, se aplican las políticas de privacidad de esas empresas.',
         ],
       },
@@ -191,7 +193,7 @@ export const PRIVACY_POLICY: Record<Locale, PrivacyPolicy> = {
         heading: 'Con quién los compartimos',
         paragraphs: ['No vendemos datos personales. Los compartimos solo con:'],
         items: [
-          'Empresas que nos proporcionan el sitio web y los mensajes, como Microsoft (alojamiento), Google (correo electrónico) y WhatsApp.',
+          'Empresas que nos proporcionan el sitio web y los mensajes, como Microsoft (alojamiento y citas en línea), Google (correo electrónico) y WhatsApp.',
           'Dependencias gubernamentales, cuando usted nos pide presentar un trámite. Por ejemplo, el IRS, el Franchise Tax Board de California y USCIS.',
           'Instituciones financieras, para un préstamo o producto relacionado con su reembolso que usted solicite, y solo con su consentimiento por escrito.',
           'Autoridades, cuando la ley lo exige.',

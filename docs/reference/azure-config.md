@@ -37,19 +37,19 @@ These headers are sent on every response (`globalHeaders`):
 
 ### Content Security Policy
 
-| Directive         | Value                    | Effect                                 |
-| ----------------- | ------------------------ | -------------------------------------- |
-| `default-src`     | `'self'`                 | Same-origin by default                 |
-| `script-src`      | `'self'`                 | No inline scripts                      |
-| `style-src`       | `'self'`                 | No inline stylesheets                  |
-| `img-src`         | `'self' data:`           | Same-origin images and data URIs       |
-| `font-src`        | `'self'`                 | Self-hosted Roboto only                |
-| `connect-src`     | `'self'`                 | Same-origin requests only              |
-| `frame-src`       | `https://www.google.com` | Opt-in Google Maps on the contact page |
-| `object-src`      | `'none'`                 | No plugins                             |
-| `base-uri`        | `'self'`                 | Restricts `<base>`                     |
-| `frame-ancestors` | `'none'`                 | The site cannot be framed              |
-| `form-action`     | `'self'`                 | Forms can post only to the same origin |
+| Directive         | Value                                                     | Effect                                                         |
+| ----------------- | --------------------------------------------------------- | -------------------------------------------------------------- |
+| `default-src`     | `'self'`                                                  | Same-origin by default                                         |
+| `script-src`      | `'self'`                                                  | No inline scripts                                              |
+| `style-src`       | `'self'`                                                  | No inline stylesheets                                          |
+| `img-src`         | `'self' data:`                                            | Same-origin images and data URIs                               |
+| `font-src`        | `'self'`                                                  | Self-hosted Roboto only                                        |
+| `connect-src`     | `'self'`                                                  | Same-origin requests only                                      |
+| `frame-src`       | `https://www.google.com https://bookings.cloud.microsoft` | Opt-in Google Maps (contact), Microsoft Bookings (book online) |
+| `object-src`      | `'none'`                                                  | No plugins                                                     |
+| `base-uri`        | `'self'`                                                  | Restricts `<base>`                                             |
+| `frame-ancestors` | `'none'`                                                  | The site cannot be framed                                      |
+| `form-action`     | `'self'`                                                  | Forms can post only to the same origin                         |
 
 Add a third-party origin only on purpose. Extend the matching directive (`script-src`, `connect-src`, `img-src` or
 `frame-src`) and list the exact origin. Then check the browser console for violations with `pnpm build && pnpm preview`.

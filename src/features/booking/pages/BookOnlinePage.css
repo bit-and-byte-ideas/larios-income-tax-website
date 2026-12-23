@@ -1,0 +1,58 @@
+.book-online-page {
+  background-color: var(--color-accent-light);
+  padding: var(--spacing-xl) 0;
+  min-height: calc(100dvh - 200px);
+}
+
+.book-online-page .container {
+  max-width: var(--max-width-container);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.book-online-page .book-online-heading {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary-text);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.book-online-page .book-online-intro {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-secondary-text);
+  margin: 0 0 var(--spacing-md) 0;
+  max-width: 60ch;
+}
+
+.book-online-page .booking-fallback {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-secondary-text);
+  margin: var(--spacing-md) 0 0 0;
+}
+
+@media (max-width: 768px) {
+  .book-online-page {
+    padding: var(--spacing-md) 0;
+  }
+
+  .book-online-page .container {
+    padding: 0 var(--spacing-sm);
+  }
+
+  .book-online-page .book-online-heading {
+    font-size: 1.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .book-online-page .book-online-intro {
+    font-size: 0.95rem;
+  }
+}

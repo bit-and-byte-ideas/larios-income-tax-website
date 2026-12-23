@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { ALL_PATHS, ENGLISH_PATHS, SPANISH_PATHS } from './routes';
+import { ALL_PATHS, ENGLISH_ONLY_PATHS, ENGLISH_PATHS, SPANISH_PATHS } from './routes';
 
 const SITE = 'https://lariosincometax.com';
 
@@ -21,7 +21,10 @@ test.describe('SEO', () => {
         new RegExp(`^${SITE}/`),
       );
       await expect(page.locator('link[rel="alternate"][hreflang="en-US"]')).toHaveCount(1);
-      await expect(page.locator('link[rel="alternate"][hreflang="es-MX"]')).toHaveCount(1);
+      // An English-only page has no Spanish version to point to.
+      await expect(page.locator('link[rel="alternate"][hreflang="es-MX"]')).toHaveCount(
+        ENGLISH_ONLY_PATHS.includes(path) ? 0 : 1,
+      );
 
       const blocks = page.locator('script[type="application/ld+json"]');
       await expect(blocks).toHaveCount(1);

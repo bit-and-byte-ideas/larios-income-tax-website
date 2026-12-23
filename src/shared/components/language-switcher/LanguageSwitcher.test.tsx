@@ -38,6 +38,15 @@ describe('LanguageSwitcher', () => {
     expect(screen.getByRole('status')).toHaveTextContent(/^\/contact$/);
   });
 
+  it.each(['/appointments', '/appointments/', '/Appointments'])(
+    'moves the English-only booking page (%s) to the Spanish contact page',
+    async path => {
+      renderWithProviders(<SwitcherWithPath />, { path });
+      await userEvent.click(screen.getByRole('button', { name: 'Switch to Español' }));
+      expect(screen.getByRole('status')).toHaveTextContent(/^\/es\/contact$/);
+    },
+  );
+
   it('moves the Spanish home page to the English home page', async () => {
     renderWithProviders(<SwitcherWithPath />, { path: '/es/', locale: 'es-MX' });
     await userEvent.click(screen.getByRole('button', { name: 'Cambiar a English' }));

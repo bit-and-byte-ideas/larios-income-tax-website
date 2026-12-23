@@ -27,12 +27,35 @@ describe('Header', () => {
   it('should have navigation links', () => {
     const { container } = renderWithProviders(<Header />);
     const navLinks = container.querySelectorAll('nav.main-nav a.nav-button');
-    expect([...navLinks].map(link => link.textContent)).toEqual(['Home', 'Services', 'Contact']);
+    expect([...navLinks].map(link => link.textContent)).toEqual([
+      'Home',
+      'Services',
+      'Book Online',
+      'Contact',
+    ]);
     expect([...navLinks].map(link => link.getAttribute('href'))).toEqual([
       '/',
       '/services',
+      '/appointments',
       '/contact',
     ]);
+  });
+
+  it('has no booking link in Spanish, because booking is for the San Diego office', () => {
+    const { container } = renderWithProviders(<Header />, { path: '/es/', locale: 'es-MX' });
+    const navLinks = container.querySelectorAll('nav.main-nav a.nav-button');
+    expect([...navLinks].map(link => link.textContent)).toEqual([
+      'Inicio',
+      'Servicios',
+      'Contacto',
+    ]);
+    expect(container.querySelector('a[href*="appointments"]')).not.toBeInTheDocument();
+  });
+
+  it('marks Book Online as active on the booking page', () => {
+    renderWithProviders(<Header />, { path: '/appointments' });
+    expect(screen.getByRole('link', { name: 'Book Online' })).toHaveClass('active-link');
+    expect(screen.getByRole('link', { name: 'Services' })).not.toHaveClass('active-link');
   });
 
   it('marks the current page link as active', () => {

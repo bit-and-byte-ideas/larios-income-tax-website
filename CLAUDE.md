@@ -48,7 +48,7 @@ component inside a `MemoryRouter` and a locale, `renderApp(path)` renders the wh
 End-to-end tests live in `e2e/` and use Playwright (`playwright.config.ts`). By default they serve `dist/` with
 `vite preview` on port 4173, which sends the same security headers as production (see `vite.config.ts`), so a CSP
 violation fails the suite. Set `E2E_BASE_URL` to run them against a deployed site. Projects: `chromium`,
-`Mobile Chrome`, `Mobile Safari`. `e2e/routes.ts` lists every page in both languages; `e2e/health.spec.ts` checks
+`Mobile Chrome`, `Mobile Safari`. `e2e/routes.ts` lists every page in each of its languages; `e2e/health.spec.ts` checks
 each one for console errors, CSP violations and broken assets.
 
 ## TypeScript layout
@@ -87,7 +87,7 @@ src/
 ├── index.css                # Design tokens (CSS custom properties) and global styles
 ├── core/seo/                # Meta tags, canonical, hreflang, JSON-LD; usePageSeo(); localized SEO URLs
 ├── i18n/                    # Locales, message catalogs, useLocale()/useTranslate()/useLocalizedPath()
-├── features/<feature>/      # pages/ and components/ per feature: home, services, contact, privacy, not-found
+├── features/<feature>/      # pages/ and components/ per feature: home, services, booking, contact, privacy, not-found
 ├── shared/components/       # Layout, header, footer, language switcher, icons
 ├── shared/constants/        # Business info, services catalog, SEO schemas, social links
 ├── shared/models/           # Shared types
@@ -111,8 +111,6 @@ lives in the message catalogs under `services.<id>.title`, `services.<id>.brief`
 `services.<id>.description` (3–5 sentences, detail page). Use `getAllServices(locale)`, `getFeaturedServices(locale)`
 and `getServiceById(id, locale)`.
 
-Online booking is temporarily disabled; service details are reached through `/services` and `/services/:id`.
-
 To add a service:
 
 1. Add the entry to `BUSINESS_SERVICES`.
@@ -133,6 +131,20 @@ Read `docs/guides/compliance.md` before changing marketing text or adding a form
 short: no refund or immigration outcome promises, no "notario", refund advances are loans, immigration services carry
 the disclosure, and the privacy policy (`src/features/privacy/privacy-policy.content.ts`) must match what the site does.
 The Google map on the contact page loads only on request.
+
+## Online booking
+
+`/appointments` embeds the San Diego office's Microsoft Bookings calendar in an iframe, with a "Schedule online" link
+that opens it in a new tab. Like the contact map, the iframe loads only after the visitor selects "Show booking
+calendar" (`BookingCalendar`), and the privacy policy describes it. Booking is for the San Diego office only, so the
+page is **English only**: `SINGLE_LOCALE_PAGES` in `src/i18n/locales.ts` marks it `en-US` with fallback `/contact`, and
+`isPageAvailable()` gates the route, the header link and the service detail button. `/es/appointments` is not found, the
+language switcher sends a visitor on the page to `/es/contact`, and its hreflang and sitemap entry are English only.
+
+The URL is `BOOKING_URL` in `src/shared/constants/booking.constants.ts`; its origin must stay in the CSP `frame-src`
+(`booking.constants.test.ts` checks it). Microsoft Bookings only allows HTTPS parents (`frame-ancestors https:`), so
+the calendar does not load from `http://localhost`. The e2e suite stubs it with `stubBookings()` from
+`e2e/bookings.ts`; use that helper in any spec that opens the booking page.
 
 ## Internationalization (i18n)
 
@@ -159,12 +171,14 @@ Locale-aware behavior:
   in Spanish.
 - Every page sets its SEO metadata in the page's own language: title, description, keywords, Open Graph tags
   (`og:locale` `en_US` or `es_MX`) and breadcrumb JSON-LD. The canonical URL and `og:url` are the page's own URL
-  (`/es/services` is canonical for itself), and both hreflang alternates (`en-US`, `es-MX`) are always set. Build
+  (`/es/services` is canonical for itself), and both hreflang alternates (`en-US`, `es-MX`) are set on every page except
+  English-only `/appointments` (`en-US` only; `getAlternateLocales()` handles it). Build
   these URLs with `getLocalizedUrl()`, `getAlternateLocales()` and `getOgLocale()` from
   `src/core/seo/localized-urls.ts`. The SEO text is a typed per-locale table (`Record<Locale, SeoText>`) next to
   each page's `get…Seo(locale)` function; `SERVICE_METADATA` is `Record<ServiceId, Record<Locale, SeoText>>`, so a
   service or language without SEO text fails `pnpm typecheck`.
-- `public/sitemap.xml` lists every page in both languages with `xhtml:link` hreflang alternates.
+- `public/sitemap.xml` lists every page in both languages (`/appointments` in English only) with `xhtml:link`
+  hreflang alternates.
   `src/core/seo/sitemap.test.ts` checks it against the routes and `BUSINESS_SERVICES`.
 
 ## Commit hygiene
@@ -208,7 +222,8 @@ The site deploys to **Azure Static Web Apps** (static `dist/` upload, `skip_app_
   "Creating a new website" guide in the Confluence Guidance Documents.
 - Azure resources, DNS and custom domains live in `bit-and-byte-ideas/platform-foundation`, not in this repo.
 - `public/staticwebapp.config.json` holds the security headers (strict CSP: no inline scripts or styles,
-  same-origin only, plus `frame-src https://www.google.com` for the contact page's opt-in Google Maps embeds), cache
+  same-origin only, plus `frame-src https://www.google.com https://bookings.cloud.microsoft` for the contact page's
+  opt-in Google Maps embeds and the appointments page's Microsoft Bookings calendar), cache
   headers, the real-404 mapping and the `navigationFallback` that serves `index.html` for client-side routes in
   both languages. Extend `script-src`/`connect-src`/`img-src`/`frame-src` deliberately when adding a third-party
   origin.

@@ -1,5 +1,10 @@
 import { useLocation, useNavigate } from 'react-router';
-import { localizePath, stripLocalePrefix, type Locale } from '../../../i18n/locales';
+import {
+  getPageInLocale,
+  localizePath,
+  stripLocalePrefix,
+  type Locale,
+} from '../../../i18n/locales';
 import { useLocale, useTranslate } from '../../../i18n/useLocale';
 import './LanguageSwitcher.css';
 
@@ -16,7 +21,8 @@ const LANGUAGES: readonly Language[] = [
 
 /**
  * US / Mexico flag buttons. Switching keeps the current page:
- * `/services` <-> `/es/services`, `/` <-> `/es/`.
+ * `/services` <-> `/es/services`, `/` <-> `/es/`. A page that does not exist in the other
+ * language goes to its fallback: `/appointments` -> `/es/contact`.
  */
 export function LanguageSwitcher() {
   const currentLocale = useLocale();
@@ -26,7 +32,8 @@ export function LanguageSwitcher() {
 
   const switchLanguage = (language: Language) => {
     if (language.code === currentLocale) return;
-    navigate(localizePath(stripLocalePrefix(pathname), language.code));
+    const page = getPageInLocale(stripLocalePrefix(pathname), language.code);
+    navigate(localizePath(page, language.code));
   };
 
   return (

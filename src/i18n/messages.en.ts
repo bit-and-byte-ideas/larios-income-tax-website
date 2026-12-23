@@ -8,6 +8,7 @@ export const en = {
   // Header / navigation
   'nav.home': 'Home',
   'nav.services': 'Services',
+  'nav.bookOnline': 'Book Online',
   'nav.contact': 'Contact',
   'language.switchTo': 'Switch to',
   'social.facebookAriaLabel': 'Facebook',
@@ -44,7 +45,20 @@ export const en = {
   // Service detail page
   'serviceDetail.aboutHeading': 'About This Service',
   'serviceDetail.callButton': 'Call Us For an Appointment',
+  'serviceDetail.bookButton': 'Book Online',
   'serviceDetail.notFound': 'Service not found',
+
+  // Book online page (the calendar is the San Diego office's Microsoft Bookings page)
+  'bookOnline.heading': 'Book Online',
+  'bookOnline.intro':
+    'Pick a service, a date and a time that work for you. Appointments are held at our San Diego office.',
+  'bookOnline.calendarNotice':
+    'The booking calendar is provided by Microsoft Bookings. If you show it, Microsoft receives your IP address and may use cookies.',
+  'bookOnline.showCalendar': 'Show booking calendar',
+  'bookOnline.frameTitle': 'Online booking calendar for our San Diego office',
+  'bookOnline.fallback': 'Having trouble with the calendar?',
+  'bookOnline.scheduleLink': 'Schedule online',
+  'bookOnline.scheduleLinkAriaLabel': 'Schedule online (opens in a new tab)',
 
   // Contact page
   'contactPage.imageAlt': 'Professionals',

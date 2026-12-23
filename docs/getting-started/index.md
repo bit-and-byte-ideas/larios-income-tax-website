@@ -34,7 +34,8 @@ Open the site in your browser:
     `pnpm install` on creation, but you still run the `pre-commit install` command once.
 
 !!! note
-    Online booking is temporarily disabled. Service pages are reachable through `/services` and `/services/:id`.
+    The booking calendar on `/appointments` does not load from `http://localhost`, because Microsoft Bookings only
+    allows HTTPS pages to frame it. See [Online Booking](../features/booking.md).
 
 ## Next Steps
 

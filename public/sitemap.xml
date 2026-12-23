@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Every page in English (/) and Spanish (/es/). Each URL lists both languages as
-  hreflang alternates, matching the <link rel="alternate"> tags the page sets.
+  Every page in English (/) and Spanish (/es/), except /appointments, which is English only.
+  Each URL lists the languages its page exists in as hreflang alternates, matching the
+  <link rel="alternate"> tags the page sets.
   The service pages follow BUSINESS_SERVICES in src/shared/constants/services.constants.ts;
   src/core/seo/sitemap.test.ts fails when the two disagree.
 -->
@@ -183,6 +184,14 @@
     <xhtml:link rel="alternate" hreflang="en-US" href="https://lariosincometax.com/services/tourist-visas"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://lariosincometax.com/es/services/tourist-visas"/>
     <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <!-- Book online: English only (booking is for the San Diego office) -->
+  <url>
+    <loc>https://lariosincometax.com/appointments</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://lariosincometax.com/appointments"/>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
