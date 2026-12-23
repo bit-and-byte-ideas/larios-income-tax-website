@@ -12,6 +12,9 @@ export interface Service {
   /** Path to the service image */
   image: string;
 
+  /** `srcset` with the smaller copies of the image, so the browser picks one near its display size */
+  imageSrcSet: string;
+
   /** CSS `object-position` for the wide crop on the services list */
   imagePosition: string;
 

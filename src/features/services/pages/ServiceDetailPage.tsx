@@ -12,6 +12,7 @@ import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants
 import { ImmigrationDisclosure } from '../../../shared/components/immigration-disclosure/ImmigrationDisclosure';
 import {
   getServiceById,
+  SERVICE_IMAGE_SIZE,
   type ServiceId,
 } from '../../../shared/constants/services.constants';
 import {
@@ -325,7 +326,15 @@ export function ServiceDetailPage() {
         <div className="service-layout">
           <div className="service-left">
             <div className="service-image-card">
-              <img src={service.image} alt={service.imageAlt} />
+              <img
+                src={service.image}
+                srcSet={service.imageSrcSet}
+                sizes="(max-width: 768px) 100vw, 680px"
+                width={SERVICE_IMAGE_SIZE.width}
+                height={SERVICE_IMAGE_SIZE.height}
+                alt={service.imageAlt}
+                decoding="async"
+              />
             </div>
 
             {service.immigration && <ImmigrationDisclosure />}

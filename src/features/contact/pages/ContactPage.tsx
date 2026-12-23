@@ -109,6 +109,9 @@ export function ContactPage() {
               <img
                 src="/assets/images/professionals.avif"
                 alt={t('contactPage.imageAlt')}
+                width={940}
+                height={355}
+                decoding="async"
                 className="contact-image"
               />
             </div>
