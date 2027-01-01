@@ -41,15 +41,15 @@ describe('Header', () => {
     ]);
   });
 
-  it('has no booking link in Spanish, because booking is for the San Diego office', () => {
+  it('has the same navigation links in Spanish', () => {
     const { container } = renderWithProviders(<Header />, { path: '/es/', locale: 'es-MX' });
     const navLinks = container.querySelectorAll('nav.main-nav a.nav-button');
-    expect([...navLinks].map(link => link.textContent)).toEqual([
-      'Inicio',
-      'Servicios',
-      'Contacto',
+    expect([...navLinks].map(link => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['Inicio', '/es/'],
+      ['Servicios', '/es/services'],
+      ['Reservar en Línea', '/es/appointments'],
+      ['Contacto', '/es/contact'],
     ]);
-    expect(container.querySelector('a[href*="appointments"]')).not.toBeInTheDocument();
   });
 
   it('marks Book Online as active on the booking page', () => {

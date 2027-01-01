@@ -166,6 +166,25 @@
   }
 }
 
+/* Narrow one-row header: tighter spacing, so the longer Spanish labels still fit. */
+@media (max-width: 1056px) {
+  .site-header .header-bottom-content {
+    gap: var(--spacing-sm);
+  }
+
+  .site-header .main-nav {
+    gap: 1rem;
+  }
+
+  .site-header .header-contact {
+    gap: 0.25rem;
+  }
+
+  .site-header .contact-link {
+    padding: 0 6px;
+  }
+}
+
 @media (max-width: 968px) {
   .site-header .header-bottom-content {
     flex-direction: column;

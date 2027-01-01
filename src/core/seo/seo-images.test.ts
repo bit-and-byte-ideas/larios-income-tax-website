@@ -1,7 +1,7 @@
 import indexHtml from '../../../index.html?raw';
 import { cleanup } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { getPageLocales, localizePath } from '../../i18n/locales';
+import { LOCALES, localizePath } from '../../i18n/locales';
 import { BUSINESS_SERVICES } from '../../shared/constants/services.constants';
 import { SITE_URL } from '../../shared/constants/site.constants';
 import { resetHead } from '../../test/head';
@@ -20,7 +20,7 @@ const PAGE_PATHS = [
   '/contact',
   '/privacy',
   '/terms',
-].flatMap(path => getPageLocales(path).map(locale => localizePath(path, locale)));
+].flatMap(path => LOCALES.map(locale => localizePath(path, locale)));
 
 /** A JPEG on this site: social crawlers do not reliably support AVIF. */
 const SOCIAL_IMAGE = new RegExp(`^${SITE_URL.replace(/\./g, '\\.')}/.+\\.jpg$`);

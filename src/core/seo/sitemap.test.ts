@@ -1,7 +1,7 @@
 import sitemapXml from '../../../public/sitemap.xml?raw';
 import robotsTxt from '../../../public/robots.txt?raw';
 import { describe, expect, it } from 'vitest';
-import { getPageLocales } from '../../i18n/locales';
+import { LOCALES } from '../../i18n/locales';
 import { BUSINESS_SERVICES } from '../../shared/constants/services.constants';
 import { getAlternateLocales, getLocalizedUrl } from './localized-urls';
 
@@ -22,16 +22,16 @@ const sitemap = new DOMParser().parseFromString(sitemapXml, 'application/xml');
 const urls = [...sitemap.querySelectorAll('url')];
 
 describe('public/sitemap.xml', () => {
-  it('lists every page in each of its languages, and nothing else', () => {
+  it('lists every page in both languages, and nothing else', () => {
     const expected = APP_PATHS.flatMap(path =>
-      getPageLocales(path).map(locale => getLocalizedUrl(path, locale)),
+      LOCALES.map(locale => getLocalizedUrl(path, locale)),
     );
     const listed = urls.map(url => url.querySelector('loc')?.textContent);
     expect(listed.toSorted()).toEqual(expected.toSorted());
   });
 
   it.each(APP_PATHS)('gives %s the same hreflang alternates as the page', path => {
-    for (const locale of getPageLocales(path)) {
+    for (const locale of LOCALES) {
       const entry = urls.find(
         url => url.querySelector('loc')?.textContent === getLocalizedUrl(path, locale),
       );
@@ -47,13 +47,6 @@ describe('public/sitemap.xml', () => {
 describe('public/robots.txt', () => {
   it('points to the sitemap', () => {
     expect(robotsTxt).toContain('Sitemap: https://www.lariosincometax.com/sitemap.xml');
-  });
-
-  it('lists the booking page in English only', () => {
-    const listed = urls.map(url => url.querySelector('loc')?.textContent);
-    expect(listed).toContain('https://www.lariosincometax.com/appointments');
-    expect(listed).not.toContain('https://www.lariosincometax.com/es/appointments');
-    expect(sitemapXml).not.toContain('/es/appointments');
   });
 
   it('lets crawlers reach every page, the booking page included', () => {

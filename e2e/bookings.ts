@@ -1,8 +1,10 @@
 import type { Page } from '@playwright/test';
 
-/** The Microsoft Bookings page the appointments page embeds (see booking.constants.ts). */
-export const BOOKING_URL =
+/** The Microsoft Bookings pages the appointments pages embed (see booking.constants.ts). */
+export const SAN_DIEGO_BOOKING_URL =
   'https://bookings.cloud.microsoft/book/LariosIncomeTaxImmigrationSanDiego@lariosincometax.com/?ismsaljsauthenabled';
+export const TIJUANA_BOOKING_URL =
+  'https://bookings.cloud.microsoft/book/LariosIncomeTaxImmigrationTijuana@lariosincometax.com/?ismsaljsauthenabled';
 export const BOOKING_ORIGIN = 'https://bookings.cloud.microsoft';
 
 /** Text the stub frame shows, so a test can tell the iframe loaded. */

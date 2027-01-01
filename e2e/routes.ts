@@ -21,11 +21,6 @@ const APP_PATHS = [
   '/terms',
 ];
 
-/** Pages on the English site only: booking is for the San Diego office. */
-export const ENGLISH_ONLY_PATHS = ['/appointments'];
-
 export const ENGLISH_PATHS = APP_PATHS;
-export const SPANISH_PATHS = APP_PATHS.filter(path => !ENGLISH_ONLY_PATHS.includes(path)).map(
-  path => (path === '/' ? '/es/' : `/es${path}`),
-);
+export const SPANISH_PATHS = APP_PATHS.map(path => (path === '/' ? '/es/' : `/es${path}`));
 export const ALL_PATHS = [...ENGLISH_PATHS, ...SPANISH_PATHS];

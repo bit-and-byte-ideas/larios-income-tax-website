@@ -14,7 +14,7 @@ import type { LegalContent } from '../../shared/models/legal-document.model';
  */
 
 /** ISO date the current policy text took effect. */
-export const PRIVACY_EFFECTIVE_DATE = '2026-12-23';
+export const PRIVACY_EFFECTIVE_DATE = '2027-01-01';
 
 export const PRIVACY_POLICY: Record<Locale, LegalContent> = {
   'en-US': {
@@ -47,7 +47,7 @@ export const PRIVACY_POLICY: Record<Locale, LegalContent> = {
           'We use Cloudflare Web Analytics to count visits and measure how fast our pages load. It runs on every page. Cloudflare receives your IP address, as any website you connect to does, and the page you visit, the page that sent you here, your country, your browser, operating system and type of device, and page loading times. We see this information only as statistics. Cloudflare states that this service does not use cookies or browser storage and does not identify individual visitors by their IP address or browser. Cloudflare’s privacy policy applies (cloudflare.com/privacypolicy). If you block it in your browser, this website works the same way.',
           'Because we do not track you over time or across other websites, this website works the same way whether or not your browser sends a “Do Not Track” or Global Privacy Control signal.',
           'The contact page can show a Google map. It loads only if you select “Show map”. Google then receives your IP address, may use cookies, and may collect information about your online activity over time and across websites, under Google’s own privacy policy (policies.google.com/privacy).',
-          'The appointments page (/appointments, in English) can show our Microsoft Bookings calendar. It loads only if you select “Show booking calendar” or open the “Schedule online” link. Microsoft then receives your IP address and may use cookies, under Microsoft’s privacy statement (privacy.microsoft.com/privacystatement). If you book an appointment, the name, email address, phone number and notes you enter reach us through Microsoft Bookings.',
+          'The appointments page can show the Microsoft Bookings calendar of our San Diego office (/appointments, in English) or our Tijuana office (/es/appointments, in Spanish). It loads only if you select “Show booking calendar” or open the “Schedule online” link. Microsoft then receives your IP address and may use cookies, under Microsoft’s privacy statement (privacy.microsoft.com/privacystatement). If you book an appointment, the name, email address, phone number and notes you enter reach us through Microsoft Bookings.',
           'We link to Facebook, Instagram and Google Maps. When you open those links, the privacy policies of those companies apply.',
         ],
       },
@@ -153,7 +153,7 @@ export const PRIVACY_POLICY: Record<Locale, LegalContent> = {
           'Usamos Cloudflare Web Analytics para contar las visitas y medir la rapidez con que cargan nuestras páginas. Funciona en todas las páginas. Cloudflare recibe su dirección IP, como cualquier sitio web al que usted se conecta, y la página que visita, la página desde la que llegó, su país, su navegador, sistema operativo y tipo de dispositivo, y los tiempos de carga. Nosotros vemos esta información solo como estadísticas. Cloudflare declara que este servicio no usa cookies ni almacenamiento del navegador y que no identifica a cada visitante por su dirección IP o su navegador. Se aplica la política de privacidad de Cloudflare (cloudflare.com/privacypolicy). Si lo bloquea en su navegador, este sitio web funciona igual.',
           'Como no le rastreamos a lo largo del tiempo ni en otros sitios web, este sitio funciona igual si su navegador envía o no una señal de “No rastrear” (Do Not Track) o de Control Global de Privacidad.',
           'La página de contacto puede mostrar un mapa de Google. Se carga solo si usted selecciona “Mostrar mapa”. En ese caso, Google recibe su dirección IP, puede usar cookies y puede recopilar información sobre su actividad en línea a lo largo del tiempo y en distintos sitios web, conforme a la política de privacidad de Google (policies.google.com/privacy).',
-          'La página de citas (/appointments, en inglés) puede mostrar nuestro calendario de Microsoft Bookings. Se carga solo si usted selecciona “Show booking calendar” o abre el enlace “Schedule online”. En ese caso, Microsoft recibe su dirección IP y puede usar cookies, conforme a la declaración de privacidad de Microsoft (privacy.microsoft.com/privacystatement). Si agenda una cita, el nombre, el correo electrónico, el teléfono y las notas que escriba nos llegan a través de Microsoft Bookings.',
+          'La página de citas puede mostrar el calendario de Microsoft Bookings de nuestra oficina de Tijuana (/es/appointments, en español) o de San Diego (/appointments, en inglés). Se carga solo si usted selecciona “Mostrar calendario de citas” o abre el enlace “Agendar en línea”. En ese caso, Microsoft recibe su dirección IP y puede usar cookies, conforme a la declaración de privacidad de Microsoft (privacy.microsoft.com/privacystatement). Si agenda una cita, el nombre, el correo electrónico, el teléfono y las notas que escriba nos llegan a través de Microsoft Bookings.',
           'Tenemos enlaces a Facebook, Instagram y Google Maps. Cuando abre esos enlaces, se aplican las políticas de privacidad de esas empresas.',
         ],
       },

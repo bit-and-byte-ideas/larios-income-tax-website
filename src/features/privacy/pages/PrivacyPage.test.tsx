@@ -19,8 +19,8 @@ afterEach(resetHead);
 
 describe('PrivacyPage', () => {
   it.each([
-    ['en-US', 'Privacy Policy', 'December 23, 2026'],
-    ['es-MX', 'Aviso de Privacidad', '23 de diciembre de 2026'],
+    ['en-US', 'Privacy Policy', 'January 1, 2027'],
+    ['es-MX', 'Aviso de Privacidad', '1 de enero de 2027'],
   ] as const)('shows the title and effective date in %s', (locale, title, date) => {
     renderPage(locale);
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();

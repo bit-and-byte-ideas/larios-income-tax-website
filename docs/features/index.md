@@ -1,7 +1,6 @@
 # Features
 
-This page lists what the site offers visitors, page by page. Every page exists in English and in Spanish, except
-book online, which is English only.
+This page lists what the site offers visitors, page by page. Every page exists in English and in Spanish.
 
 ## Pages
 
@@ -10,7 +9,7 @@ book online, which is English only.
 | Home           | `/`              | `/es/`             | Hero, featured services, contact section          |
 | Services       | `/services`      | `/es/services`     | All services as cards with brief descriptions     |
 | Service detail | `/services/:id`  | `/es/services/:id` | Full description; one page per service            |
-| Book online    | `/appointments`  | none               | San Diego Microsoft Bookings calendar             |
+| Book online    | `/appointments`  | `/es/appointments` | Bookings calendar; the office follows the locale  |
 | Contact        | `/contact`       | `/es/contact`      | Office, phone, map; the office follows the locale |
 | Privacy policy | `/privacy`       | `/es/privacy`      | Linked from the footer and the contact page       |
 | Terms          | `/terms`         | `/es/terms`        | Terms and conditions; linked from the footer      |
@@ -18,13 +17,13 @@ book online, which is English only.
 
 ## Shared Behavior
 
-- **Header:** navigation to Home, Services, Book Online (English only) and Contact, social links, and the US and
+- **Header:** navigation to Home, Services, Book Online and Contact, social links, and the US and
   Mexico flag buttons that switch language. See [Internationalization](../architecture/i18n.md).
 - **Footer:** company name, both offices, WhatsApp contact, the immigration disclosure, and the privacy policy and
   terms links.
 - **Scroll reset:** every navigation scrolls to the top of the page.
-- **Booking:** the English-only appointments page embeds the San Diego office's Microsoft Bookings calendar. See
-  [Online Booking](booking.md).
+- **Booking:** the appointments page embeds the Microsoft Bookings calendar of the San Diego office (English) or the
+  Tijuana office (Spanish). See [Online Booking](booking.md).
 
 ## Feature Details
 

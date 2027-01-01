@@ -1,7 +1,7 @@
 import indexHtml from '../../../index.html?raw';
 import { cleanup } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { getPageLocales, localizePath } from '../../i18n/locales';
+import { LOCALES, localizePath } from '../../i18n/locales';
 import { BUSINESS_SERVICES } from '../../shared/constants/services.constants';
 import { getHeadSeo, resetHead } from '../../test/head';
 import { renderApp } from '../../test/render';
@@ -18,7 +18,7 @@ const PAGE_PATHS = [
   '/contact',
   '/privacy',
   '/terms',
-].flatMap(path => getPageLocales(path).map(locale => localizePath(path, locale)));
+].flatMap(path => LOCALES.map(locale => localizePath(path, locale)));
 
 describe('SEO title and description length', () => {
   afterEach(() => {
