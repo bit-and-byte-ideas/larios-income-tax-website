@@ -48,10 +48,10 @@ export const en = {
   'serviceDetail.bookButton': 'Book Online',
   'serviceDetail.notFound': 'Service not found',
 
-  // Book online page (the calendar is the San Diego office's Microsoft Bookings page)
+  // Book online page (the English page shows the San Diego office's Microsoft Bookings calendar)
   'bookOnline.heading': 'Book Online',
   'bookOnline.intro':
-    'Pick a service, a date and a time that work for you. Appointments are held at our San Diego office.',
+    'Pick a date and a time that work for you. Appointments are held at our San Diego office.',
   'bookOnline.calendarNotice':
     'The booking calendar is provided by Microsoft Bookings. If you show it, Microsoft receives your IP address and may use cookies.',
   'bookOnline.showCalendar': 'Show booking calendar',

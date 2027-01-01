@@ -1,23 +1,20 @@
 import { describe, expect, it } from 'vitest';
+import { LOCALES } from '../../i18n/locales';
 import { cspSources } from '../../test/csp';
-import { BOOKING_ORIGIN, BOOKING_URL } from './booking.constants';
+import { BOOKING_URLS } from './booking.constants';
 
 describe('booking constants', () => {
-  it('points to the San Diego office on Microsoft Bookings over HTTPS', () => {
-    const url = new URL(BOOKING_URL);
-    expect(url.protocol).toBe('https:');
-    expect(url.hostname).toBe('bookings.cloud.microsoft');
-    expect(decodeURIComponent(url.pathname)).toBe(
-      '/book/LariosIncomeTaxImmigrationSanDiego@lariosincometax.com/',
-    );
+  it.each([
+    ['San Diego', 'en-US', 'LariosIncomeTaxImmigrationSanDiego'],
+    ['Tijuana', 'es-MX', 'LariosIncomeTaxImmigrationTijuana'],
+  ] as const)('points to the %s office on Microsoft Bookings in %s', (_office, locale, mailbox) => {
+    const url = new URL(BOOKING_URLS[locale]);
+    expect(url.origin).toBe('https://bookings.cloud.microsoft');
+    expect(decodeURIComponent(url.pathname)).toBe(`/book/${mailbox}@lariosincometax.com/`);
   });
 
-  it('derives the origin from the URL', () => {
-    expect(BOOKING_ORIGIN).toBe('https://bookings.cloud.microsoft');
-  });
-
-  it('is allowed by the CSP frame-src, so the iframe is not blocked', () => {
-    expect(cspSources('frame-src')).toContain(BOOKING_ORIGIN);
+  it.each(LOCALES)('is allowed by the CSP frame-src in %s, so the iframe is not blocked', locale => {
+    expect(cspSources('frame-src')).toContain(new URL(BOOKING_URLS[locale]).origin);
   });
 
   it('keeps the Google Maps embed allowed alongside it', () => {

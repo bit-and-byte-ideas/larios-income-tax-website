@@ -1,6 +1,6 @@
 import { Route, Routes } from 'react-router';
 import { LocaleProvider } from './i18n/LocaleProvider';
-import { isPageAvailable, type Locale } from './i18n/locales';
+import type { Locale } from './i18n/locales';
 import { Layout } from './shared/components/layout/Layout';
 import { HomePage } from './features/home/pages/HomePage';
 import { ServicesPage } from './features/services/pages/ServicesPage';
@@ -20,10 +20,7 @@ function LocaleRoutes({ locale }: { locale: Locale }) {
           <Route index element={<HomePage />} />
           <Route path="services" element={<ServicesPage />} />
           <Route path="services/:id" element={<ServiceDetailPage />} />
-          {/* Booking is for the San Diego office: English site only. */}
-          {isPageAvailable('/appointments', locale) && (
-            <Route path="appointments" element={<BookOnlinePage />} />
-          )}
+          <Route path="appointments" element={<BookOnlinePage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="privacy" element={<PrivacyPage />} />
           <Route path="terms" element={<TermsPage />} />

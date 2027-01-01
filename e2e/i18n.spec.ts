@@ -6,7 +6,12 @@ test.describe('Spanish site', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'es-MX');
     await expect(page.locator('.hero-title')).toContainText('SIENTE LA DIFERENCIA');
     await expect(page.locator('.services-grid .service-card')).toHaveCount(3);
-    await expect(page.locator('nav.main-nav a')).toHaveText(['Inicio', 'Servicios', 'Contacto']);
+    await expect(page.locator('nav.main-nav a')).toHaveText([
+      'Inicio',
+      'Servicios',
+      'Reservar en Línea',
+      'Contacto',
+    ]);
   });
 
   test('English pages are in English', async ({ page }) => {
@@ -32,6 +37,17 @@ test.describe('Spanish site', () => {
     await page.locator('nav.main-nav a', { hasText: 'Contacto' }).click();
     await expect(page).toHaveURL(/\/es\/contact$/);
   });
+
+  for (const path of ['/', '/es/']) {
+    test(`the header of ${path} fits just above the stacked layout`, async ({ page }) => {
+      await page.setViewportSize({ width: 969, height: 900 });
+      await page.goto(path);
+      // The fallback font is wider than Roboto.
+      await page.evaluate(() => document.fonts.ready.then(() => undefined));
+      const box = await page.locator('.header-contact').boundingBox();
+      expect((box?.x ?? 0) + (box?.width ?? Infinity)).toBeLessThanOrEqual(969);
+    });
+  }
 
   test('the language switcher keeps the current page', async ({ page }) => {
     await page.goto('/services/itins');

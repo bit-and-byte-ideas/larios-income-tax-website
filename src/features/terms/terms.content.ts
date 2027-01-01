@@ -10,7 +10,7 @@ import type { LegalContent } from '../../shared/models/legal-document.model';
  */
 
 /** ISO date the current terms took effect. */
-export const TERMS_EFFECTIVE_DATE = '2026-12-23';
+export const TERMS_EFFECTIVE_DATE = '2027-01-01';
 
 export const TERMS: Record<Locale, LegalContent> = {
   'en-US': {
@@ -58,7 +58,7 @@ export const TERMS: Record<Locale, LegalContent> = {
         id: 'appointments',
         heading: 'Appointments and deadlines',
         paragraphs: [
-          'You can book an appointment at our San Diego office online, through Microsoft Bookings. Microsoft’s own terms apply to that calendar. Please give correct contact details, and tell us as soon as you can if you need to change or cancel your appointment.',
+          'You can book an appointment online, through Microsoft Bookings, at our San Diego office (page in English) or our Tijuana office (page in Spanish). Microsoft’s own terms apply to that calendar. Please give correct contact details, and tell us as soon as you can if you need to change or cancel your appointment.',
           'Sending us a message or booking an appointment does not file anything for you and does not extend a tax or immigration deadline. If your deadline is close, call us.',
         ],
       },
@@ -176,7 +176,7 @@ export const TERMS: Record<Locale, LegalContent> = {
         id: 'appointments',
         heading: 'Citas y plazos',
         paragraphs: [
-          'Puede agendar en línea una cita en nuestra oficina de San Diego, a través de Microsoft Bookings (página en inglés). A ese calendario se aplican los términos de Microsoft. Dé datos de contacto correctos y avísenos lo antes posible si necesita cambiar o cancelar su cita.',
+          'Puede agendar una cita en línea, a través de Microsoft Bookings, en nuestra oficina de Tijuana (página en español) o de San Diego (página en inglés). A ese calendario se aplican los términos de Microsoft. Dé datos de contacto correctos y avísenos lo antes posible si necesita cambiar o cancelar su cita.',
           'Enviarnos un mensaje o agendar una cita no presenta ningún trámite en su nombre ni extiende un plazo fiscal o migratorio. Si su fecha límite está cerca, llámenos.',
         ],
       },

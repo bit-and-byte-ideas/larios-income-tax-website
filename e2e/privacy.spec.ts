@@ -28,21 +28,24 @@ test.describe('Privacy', () => {
     });
   }
 
-  test('the booking calendar contacts only Microsoft Bookings, after the visitor asks', async ({
-    page,
-  }) => {
-    await stubBookings(page);
-    const origins = new Set<string>();
-    page.on('request', request => origins.add(new URL(request.url()).origin));
-    await page.goto('/appointments');
-    await page.waitForLoadState('networkidle');
-    const expected = [new URL(page.url()).origin, ...ANALYTICS_ORIGINS];
-    expect([...origins].filter(origin => !expected.includes(origin))).toEqual([]);
+  for (const [path, button] of [
+    ['/appointments', 'Show booking calendar'],
+    ['/es/appointments', 'Mostrar calendario de citas'],
+  ] as const) {
+    test(`${path} contacts only Microsoft Bookings, after the visitor asks`, async ({ page }) => {
+      await stubBookings(page);
+      const origins = new Set<string>();
+      page.on('request', request => origins.add(new URL(request.url()).origin));
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      const expected = [new URL(page.url()).origin, ...ANALYTICS_ORIGINS];
+      expect([...origins].filter(origin => !expected.includes(origin))).toEqual([]);
 
-    await page.getByRole('button', { name: 'Show booking calendar' }).click();
-    await expect(page.frameLocator('iframe.booking-frame').getByText(BOOKINGS_STUB_TEXT)).toBeVisible();
-    expect([...origins].filter(origin => !expected.includes(origin))).toEqual([BOOKING_ORIGIN]);
-  });
+      await page.getByRole('button', { name: button }).click();
+      await expect(page.frameLocator('iframe.booking-frame').getByText(BOOKINGS_STUB_TEXT)).toBeVisible();
+      expect([...origins].filter(origin => !expected.includes(origin))).toEqual([BOOKING_ORIGIN]);
+    });
+  }
 
   test('the footer link opens the policy in each language', async ({ page }) => {
     await page.goto('/');

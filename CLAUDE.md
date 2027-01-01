@@ -144,17 +144,15 @@ Cloudflare Web Analytics (snippet in `index.html`) is the only third party that 
 
 ## Online booking
 
-`/appointments` embeds the San Diego office's Microsoft Bookings calendar in an iframe, with a "Schedule online" link
-that opens it in a new tab. Like the contact map, the iframe loads only after the visitor selects "Show booking
-calendar" (`BookingCalendar`), and the privacy policy describes it. Booking is for the San Diego office only, so the
-page is **English only**: `SINGLE_LOCALE_PAGES` in `src/i18n/locales.ts` marks it `en-US` with fallback `/contact`, and
-`isPageAvailable()` gates the route, the header link and the service detail button. `/es/appointments` is not found, the
-language switcher sends a visitor on the page to `/es/contact`, and its hreflang and sitemap entry are English only.
+The appointments page embeds an office's Microsoft Bookings calendar in an iframe, with a "Schedule online" link that
+opens it in a new tab. The office follows the locale: `/appointments` is San Diego, `/es/appointments` is Tijuana. Like
+the contact map, the iframe loads only after the visitor selects "Show booking calendar" (`BookingCalendar`), and the
+privacy policy describes it. `BookingCalendar` is keyed by locale, so switching language asks again.
 
-The URL is `BOOKING_URL` in `src/shared/constants/booking.constants.ts`; its origin must stay in the CSP `frame-src`
-(`booking.constants.test.ts` checks it). Microsoft Bookings only allows HTTPS parents (`frame-ancestors https:`), so
-the calendar does not load from `http://localhost`. The e2e suite stubs it with `stubBookings()` from
-`e2e/bookings.ts`; use that helper in any spec that opens the booking page.
+The URLs are `BOOKING_URLS` in `src/shared/constants/booking.constants.ts`; their origin must stay in the CSP
+`frame-src` (`booking.constants.test.ts` checks it). Microsoft Bookings only allows HTTPS parents
+(`frame-ancestors https:`), so the calendar does not load from `http://localhost`. The e2e suite stubs it with
+`stubBookings()` from `e2e/bookings.ts`; use that helper in any spec that opens the booking page.
 
 ## Internationalization (i18n)
 
@@ -177,18 +175,16 @@ To add text: add the key and English string to `messages.en.ts`, the Spanish str
 Locale-aware behavior:
 
 - The header's flag buttons switch language and keep the current page; the current language's button is disabled.
-- The contact page and header show the United States office (San Diego) in English and the Mexico office (Tijuana)
-  in Spanish.
+- The contact page, appointments page and header show the United States office (San Diego) in English and the Mexico
+  office (Tijuana) in Spanish.
 - Every page sets its SEO metadata in the page's own language: title, description, keywords, Open Graph tags
   (`og:locale` `en_US` or `es_MX`) and breadcrumb JSON-LD. The canonical URL and `og:url` are the page's own URL
-  (`/es/services` is canonical for itself), and both hreflang alternates (`en-US`, `es-MX`) are set on every page except
-  English-only `/appointments` (`en-US` only; `getAlternateLocales()` handles it). Build
+  (`/es/services` is canonical for itself), and both hreflang alternates (`en-US`, `es-MX`) are set on every page. Build
   these URLs with `getLocalizedUrl()`, `getAlternateLocales()` and `getOgLocale()` from
   `src/core/seo/localized-urls.ts`. The SEO text is a typed per-locale table (`Record<Locale, SeoText>`) next to
   each page's `get…Seo(locale)` function; `SERVICE_METADATA` is `Record<ServiceId, Record<Locale, SeoText>>`, so a
   service or language without SEO text fails `pnpm typecheck`.
-- `public/sitemap.xml` lists every page in both languages (`/appointments` in English only) with `xhtml:link`
-  hreflang alternates.
+- `public/sitemap.xml` lists every page in both languages with `xhtml:link` hreflang alternates.
   `src/core/seo/sitemap.test.ts` checks it against the routes and `BUSINESS_SERVICES`.
 
 ## Commit hygiene

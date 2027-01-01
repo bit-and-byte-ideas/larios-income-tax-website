@@ -38,6 +38,7 @@ describe('App', () => {
     ['/es/', 'SIENTE LA DIFERENCIA'],
     ['/es/services', 'NUESTROS SERVICIOS'],
     ['/es/services/tax-preparation', 'Preparación de Impuestos'],
+    ['/es/appointments', 'Reservar en Línea'],
     ['/es/contact', 'CONTÁCTENOS'],
     ['/es/privacy', 'Aviso de Privacidad'],
     ['/es/terms', 'Términos y Condiciones'],
@@ -56,24 +57,20 @@ describe('App', () => {
     expect(screen.queryByTitle(/calendar|calendario/i)).not.toBeInTheDocument();
   });
 
-  it('has no Spanish booking page: /es/appointments is not found', () => {
-    renderApp('/es/appointments');
-    expect(screen.getByRole('heading', { name: 'Página no encontrada' })).toBeInTheDocument();
-    expect(screen.queryByTitle(/calendar|calendario/i)).not.toBeInTheDocument();
-  });
+  it('switching language on the booking page asks again before showing the other office', async () => {
+    const user = userEvent.setup();
+    renderApp('/appointments');
+    await user.click(screen.getByRole('button', { name: 'Show booking calendar' }));
+    expect(screen.getByTitle(/San Diego/)).toBeInTheDocument();
 
-  // The router also serves the booking page at /appointments/ and /Appointments.
-  it.each(['/appointments', '/appointments/', '/Appointments'])(
-    'switching the booking page (%s) to Spanish shows the Spanish contact page',
-    async path => {
-      const user = userEvent.setup();
-      renderApp(path);
-      expect(screen.getByRole('heading', { level: 1, name: 'Book Online' })).toBeInTheDocument();
-      await user.click(screen.getByRole('button', { name: 'Switch to Español' }));
-      expect(screen.getByRole('heading', { level: 1, name: 'CONTÁCTENOS' })).toBeInTheDocument();
-      expect(document.documentElement.lang).toBe('es-MX');
-    },
-  );
+    await user.click(screen.getByRole('button', { name: 'Switch to Español' }));
+    expect(screen.getByRole('heading', { level: 1, name: 'Reservar en Línea' })).toBeInTheDocument();
+    expect(document.documentElement.lang).toBe('es-MX');
+    expect(screen.queryByTitle(/calendar|calendario/i)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Mostrar calendario de citas' }));
+    expect(screen.getByTitle(/Tijuana/)).toBeInTheDocument();
+  });
 
   it('shows a not-found page for unknown URLs in each locale', () => {
     const { unmount } = renderApp('/no-such-page');

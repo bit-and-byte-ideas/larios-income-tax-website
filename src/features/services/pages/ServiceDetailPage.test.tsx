@@ -139,10 +139,14 @@ describe('ServiceDetailPage', () => {
     ]);
   });
 
-  it('should offer only the call button in Spanish (booking is for the San Diego office)', () => {
+  it('should link to the Spanish booking page, above the call button, in Spanish', () => {
     const { container } = renderService('translations', 'es-MX');
-    expect(container.querySelector('.book-online-button')).not.toBeInTheDocument();
-    expect(container.querySelector('.book-now-button')).toHaveTextContent('Llámenos Para una Cita');
+    const actions = [...container.querySelectorAll('.service-actions a')];
+    expect(actions.map(link => link.textContent)).toEqual([
+      'Reservar en Línea',
+      'Llámenos Para una Cita',
+    ]);
+    expect(actions[0]).toHaveAttribute('href', '/es/appointments');
   });
 
   describe('immigration disclosure', () => {

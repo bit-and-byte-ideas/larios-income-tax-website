@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router';
 import { BUSINESS_INFO } from '../../constants/business-info.constants';
-import { isPageAvailable } from '../../../i18n/locales';
 import { useLocale, useLocalizedPath, useTranslate } from '../../../i18n/useLocale';
 import { LanguageSwitcher } from '../language-switcher/LanguageSwitcher';
 import { FacebookIcon, InstagramIcon } from '../icons';
@@ -47,11 +46,9 @@ export function Header() {
             <NavLink to={localize('/services')} className={navClass}>
               {t('nav.services')}
             </NavLink>
-            {isPageAvailable('/appointments', locale) && (
-              <NavLink to={localize('/appointments')} className={navClass}>
-                {t('nav.bookOnline')}
-              </NavLink>
-            )}
+            <NavLink to={localize('/appointments')} className={navClass}>
+              {t('nav.bookOnline')}
+            </NavLink>
             <NavLink to={localize('/contact')} className={navClass}>
               {t('nav.contact')}
             </NavLink>

@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import { BOOKING_URL } from '../../../shared/constants/booking.constants';
+import { BOOKING_URLS } from '../../../shared/constants/booking.constants';
 import { renderWithProviders } from '../../../test/render';
 import { BookingCalendar } from './BookingCalendar';
 
@@ -26,7 +26,7 @@ describe('BookingCalendar', () => {
 
     const frame = screen.getByTitle('Online booking calendar for our San Diego office');
     expect(frame.tagName).toBe('IFRAME');
-    expect(frame).toHaveAttribute('src', BOOKING_URL);
+    expect(frame).toHaveAttribute('src', BOOKING_URLS['en-US']);
     // The calendar is the page content: it is not lazy-loaded.
     expect(frame).not.toHaveAttribute('loading', 'lazy');
     expect(screen.queryByRole('button', { name: 'Show booking calendar' })).not.toBeInTheDocument();
@@ -39,9 +39,18 @@ describe('BookingCalendar', () => {
     expect(screen.getByTitle(/booking calendar/)).toHaveFocus();
   });
 
-  it('shows the notice in Spanish too', () => {
-    renderWithProviders(<BookingCalendar />, { path: '/es/', locale: 'es-MX' });
+  it("asks first in Spanish too, then shows the Tijuana office's calendar", async () => {
+    const user = userEvent.setup();
+    const { container } = renderWithProviders(<BookingCalendar />, {
+      path: '/es/appointments',
+      locale: 'es-MX',
+    });
     expect(screen.getByText(/lo proporciona Microsoft Bookings/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Mostrar calendario de citas' })).toBeInTheDocument();
+    expect(container.querySelector('iframe')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Mostrar calendario de citas' }));
+    expect(
+      screen.getByTitle('Calendario de citas en línea de nuestra oficina de Tijuana'),
+    ).toHaveAttribute('src', BOOKING_URLS['es-MX']);
   });
 });

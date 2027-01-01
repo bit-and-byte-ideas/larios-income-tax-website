@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Every page in English (/) and Spanish (/es/), except /appointments, which is English only.
-  Each URL lists the languages its page exists in as hreflang alternates, matching the
-  <link rel="alternate"> tags the page sets.
+  Every page in English (/) and Spanish (/es/). Each URL lists both languages as hreflang
+  alternates, matching the <link rel="alternate"> tags the page sets.
   The service pages follow BUSINESS_SERVICES in src/shared/constants/services.constants.ts;
   src/core/seo/sitemap.test.ts fails when the two disagree.
 -->
@@ -187,11 +186,20 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  <!-- Book online: English only (booking is for the San Diego office) -->
+  <!-- Book online: San Diego office in English, Tijuana office in Spanish -->
   <url>
     <loc>https://www.lariosincometax.com/appointments</loc>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.lariosincometax.com/appointments"/>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.lariosincometax.com/es/appointments"/>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.lariosincometax.com/es/appointments</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://www.lariosincometax.com/appointments"/>
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.lariosincometax.com/es/appointments"/>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -217,7 +225,7 @@
     <loc>https://www.lariosincometax.com/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.lariosincometax.com/privacy"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.lariosincometax.com/es/privacy"/>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -225,7 +233,7 @@
     <loc>https://www.lariosincometax.com/es/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.lariosincometax.com/privacy"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.lariosincometax.com/es/privacy"/>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -234,7 +242,7 @@
     <loc>https://www.lariosincometax.com/terms</loc>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.lariosincometax.com/terms"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.lariosincometax.com/es/terms"/>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -242,7 +250,7 @@
     <loc>https://www.lariosincometax.com/es/terms</loc>
     <xhtml:link rel="alternate" hreflang="en-US" href="https://www.lariosincometax.com/terms"/>
     <xhtml:link rel="alternate" hreflang="es-MX" href="https://www.lariosincometax.com/es/terms"/>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

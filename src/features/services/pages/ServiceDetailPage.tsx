@@ -6,7 +6,7 @@ import {
   getOgLocale,
 } from '../../../core/seo/localized-urls';
 import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
-import { isPageAvailable, type Locale } from '../../../i18n/locales';
+import type { Locale } from '../../../i18n/locales';
 import { translate } from '../../../i18n/translate';
 import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants';
 import { ImmigrationDisclosure } from '../../../shared/components/immigration-disclosure/ImmigrationDisclosure';
@@ -351,11 +351,9 @@ export function ServiceDetailPage() {
             </div>
 
             <div className="service-actions">
-              {isPageAvailable('/appointments', locale) && (
-                <Link className="book-online-button" to={localize('/appointments')}>
-                  <span>{t('serviceDetail.bookButton')}</span>
-                </Link>
-              )}
+              <Link className="book-online-button" to={localize('/appointments')}>
+                <span>{t('serviceDetail.bookButton')}</span>
+              </Link>
               <a className="book-now-button" href={phoneLink}>
                 <span>{t('serviceDetail.callButton')}</span>
               </a>

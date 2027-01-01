@@ -19,8 +19,8 @@ afterEach(resetHead);
 
 describe('TermsPage', () => {
   it.each([
-    ['en-US', 'Terms and Conditions', 'December 23, 2026'],
-    ['es-MX', 'Términos y Condiciones', '23 de diciembre de 2026'],
+    ['en-US', 'Terms and Conditions', 'January 1, 2027'],
+    ['es-MX', 'Términos y Condiciones', '1 de enero de 2027'],
   ] as const)('shows the title and effective date in %s', (locale, title, date) => {
     renderPage(locale);
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();

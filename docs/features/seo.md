@@ -13,7 +13,7 @@ URL, hreflang alternates and JSON-LD structured data. The work happens in the br
   applies nothing.
 - `src/core/seo/localized-urls.ts` builds the URLs for a page in a locale. `getLocalizedUrl(path, locale)` returns the
   absolute URL (`('/services', 'es-MX')` gives `https://www.lariosincometax.com/es/services`). `getAlternateLocales(path)`
-  returns the hreflang alternates for the languages the page exists in (both, except English-only `/appointments`).
+  returns the hreflang alternates for both languages.
   `getOgLocale(locale)` returns `en_US` or `es_MX`.
 - `src/shared/constants/site.constants.ts` holds `SITE_URL`, the origin used for every absolute URL:
   `https://www.lariosincometax.com`. The hosting redirects the bare domain to `www` with a 301, so canonical, hreflang,
@@ -28,8 +28,7 @@ Every page sets its metadata in the language of its URL. On a Spanish page (`/es
 - `og:locale` is `es_MX`. English pages use `en_US`.
 - The canonical URL and `og:url` are the page's own Spanish URL. Each language version is canonical for itself, so
   search engines index both.
-- The hreflang alternates list both languages, on every page except English-only `/appointments`, which lists
-  `en-US` only.
+- The hreflang alternates list both languages.
 - Breadcrumb JSON-LD uses Spanish names (Inicio, Servicios, Contacto) and `/es/` URLs.
 
 The search text is kept in a typed table for each locale, next to the page that uses it:
@@ -42,7 +41,7 @@ The search text is kept in a typed table for each locale, next to the page that 
 | Privacy policy       | `PRIVACY_SEO_TEXT` in `PrivacyPage.tsx`                          | `Record<Locale, SeoText>`                    |
 | Terms and conditions | `TERMS_SEO_TEXT` in `TermsPage.tsx`                              | `Record<Locale, SeoText>`                    |
 | Contact              | `getUnitedStatesSeo()` and `getMexicoSeo()` in `ContactPage.tsx` | One function per locale                      |
-| Book online          | `getBookOnlineSeo()` in `BookOnlinePage.tsx`                     | English only                                 |
+| Book online          | `BOOK_ONLINE_SEO_TEXT` in `BookOnlinePage.tsx`                   | `Record<Locale, SeoText>`                    |
 
 `SeoText` (`src/shared/models/seo.model.ts`) holds a title, a description and keywords. Because each table is a full
 `Record`, a missing language or service fails `pnpm typecheck`. Keywords are lists, so they are kept in these tables
