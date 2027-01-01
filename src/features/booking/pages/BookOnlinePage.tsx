@@ -19,7 +19,7 @@ const BOOK_ONLINE_SEO_TEXT: Record<Locale, SeoText> = {
   'en-US': {
     title: 'Book an Appointment Online | Larios Income Tax San Diego',
     description:
-      'Book a tax preparation, immigration or translation appointment at our San Diego office. Pick the service, date and time. Bilingual, free consultation.',
+      'Book a tax preparation, immigration or translation appointment at our San Diego office. Pick the date and time. Bilingual, free consultation.',
     keywords: [
       'book tax appointment San Diego',
       'schedule tax preparation',
