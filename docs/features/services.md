@@ -69,7 +69,9 @@ before it loads, so the page does not jump.
   already names the service.
 
 The images are AI-generated illustrations. The people are not staff or customers, and the documents are not official
-forms, so do not present them as such. The home page hero has its own file, `hero-background.avif`.
+forms, so do not present them as such. The home page, the services page and each detail page show the `AiImageNotice`
+statement next to the images. See [Compliance](../guides/compliance.md). The home page hero has its own file,
+`hero-background.avif`.
 
 ## SEO Metadata
 

@@ -9,12 +9,16 @@ import type { LegalContent } from '../../shared/models/legal-document.model';
  * Federal de Protección de Datos Personales en Posesión de los Particulares (articles 15, 16,
  * 28, 31 and 35). Keep both languages in step.
  *
+ * The business is assumed to be below the thresholds of the California Consumer Privacy Act, so
+ * the policy has no CCPA notices. See "California laws reviewed" in docs/guides/compliance.md
+ * before the business grows or starts to sell or share personal information.
+ *
  * The policy describes what the site really does. Update it, and `PRIVACY_EFFECTIVE_DATE`, in
  * the same change that adds a cookie, a form, analytics, an embed or another third party.
  */
 
 /** ISO date the current policy text took effect. */
-export const PRIVACY_EFFECTIVE_DATE = '2027-01-01';
+export const PRIVACY_EFFECTIVE_DATE = '2027-01-02';
 
 export const PRIVACY_POLICY: Record<Locale, LegalContent> = {
   'en-US': {
@@ -64,13 +68,14 @@ export const PRIVACY_POLICY: Record<Locale, LegalContent> = {
         ],
         closing: [
           'We need your consent for other purposes, such as sending you promotional messages or sharing your tax information with a lender for a refund advance loan. You can say no, and you can still use our other services.',
+          'This website has no chatbot or other artificial intelligence tool that talks with you, and it makes no automated decisions about you. People answer your calls, messages and bookings.',
         ],
       },
       {
         id: 'sharing',
         heading: 'Who we share it with',
         paragraphs: [
-          'We do not sell personal information. We share it only with:',
+          'We do not sell personal information, and we do not share it with other companies for their advertising. We share it only with:',
         ],
         items: [
           'Companies that provide our website and messages, such as Microsoft (hosting and online booking), Cloudflare (visit statistics), Google (email) and WhatsApp.',
@@ -172,12 +177,13 @@ export const PRIVACY_POLICY: Record<Locale, LegalContent> = {
         ],
         closing: [
           'Necesitamos su consentimiento para otras finalidades, como enviarle mensajes promocionales o compartir su información fiscal con una institución financiera para un préstamo de anticipo de reembolso. Usted puede negarse y seguir usando nuestros otros servicios.',
+          'Este sitio web no tiene un chatbot ni otra herramienta de inteligencia artificial que converse con usted, y no toma decisiones automatizadas sobre usted. Personas atienden sus llamadas, mensajes y citas.',
         ],
       },
       {
         id: 'sharing',
         heading: 'Con quién los compartimos',
-        paragraphs: ['No vendemos datos personales. Los compartimos solo con:'],
+        paragraphs: ['No vendemos datos personales ni los compartimos con otras empresas para su publicidad. Los compartimos solo con:'],
         items: [
           'Empresas que nos proporcionan el sitio web y los mensajes, como Microsoft (alojamiento y citas en línea), Cloudflare (estadísticas de visitas), Google (correo electrónico) y WhatsApp.',
           'Dependencias gubernamentales, cuando usted nos pide presentar un trámite. Por ejemplo, el IRS, el Franchise Tax Board de California y USCIS.',

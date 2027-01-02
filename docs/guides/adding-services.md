@@ -56,7 +56,8 @@ guide lists every file a new service touches. The catalog itself is described in
    `public/sitemap.xml`. Give each `<url>` the two `xhtml:link` hreflang alternates, as the other entries have.
    `pnpm test` fails until the sitemap matches the catalog.
 
-8. **Check the wording.** Read the text against [Compliance](compliance.md).
+8. **Check the wording.** Read the text against [Compliance](compliance.md). If the image is not made with AI, or
+   shows a real person, read "AI-Generated Images" there first: the notice on the page says no real person is shown.
 
 9. **Check it.**
 

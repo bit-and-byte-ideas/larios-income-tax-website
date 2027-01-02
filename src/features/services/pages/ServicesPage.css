@@ -19,6 +19,15 @@
   box-sizing: border-box;
 }
 
+.services-page .ai-image-notice {
+  max-width: 1400px;
+  margin: calc(-1 * var(--spacing-sm)) auto var(--spacing-md);
+  padding: 0 var(--spacing-md);
+  color: var(--color-background);
+  width: 100%;
+  box-sizing: border-box;
+}
+
 /* Services List - Grid Layout */
 .services-page .services-list {
   max-width: 1400px;

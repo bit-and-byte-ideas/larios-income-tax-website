@@ -235,6 +235,11 @@
   border-radius: 12px;
 }
 
+.service-detail-page .service-image-card .ai-image-notice {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  color: var(--color-primary-text);
+}
+
 /* Duration / consultation chips (formerly Angular Material chips) */
 .service-detail-page .service-info-chips {
   display: flex;

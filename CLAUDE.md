@@ -139,6 +139,12 @@ The terms and conditions (`src/features/terms/terms.content.ts`) cover the use o
 the `LegalDocument` layout.
 The Google map on the contact page loads only on request.
 
+The service images are AI-generated and show people who do not exist. `AiImageNotice`
+(`src/shared/components/ai-image-notice/`) says so next to the images on the home page, the services page and every
+service detail page (California SB 1050); keep it there, and do not use it for photos of real people. The site has no
+chatbot or automated decisions, and the privacy policy says so. The compliance guide's "California Laws Reviewed" table
+records which laws apply and why.
+
 Cloudflare Web Analytics (snippet in `index.html`) is the only third party that loads without a click; see
 `docs/features/analytics.md`. Its addresses must stay in the CSP `script-src` and `connect-src`
 (`src/core/analytics.test.ts` checks them).

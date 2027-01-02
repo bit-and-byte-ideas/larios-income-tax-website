@@ -11,6 +11,17 @@ const ALTERNATES = [
 
 afterEach(resetHead);
 
+describe('HomePage', () => {
+  // AI image disclosure: see docs/guides/compliance.md.
+  it.each([
+    ['en-US', '/', 'No real person is depicted'],
+    ['es-MX', '/es/', 'No muestran a ninguna persona real'],
+  ] as const)('says the service images are AI-made (%s)', (locale, path, text) => {
+    const { container } = renderWithProviders(<HomePage />, { path, locale });
+    expect(container.querySelector('.services .ai-image-notice')).toHaveTextContent(text);
+  });
+});
+
 describe('HomePage SEO', () => {
   it('sets English metadata with the English URL as canonical', () => {
     renderWithProviders(<HomePage />, { path: '/' });

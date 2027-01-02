@@ -28,6 +28,10 @@ test.describe('Services Page', () => {
     await expect(cards).toHaveCount(9);
   });
 
+  test('says the service images are AI-made', async ({ page }) => {
+    await expect(page.locator('.ai-image-notice')).toContainText('No real person is depicted');
+  });
+
   test('service cards navigate to detail pages', async ({ page }) => {
     const firstCard = page.locator('.service-card').first();
     await firstCard.click();

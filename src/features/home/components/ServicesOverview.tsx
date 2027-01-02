@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { AiImageNotice } from '../../../shared/components/ai-image-notice/AiImageNotice';
 import {
   getFeaturedServices,
   SERVICE_IMAGE_SIZE,
@@ -40,6 +41,8 @@ export function ServicesOverview() {
             </Link>
           ))}
         </div>
+
+        <AiImageNotice />
 
         <div className="services-description">
           <p>{t('servicesOverview.description')}</p>

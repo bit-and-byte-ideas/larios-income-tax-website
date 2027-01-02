@@ -71,6 +71,8 @@ export const es: Record<MessageKey, string> = {
   'legal.effectiveDate': 'Fecha de vigencia:',
   'legal.immigrationDisclosure':
     'No somos abogados. Ofrecemos ayuda no legal en asuntos migratorios, como completar formularios con las respuestas que usted nos da, traducir y reunir documentos. No damos asesoría legal. Somos una empresa privada y no estamos afiliados a USCIS ni a ninguna otra dependencia gubernamental.',
+  'legal.aiImageDisclosure':
+    'Las imágenes de nuestros servicios se crearon con inteligencia artificial. No muestran a ninguna persona real, ni a nuestro personal, nuestros clientes o documentos oficiales.',
   'notFound.message': 'Página no encontrada',
   'notFound.backHome': 'Volver a la página de inicio',
   'footer.companyName': 'Larios Income Tax & Inmigración',

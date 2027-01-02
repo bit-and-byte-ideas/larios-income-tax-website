@@ -8,6 +8,7 @@ import {
 import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
 import type { Locale } from '../../../i18n/locales';
 import { translate } from '../../../i18n/translate';
+import { AiImageNotice } from '../../../shared/components/ai-image-notice/AiImageNotice';
 import {
   getAllServices,
   SERVICE_IMAGE_SIZE,
@@ -94,6 +95,7 @@ export function ServicesPage() {
   return (
     <div className="services-page">
       <h1 className="services-page-heading">{t('servicesPage.heading')}</h1>
+      <AiImageNotice />
 
       <div className="services-list">
         {services.map((service, index) => (

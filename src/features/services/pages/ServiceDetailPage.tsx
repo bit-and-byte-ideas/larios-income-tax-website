@@ -10,6 +10,7 @@ import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
 import type { Locale } from '../../../i18n/locales';
 import { translate } from '../../../i18n/translate';
 import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants';
+import { AiImageNotice } from '../../../shared/components/ai-image-notice/AiImageNotice';
 import { ImmigrationDisclosure } from '../../../shared/components/immigration-disclosure/ImmigrationDisclosure';
 import {
   getServiceById,
@@ -339,6 +340,7 @@ export function ServiceDetailPage() {
                 alt={service.imageAlt}
                 decoding="async"
               />
+              <AiImageNotice />
             </div>
 
             {service.immigration && <ImmigrationDisclosure />}

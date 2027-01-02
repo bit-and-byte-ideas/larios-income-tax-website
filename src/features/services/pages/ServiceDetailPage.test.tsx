@@ -72,6 +72,17 @@ describe('ServiceDetailPage', () => {
       expect(img.alt).toBe('A tax preparer reviews a return with a client.');
     });
 
+    // AI image disclosure: see docs/guides/compliance.md.
+    it.each([
+      ['en-US', 'No real person is depicted'],
+      ['es-MX', 'No muestran a ninguna persona real'],
+    ] as const)('says the image is AI-made, next to the image (%s)', (locale, text) => {
+      const { container } = renderService('tax-preparation', locale);
+      expect(container.querySelector('.service-image-card .ai-image-notice')).toHaveTextContent(
+        text,
+      );
+    });
+
     it('should display service description section', () => {
       const { container } = renderService('tax-preparation');
       const descriptionSection = container.querySelector('.service-description');

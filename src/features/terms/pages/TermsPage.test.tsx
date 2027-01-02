@@ -19,8 +19,8 @@ afterEach(resetHead);
 
 describe('TermsPage', () => {
   it.each([
-    ['en-US', 'Terms and Conditions', 'January 1, 2027'],
-    ['es-MX', 'Términos y Condiciones', '1 de enero de 2027'],
+    ['en-US', 'Terms and Conditions', 'January 2, 2027'],
+    ['es-MX', 'Términos y Condiciones', '2 de enero de 2027'],
   ] as const)('shows the title and effective date in %s', (locale, title, date) => {
     renderPage(locale);
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
@@ -54,6 +54,14 @@ describe('TermsPage', () => {
     ['es-MX', /garant[ií]|reembolso rápido|aprobad[ao]s? por el IRS|notari[oa]/i],
   ] as const)('has no guarantee, endorsement or "notario" claims in %s', (locale, banned) => {
     expect(JSON.stringify(TERMS[locale])).not.toMatch(banned);
+  });
+
+  it.each([
+    ['en-US', 'created with artificial intelligence'],
+    ['es-MX', 'se crearon con inteligencia artificial'],
+  ] as const)('says the service images are AI-made (%s)', (locale, text) => {
+    const { container } = renderPage(locale);
+    expect(container.querySelector('#content')).toHaveTextContent(text);
   });
 
   it('gives the email of both offices', () => {
