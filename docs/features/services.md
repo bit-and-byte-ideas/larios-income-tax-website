@@ -8,14 +8,14 @@ languages.
 
 | Service                       | ID                     | Duration    | Featured on home |
 | ----------------------------- | ---------------------- | ----------- | ---------------- |
-| Tax Preparation               | `tax-preparation`      | 50 min      | Yes              |
-| Immigration Services          | `immigration-services` | 50 min      | Yes              |
-| Translations                  | `translations`         | 1 hr 50 min | Yes              |
-| E-File & Refund Advance Loans | `e-file-rapid-refund`  | 30 min      | No               |
-| Dual Citizenship              | `dual-citizenship`     | 1 hr        | No               |
-| U.S. Citizenship              | `us-citizenship`       | 1 hr        | No               |
+| Tax Preparation               | `tax-preparation`      | 45 min      | Yes              |
+| Immigration Services          | `immigration-services` | 45 min      | Yes              |
+| Translations                  | `translations`         | 45 min      | Yes              |
+| E-File & Refund Advance Loans | `e-file-rapid-refund`  | 45 min      | No               |
+| Dual Citizenship              | `dual-citizenship`     | 45 min      | No               |
+| U.S. Citizenship              | `us-citizenship`       | 45 min      | No               |
 | Global Entry/Sentri           | `global-entry-sentri`  | 45 min      | No               |
-| ITINs                         | `itins`                | 40 min      | No               |
+| ITINs                         | `itins`                | 45 min      | No               |
 | Tourist Visas                 | `tourist-visas`        | 45 min      | No               |
 
 Durations are shown in English here. Every service carries the consultation label "Free Consultation"
@@ -30,7 +30,7 @@ Each entry in `BUSINESS_SERVICES` holds only what is not text:
 | `id`            | Kebab-case identifier. It is also the URL segment and the key prefix.                |
 | `image`         | Path under `public/`, for example `/assets/images/tax-preparation.avif`.             |
 | `imagePosition` | CSS `object-position` for the wide crop on the services list, for example `50% 25%`. |
-| `duration`      | A duration key, such as `services.duration.50min`.                                   |
+| `duration`      | A duration key, such as `services.duration.45min`.                                   |
 | `featured`      | `true` shows the service on the home page.                                           |
 | `immigration`   | Optional. `true` shows the "not attorneys" disclosure on the page.                   |
 

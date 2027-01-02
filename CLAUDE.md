@@ -101,7 +101,8 @@ src/
 - Roboto is self-hosted through `@fontsource/roboto`; the strict CSP blocks Google Fonts and other CDNs.
 - Every page calls `usePageSeo()` with its title, description, canonical URL, hreflang alternates and JSON-LD,
   all in the current locale (see Internationalization below).
-- Unknown URLs render `NotFoundPage` inside the layout.
+- Unknown URLs render `NotFoundPage` inside the layout. It and an unknown service id call `useNoIndex()`
+  (`src/core/seo/useNoIndex.ts`), because the hosting serves them with status 200.
 
 ## Services management
 

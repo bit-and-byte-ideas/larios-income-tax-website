@@ -15,6 +15,22 @@ describe('Footer', () => {
     expect(container.textContent).toContain(mexico.address.city);
   });
 
+  it('dials the Tijuana landline with Mexico\'s country code', () => {
+    renderWithProviders(<Footer />);
+    expect(screen.getByRole('link', { name: '(664) 623-1817' })).toHaveAttribute(
+      'href',
+      'tel:+526646231817',
+    );
+  });
+
+  it('links the WhatsApp number to a chat', () => {
+    renderWithProviders(<Footer />);
+    expect(screen.getByRole('link', { name: '(619) 949-8007' })).toHaveAttribute(
+      'href',
+      'https://wa.me/16199498007',
+    );
+  });
+
   it('shows the copyright with the current year', () => {
     const { container } = renderWithProviders(<Footer />);
     expect(container.querySelector('.footer-bottom')?.textContent).toContain(getCopyright());

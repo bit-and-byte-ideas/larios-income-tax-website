@@ -119,7 +119,7 @@ export function ContactPage() {
             <p className="contact-subheading">{t('contactPage.subheading')}</p>
 
             <div className="call-to-action">
-              <a href={`tel:${location.phoneRaw}`} className="call-button">
+              <a href={location.phoneLink} className="call-button">
                 <PhoneIcon className="call-icon" size={20} />
                 {t('contactPage.callButton')}
               </a>
@@ -134,7 +134,7 @@ export function ContactPage() {
                   <a href={`mailto:${location.email}`}>{location.email}</a>
                 </p>
                 <p className="info-item">
-                  <a href={`tel:${location.phone.replace(/[^0-9+]/g, '')}`}>{location.phone}</a>
+                  <a href={location.phoneLink}>{location.phone}</a>
                 </p>
               </div>
             </div>

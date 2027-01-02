@@ -37,7 +37,7 @@ describe('ServiceDetailPage', () => {
       const chips = [...container.querySelectorAll('.service-chip')].map(el =>
         el.textContent?.trim(),
       );
-      expect(chips).toEqual(['50 min', 'Free Consultation']);
+      expect(chips).toEqual(['45 min', 'Free Consultation']);
     });
 
     it('should have Call Us For an Appointment link', () => {
@@ -91,6 +91,14 @@ describe('ServiceDetailPage', () => {
       );
     });
 
+    it('asks search engines not to index it', () => {
+      renderService('invalid-service');
+      expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+        'content',
+        'noindex',
+      );
+    });
+
     it('should not render service details', () => {
       const { container } = renderService('invalid-service');
       expect(container.querySelector('.service-title')).not.toBeInTheDocument();
@@ -107,11 +115,11 @@ describe('ServiceDetailPage', () => {
   });
 
   describe.each([
-    ['immigration-services', 'Immigration Services', '50 min'],
-    ['translations', 'Translations', '1 hr 50 min'],
-    ['e-file-rapid-refund', 'E-File & Refund Advance Loans', '30 min'],
-    ['dual-citizenship', 'Dual Citizenship', '1 hr'],
-    ['itins', 'ITINs', '40 min'],
+    ['immigration-services', 'Immigration Services', '45 min'],
+    ['translations', 'Translations', '45 min'],
+    ['e-file-rapid-refund', 'E-File & Refund Advance Loans', '45 min'],
+    ['dual-citizenship', 'Dual Citizenship', '45 min'],
+    ['itins', 'ITINs', '45 min'],
   ])('%s', (id, title, duration) => {
     it(`should load ${title} data`, () => {
       renderService(id);
@@ -134,7 +142,7 @@ describe('ServiceDetailPage', () => {
       'Acerca de Este Servicio',
     );
     expect([...container.querySelectorAll('.service-chip')].map(c => c.textContent)).toEqual([
-      '1 hr 50 min',
+      '45 min',
       'Consulta Gratuita',
     ]);
   });

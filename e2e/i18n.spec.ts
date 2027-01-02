@@ -33,7 +33,7 @@ test.describe('Spanish site', () => {
     await page.locator('.service-card').nth(2).click();
     await expect(page).toHaveURL(/\/es\/services\/translations$/);
     await expect(page.locator('h1')).toHaveText('Traducciones');
-    await expect(page.locator('.service-chip')).toHaveText(['1 hr 50 min', 'Consulta Gratuita']);
+    await expect(page.locator('.service-chip')).toHaveText(['45 min', 'Consulta Gratuita']);
     await page.locator('nav.main-nav a', { hasText: 'Contacto' }).click();
     await expect(page).toHaveURL(/\/es\/contact$/);
   });
@@ -69,7 +69,7 @@ test.describe('Spanish site', () => {
     await page.goto('/contact');
     await expect(page.locator('.contact-heading')).toHaveText('CONTACT US');
     await expect(page.locator('.contact-info-card')).toContainText('San Diego');
-    await expect(page.locator('.call-button')).toHaveAttribute('href', 'tel:6199723350');
+    await expect(page.locator('.call-button')).toHaveAttribute('href', 'tel:+16199723350');
   });
 
   test('contact page shows the Mexico office in Spanish', async ({ page }) => {
@@ -77,6 +77,6 @@ test.describe('Spanish site', () => {
     await expect(page.locator('.contact-heading')).toHaveText('CONTÁCTENOS');
     await expect(page.locator('.contact-info-card')).toContainText('Tijuana');
     await expect(page.locator('.call-button')).toHaveText(/Llámenos para una Cita/);
-    await expect(page.locator('.call-button')).toHaveAttribute('href', 'tel:6199498007');
+    await expect(page.locator('.call-button')).toHaveAttribute('href', 'tel:+16199498007');
   });
 });
