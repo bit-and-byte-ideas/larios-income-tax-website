@@ -1,0 +1,9 @@
+/* The text color comes from the section, so the notice keeps its contrast on any background. */
+.ai-image-notice {
+  margin: 0;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+}

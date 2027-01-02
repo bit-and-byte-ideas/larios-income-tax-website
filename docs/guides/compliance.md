@@ -27,6 +27,9 @@ Before you add a form, cookie, analytics tool, booking tool or embed:
 
 Do not ask visitors to send Social Security numbers, passport numbers or identity documents by email or WhatsApp.
 
+The policy says the site does not sell personal information or share it for advertising, has no chatbot and makes no
+automated decisions. Change those statements in the same change that makes one of them untrue.
+
 ## Terms and Conditions
 
 The terms are at `/terms` and `/es/terms`, and the footer links to them on every page. Their text is in
@@ -55,6 +58,62 @@ California regulates immigration consultants who are not attorneys. Services mar
 - Do not say or suggest that the IRS approves or endorses the business.
 - Capitalize "Direct Deposit".
 
+## AI-Generated Images
+
+The service images are made with artificial intelligence and show people who do not exist. Since January 1, 2027,
+California requires a clear disclosure in an advertisement that prominently features a "synthetic performer": a
+human-like figure made with AI that does not depict a real person (SB 1050). The sources we read describe video and
+audio advertisements and do not settle whether a still image on a website counts. The site discloses anyway, because
+several images show a person in a shirt with the company logo, and a visitor could take that person for staff.
+
+- `AiImageNotice` (`src/shared/components/ai-image-notice/`) shows the `legal.aiImageDisclosure` message. Keep it
+  next to the service images on the home page, the services page and every service detail page.
+- Keep the statement "No real person is depicted", in the same language as the page. The law asks for wording
+  close to "no human performer is depicted".
+- The notice covers the service images only. Do not extend it to a photo of real people, such as staff.
+- When you add an AI-made image of a person to another page, show the notice there too.
+- Do not use AI to make an image or voice of a real person without that person's written consent.
+- The terms and conditions repeat the statement in the "Our content" section.
+
+## AI Tools and Automated Decisions
+
+The site has no chatbot, no AI assistant and no automated decision about a visitor, and the privacy policy says so.
+Before you add one:
+
+1. Tell the visitor, before the conversation starts, that they are talking to an AI and not a person.
+2. Do not let it give tax, legal or immigration advice, or an opinion about eligibility.
+3. Update the privacy policy: what the tool collects, who provides it and how long it is kept.
+4. Ask a lawyer which California rules apply. See the table below.
+
+## California Laws Reviewed
+
+Last review: January 2, 2027. The review assumes that Larios Income Tax and Immigration is not a "business" under the
+California Consumer Privacy Act (CCPA): gross revenue in 2026 of $28,488,750 or less, personal information of fewer
+than 100,000 California residents or households, and no income from selling or sharing personal information. The
+owner must confirm this. If it stops being true, the CCPA rows below apply and the privacy policy needs CCPA notices.
+
+| Law                                                    | In force     | Applies to                                    | This site                                   |
+| ------------------------------------------------------ | ------------ | --------------------------------------------- | ------------------------------------------- |
+| CalOPPA (Bus. & Prof. Code 22575)                      | Already      | Any site that collects personal information   | Applies. The privacy policy covers it       |
+| Immigration consultants (Bus. & Prof. Code 22440)      | Already      | Non-attorney immigration consultants          | Applies. See Immigration Services above     |
+| SB 1050, synthetic performers in advertising           | Jan 1, 2027  | Anyone who publishes such an advertisement    | Treated as applying. See the section above  |
+| CCPA revenue threshold, now $28,488,750                | Jan 1, 2027  | Sets who is a CCPA business                   | Assumed below it                            |
+| SB 923, wider deletion right and online request form   | Jan 1, 2027  | CCPA businesses                               | Not a CCPA business                         |
+| CCPA rules on automated decision-making technology     | Jan 1, 2027  | CCPA businesses that use it for big decisions | Not a CCPA business, and no such tool       |
+| CCPA risk assessments and cybersecurity audits         | 2026 to 2030 | CCPA businesses above set risk or size levels | Not a CCPA business                         |
+| AB 566, opt-out signal setting in browsers             | Jan 1, 2027  | Browser makers                                | No duty. The policy already covers signals  |
+| AB 2561, apps must not undo a user's privacy settings  | Jan 1, 2027  | Operating systems and apps with such settings | The site has no privacy settings            |
+| SB 690, website tracking suits under the wiretap law   | Jan 1, 2027  | Limits who can sue over website tracking      | No duty. The site has no trackers           |
+| AB 883 and the Delete Act                              | Jan 1, 2027  | Data brokers                                  | Not a data broker                           |
+| SB 243, companion chatbots                             | Jan 1, 2026  | Operators of companion chatbots               | No chatbot                                  |
+| Bot disclosure law (Bus. & Prof. Code 17941)           | Already      | Bots that sell to or influence people online  | No bot                                      |
+| SB 942 and AB 853, AI Transparency Act                 | Aug 2, 2026  | Makers of generative AI tools, big platforms  | The site uses such images, it makes no tool |
+| AB 2013, training data transparency                    | Jan 1, 2026  | Developers of generative AI systems           | Not a developer                             |
+
+The review used law firm and news summaries, because the official pages were not reachable when it was done. Check the
+text of each law, or ask a lawyer, before you rely on a row. Review the table again each January, and before the site
+adds a form, an account, a chatbot, advertising trackers or a new kind of image.
+
 ## Accessibility
 
 The target is WCAG 2.2 level AA. Keep text contrast at 4.5:1 or higher. A control's accessible name must include its
@@ -69,6 +128,8 @@ visible text and be in the page's language.
 | `src/shared/components/footer/Footer.test.tsx`  | A missing footer disclosure, privacy link or terms link           |
 | `src/features/terms/pages/TermsPage.test.tsx`   | Missing disclosures or banned claims in the terms                 |
 | `e2e/privacy.spec.ts`                           | Cookies, storage or an unexpected third party                     |
+| `src/features/**/pages/*.test.tsx`              | A missing AI image notice on the home and services pages          |
+| `src/features/privacy/pages/*.test.tsx`         | A missing "no sale, no chatbot" statement in the policy           |
 
 The checks catch known wording only. Read new text against this guide.
 
@@ -79,6 +140,10 @@ The checks catch known wording only. Read new text against this guide.
   [section 22442.3](https://california.public.law/codes/business_and_professions_code_section_22442.3) ("notario")
 - California Business and Professions Code, online privacy policies:
   [section 22575](https://california.public.law/codes/business_and_professions_code_section_22575)
+- California SB 1050 (2026), synthetic performers in advertising, and the California Consumer Privacy Act, Civil Code
+  section 1798.100 and following: search for the bill or section at
+  [California Legislative Information](https://leginfo.legislature.ca.gov/)
+- [California Privacy Protection Agency](https://privacy.ca.gov/): CCPA thresholds, regulations and yearly changes
 - [IRS Publication 1345](https://www.irs.gov/pub/irs-pdf/p1345.pdf): advertising standards for e-file providers
 - [Ley Federal de Protección de Datos Personales en Posesión de los Particulares](https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf):
   Mexico's privacy law

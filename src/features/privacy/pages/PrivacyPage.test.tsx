@@ -19,8 +19,8 @@ afterEach(resetHead);
 
 describe('PrivacyPage', () => {
   it.each([
-    ['en-US', 'Privacy Policy', 'January 1, 2027'],
-    ['es-MX', 'Aviso de Privacidad', '1 de enero de 2027'],
+    ['en-US', 'Privacy Policy', 'January 2, 2027'],
+    ['es-MX', 'Aviso de Privacidad', '2 de enero de 2027'],
   ] as const)('shows the title and effective date in %s', (locale, title, date) => {
     renderPage(locale);
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
@@ -44,6 +44,15 @@ describe('PrivacyPage', () => {
     expect(container).toHaveTextContent('over time and across websites');
     expect(container.querySelector('#sharing')).toBeInTheDocument();
     expect(container.querySelector('#changes')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['en-US', 'do not share it with other companies for their advertising', 'has no chatbot'],
+    ['es-MX', 'ni los compartimos con otras empresas para su publicidad', 'no tiene un chatbot'],
+  ] as const)('says there is no sale, ad sharing, chatbot or automated decision (%s)', (locale, sharing, chatbot) => {
+    const { container } = renderPage(locale);
+    expect(container.querySelector('#sharing')).toHaveTextContent(sharing);
+    expect(container.querySelector('#use')).toHaveTextContent(chatbot);
   });
 
   it('covers what Mexico requires: ARCO rights, revocation, transfers and the authority', () => {

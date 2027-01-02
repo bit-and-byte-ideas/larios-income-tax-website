@@ -22,6 +22,15 @@ describe('ServicesPage', () => {
     expect(container.querySelectorAll('.service-card')).toHaveLength(9);
   });
 
+  // AI image disclosure: see docs/guides/compliance.md.
+  it.each([
+    ['en-US', '/services', 'No real person is depicted'],
+    ['es-MX', '/es/services', 'No muestran a ninguna persona real'],
+  ] as const)('says the service images are AI-made (%s)', (locale, path, text) => {
+    const { container } = renderWithProviders(<ServicesPage />, { path, locale });
+    expect(container.querySelector('.ai-image-notice')).toHaveTextContent(text);
+  });
+
   it('should display correct service titles', () => {
     const { container } = renderWithProviders(<ServicesPage />);
     const titles = [...container.querySelectorAll('.service-content h2')].map(el =>

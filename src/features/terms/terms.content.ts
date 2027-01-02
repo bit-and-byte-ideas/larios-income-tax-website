@@ -10,7 +10,7 @@ import type { LegalContent } from '../../shared/models/legal-document.model';
  */
 
 /** ISO date the current terms took effect. */
-export const TERMS_EFFECTIVE_DATE = '2027-01-01';
+export const TERMS_EFFECTIVE_DATE = '2027-01-02';
 
 export const TERMS: Record<Locale, LegalContent> = {
   'en-US': {
@@ -88,6 +88,7 @@ export const TERMS: Record<Locale, LegalContent> = {
         heading: 'Our content',
         paragraphs: [
           'The text, images, logo and design of this website belong to us or to the people who let us use them. You can view, share links to, and print pages for your own personal use. Ask us for permission before you copy or use them for any other purpose.',
+          'The images of our services were created with artificial intelligence. They illustrate the services. They do not show real people, our staff, our clients or official documents.',
         ],
       },
       {
@@ -206,6 +207,7 @@ export const TERMS: Record<Locale, LegalContent> = {
         heading: 'Nuestro contenido',
         paragraphs: [
           'Los textos, las imágenes, el logotipo y el diseño de este sitio web nos pertenecen a nosotros o a quienes nos permiten usarlos. Puede ver las páginas, compartir sus enlaces e imprimirlas para su uso personal. Pídanos permiso antes de copiarlos o usarlos para cualquier otro fin.',
+          'Las imágenes de nuestros servicios se crearon con inteligencia artificial. Ilustran los servicios. No muestran a personas reales, a nuestro personal, a nuestros clientes ni documentos oficiales.',
         ],
       },
       {

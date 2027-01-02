@@ -88,6 +88,8 @@ export const en = {
   'legal.effectiveDate': 'Effective date:',
   'legal.immigrationDisclosure':
     'We are not attorneys. We offer non-legal help with immigration matters, such as completing forms with the answers you give us, translating, and gathering documents. We do not give legal advice. We are a private business and are not affiliated with USCIS or any other government agency.',
+  'legal.aiImageDisclosure':
+    'The images of our services were created with artificial intelligence. No real person is depicted. They do not show our staff, our clients or official documents.',
 
   // Not found page
   'notFound.message': 'Page not found',

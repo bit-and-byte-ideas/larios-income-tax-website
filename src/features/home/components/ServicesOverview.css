@@ -92,6 +92,13 @@
   margin: 0;
 }
 
+.services .ai-image-notice {
+  max-width: 1000px;
+  margin: var(--spacing-sm) auto 0;
+  color: var(--color-primary-text);
+  text-align: center;
+}
+
 .services .services-description {
   max-width: 600px;
   margin: var(--spacing-lg) auto;
