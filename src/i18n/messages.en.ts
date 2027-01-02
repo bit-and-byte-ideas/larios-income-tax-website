@@ -102,12 +102,7 @@ export const en = {
 
   // Services catalog (see shared/constants/services.constants.ts)
   'services.freeConsultation': 'Free Consultation',
-  'services.duration.30min': '30 min',
-  'services.duration.40min': '40 min',
   'services.duration.45min': '45 min',
-  'services.duration.50min': '50 min',
-  'services.duration.1hr': '1 hr',
-  'services.duration.1hr50min': '1 hr 50 min',
 
   'services.tax-preparation.title': 'Tax Preparation',
   'services.tax-preparation.imageAlt': 'A tax preparer reviews a return with a client.',

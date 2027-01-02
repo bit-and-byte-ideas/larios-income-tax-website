@@ -33,7 +33,7 @@ test.describe('Spanish site', () => {
     await page.locator('.service-card').nth(2).click();
     await expect(page).toHaveURL(/\/es\/services\/translations$/);
     await expect(page.locator('h1')).toHaveText('Traducciones');
-    await expect(page.locator('.service-chip')).toHaveText(['1 hr 50 min', 'Consulta Gratuita']);
+    await expect(page.locator('.service-chip')).toHaveText(['45 min', 'Consulta Gratuita']);
     await page.locator('nav.main-nav a', { hasText: 'Contacto' }).click();
     await expect(page).toHaveURL(/\/es\/contact$/);
   });

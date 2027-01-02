@@ -79,12 +79,7 @@ export const es: Record<MessageKey, string> = {
   'footer.whatsapp': 'WhatsApp:',
   'footer.legalLabel': 'Legal',
   'services.freeConsultation': 'Consulta Gratuita',
-  'services.duration.30min': '30 min',
-  'services.duration.40min': '40 min',
   'services.duration.45min': '45 min',
-  'services.duration.50min': '50 min',
-  'services.duration.1hr': '1 hr',
-  'services.duration.1hr50min': '1 hr 50 min',
   'services.tax-preparation.title': 'Preparación de Impuestos',
   'services.tax-preparation.imageAlt':
     'Un preparador de impuestos revisa una declaración con una clienta.',
