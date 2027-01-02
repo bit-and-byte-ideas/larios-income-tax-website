@@ -1,4 +1,6 @@
 import { Link } from 'react-router';
+import { useNoIndex } from '../../../core/seo/useNoIndex';
+import { BUSINESS_INFO } from '../../../shared/constants/business-info.constants';
 import { useLocalizedPath, useTranslate } from '../../../i18n/useLocale';
 import './NotFoundPage.css';
 
@@ -6,6 +8,8 @@ import './NotFoundPage.css';
 export function NotFoundPage() {
   const t = useTranslate();
   const localize = useLocalizedPath();
+
+  useNoIndex(`${t('notFound.message')} | ${BUSINESS_INFO.name}`);
 
   return (
     <div className="not-found-page">

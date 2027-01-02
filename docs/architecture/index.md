@@ -37,7 +37,9 @@ route definitions.
   party is Google Maps, which loads only when the visitor asks for it. Roboto is self-hosted. See [Azure Configuration](../reference/azure-config.md).
 - **No CSS framework.** Each component has a plain CSS file. Shared values are CSS custom properties. See
   [Styling and Themes](../features/themes.md).
-- **Unknown URLs** fall through to `NotFoundPage` inside the normal layout.
+- **Unknown URLs** fall through to `NotFoundPage` inside the normal layout. It calls `useNoIndex()`, which sets
+  `<meta name="robots" content="noindex">`, because the hosting serves these URLs with status 200. An unknown
+  service id does the same.
 
 ## Next Steps
 

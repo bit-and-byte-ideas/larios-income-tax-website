@@ -159,7 +159,7 @@ export const en = {
   'services.global-entry-sentri.brief':
     'Application assistance for trusted traveler programs to expedite border crossings.',
   'services.global-entry-sentri.description':
-    'Streamline your travel experience with Global Entry and SENTRI trusted traveler programs. We assist with the complete application process for these U.S. Customs and Border Protection programs that expedite clearance for pre-approved, low-risk travelers. Global Entry provides expedited processing through U.S. customs, while SENTRI offers dedicated lanes at the U.S.-Mexico border. Our service includes application completion, document preparation, background check support, and interview scheduling assistance. We help you understand program benefits, eligibility requirements, and the renewal process. Save hours at the border and airport with these valuable programs.',
+    'We help you apply for the Global Entry and SENTRI trusted traveler programs. We assist with the application process for these U.S. Customs and Border Protection programs that expedite clearance for pre-approved, low-risk travelers. Global Entry provides expedited processing through U.S. customs, while SENTRI offers dedicated lanes at the U.S.-Mexico border. We complete the application with the answers you give us, help you gather your documents and schedule your interview, and help with renewals. We share the information CBP publishes about each program and its requirements. CBP decides every application, and we cannot promise a result or a processing time.',
 
   'services.itins.title': 'ITINs',
   'services.itins.imageAlt':

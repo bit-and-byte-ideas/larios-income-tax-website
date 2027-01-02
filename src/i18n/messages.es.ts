@@ -17,7 +17,7 @@ export const es: Record<MessageKey, string> = {
   'hero.learnMore': 'Más Información',
   'servicesOverview.heading': 'Nuestros Servicios',
   'servicesOverview.description':
-    'Queremos que tengas éxito. Contáctanos hoy para ver cómo puedes beneficiarte de nuestra variedad de servicios.',
+    'Queremos que usted tenga éxito. Contáctenos hoy para ver cómo puede beneficiarse de nuestra variedad de servicios.',
   'servicesOverview.moreServices': 'Más Servicios',
   'contactSection.heading': 'CONTÁCTENOS',
   'contactSection.intro1':
@@ -33,7 +33,7 @@ export const es: Record<MessageKey, string> = {
     'Obtenga consejos fiscales y actualizaciones en nuestra página de Facebook',
   'contactSection.instagramName': 'Instagram',
   'contactSection.instagramDescription':
-    'Síguenos para recordatorios de temporada fiscal y consejos',
+    'Síganos para recibir recordatorios de la temporada fiscal y consejos',
   'servicesPage.heading': 'Nuestros Servicios',
   'serviceDetail.aboutHeading': 'Acerca de Este Servicio',
   'serviceDetail.callButton': 'Llámenos Para una Cita',
@@ -133,7 +133,7 @@ export const es: Record<MessageKey, string> = {
   'services.global-entry-sentri.brief':
     'Asistencia con solicitudes para programas de viajeros confiables que agilizan cruces fronterizos.',
   'services.global-entry-sentri.description':
-    'Agilice su experiencia de viaje con los programas de viajeros confiables Global Entry y SENTRI. Asistimos con el proceso completo de solicitud para estos programas de la Oficina de Aduanas y Protección Fronteriza de los EE. UU. que agilizan el despacho para viajeros pre-aprobados de bajo riesgo. Global Entry proporciona procesamiento expedito a través de aduanas estadounidenses, mientras que SENTRI ofrece carriles dedicados en la frontera EE. UU.-México. Nuestro servicio incluye completar solicitudes, preparación de documentos, apoyo con verificación de antecedentes y asistencia para programar entrevistas. Le ayudamos a comprender los beneficios del programa, requisitos de elegibilidad y el proceso de renovación. Ahorre horas en la frontera y el aeropuerto con estos valiosos programas.',
+    'Le ayudamos con las solicitudes de los programas de viajeros confiables Global Entry y SENTRI. Asistimos con el proceso de solicitud para estos programas de la Oficina de Aduanas y Protección Fronteriza de los EE. UU. que agilizan el despacho para viajeros pre-aprobados de bajo riesgo. Global Entry proporciona procesamiento expedito a través de aduanas estadounidenses, mientras que SENTRI ofrece carriles dedicados en la frontera EE. UU.-México. Completamos la solicitud con las respuestas que usted nos da, le ayudamos a reunir sus documentos y a programar su entrevista, y le ayudamos con las renovaciones. Le compartimos la información que CBP publica sobre cada programa y sus requisitos. CBP decide cada solicitud y no podemos prometer un resultado ni un tiempo de trámite.',
   'services.itins.title': 'ITINs',
   'services.itins.imageAlt':
     'Una pluma señala el formulario W-7 para solicitar un número de identificación personal del contribuyente.',

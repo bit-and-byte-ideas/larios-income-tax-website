@@ -21,12 +21,19 @@ export interface ContactInfo {
   emailLink: string;
 }
 
+/** A phone number as shown, with the link that dials it (`tel:`) or opens a chat (`https://wa.me/`). */
+export interface PhoneLink {
+  formatted: string;
+  link: string;
+}
+
 export interface LocationInfo {
   name: string;
   address: Address;
   contact: ContactInfo;
   mapEmbed: string;
-  additionalPhones?: string[];
+  additionalPhones?: PhoneLink[];
+  whatsapp?: PhoneLink;
 }
 
 export interface BusinessInfo {
@@ -73,7 +80,6 @@ export const BUSINESS_INFO: BusinessInfo = {
       },
       mapEmbed:
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3356.5897544985876!2d-117.10524328481468!3d32.75788398098057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d9535fabc2d28f%3A0x78363cb93e9be632!2s3317%20El%20Cajon%20Blvd%2C%20San%20Diego%2C%20CA%2092104!5e0!3m2!1sen!2sus!4v1625157600000!5m2!1sen!2sus',
-      additionalPhones: ['(619) 949-8007'], // WhatsApp
     },
     mexico: {
       name: 'Mexico Office',
@@ -95,7 +101,10 @@ export const BUSINESS_INFO: BusinessInfo = {
       },
       mapEmbed:
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3365.0924847384447!2d-116.97138468481978!3d32.520836580643805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80d948b8e8f0f9c9%3A0x5c5f5c5f5c5f5c5f!2sAv.%20Las%20Plazas%2017101%2C%20Rinconada%20de%20Otay%2C%2022106%20Tijuana%2C%20B.C.%2C%20Mexico!5e0!3m2!1sen!2sus!4v1625157700000!5m2!1sen!2sus',
-      additionalPhones: ['(664) 623-1817'],
+      // A Tijuana landline: Mexico's country code, not the +1 of the office's U.S. number.
+      additionalPhones: [{ formatted: '(664) 623-1817', link: 'tel:+526646231817' }],
+      // The Tijuana office's WhatsApp is its U.S. number.
+      whatsapp: { formatted: '(619) 949-8007', link: 'https://wa.me/16199498007' },
     },
   },
 

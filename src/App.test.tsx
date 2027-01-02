@@ -72,6 +72,18 @@ describe('App', () => {
     expect(screen.getByTitle(/Tijuana/)).toBeInTheDocument();
   });
 
+  it('keeps not-found pages out of search results, and lets real pages back in', async () => {
+    const user = userEvent.setup();
+    const robots = () => document.head.querySelector('meta[name="robots"]')?.getAttribute('content');
+
+    renderApp('/no-such-page');
+    expect(robots()).toBe('noindex');
+    expect(document.title).toContain('Page not found');
+
+    await user.click(screen.getByRole('link', { name: 'Back to the home page' }));
+    expect(robots()).toBe('index, follow');
+  });
+
   it('shows a not-found page for unknown URLs in each locale', () => {
     const { unmount } = renderApp('/no-such-page');
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();

@@ -51,7 +51,7 @@ export function Footer() {
   const localize = useLocalizedPath();
   const usLocation = BUSINESS_INFO.locations.us;
   const mexicoLocation = BUSINESS_INFO.locations.mexico;
-  const whatsappPhone = usLocation.additionalPhones?.[0];
+  const whatsapp = mexicoLocation.whatsapp;
 
   return (
     <footer className="site-footer">
@@ -99,18 +99,21 @@ export function Footer() {
                 <PhoneIcon className="footer-icon" />
                 <span className="footer-phone-list">
                   {(mexicoLocation.additionalPhones ?? []).slice(0, 2).map(phone => (
-                    <a key={phone} href={`tel:+1${phone.replace(/[^0-9]/g, '')}`}>
-                      {phone}
+                    <a key={phone.link} href={phone.link}>
+                      {phone.formatted}
                     </a>
                   ))}
                 </span>
               </div>
 
-              {whatsappPhone && (
+              {whatsapp && (
                 <div className="footer-contact-item">
                   <WhatsAppIcon />
                   <span>
-                    <span>{t('footer.whatsapp')}</span> {whatsappPhone}
+                    <span>{t('footer.whatsapp')}</span>{' '}
+                    <a href={whatsapp.link} target="_blank" rel="noopener noreferrer">
+                      {whatsapp.formatted}
+                    </a>
                   </span>
                 </div>
               )}

@@ -48,7 +48,7 @@ export const PRIVACY_POLICY: Record<Locale, LegalContent> = {
           'Because we do not track you over time or across other websites, this website works the same way whether or not your browser sends a “Do Not Track” or Global Privacy Control signal.',
           'The contact page can show a Google map. It loads only if you select “Show map”. Google then receives your IP address, may use cookies, and may collect information about your online activity over time and across websites, under Google’s own privacy policy (policies.google.com/privacy).',
           'The appointments page can show the Microsoft Bookings calendar of our San Diego office (/appointments, in English) or our Tijuana office (/es/appointments, in Spanish). It loads only if you select “Show booking calendar” or open the “Schedule online” link. Microsoft then receives your IP address and may use cookies, under Microsoft’s privacy statement (privacy.microsoft.com/privacystatement). If you book an appointment, the name, email address, phone number and notes you enter reach us through Microsoft Bookings.',
-          'We link to Facebook, Instagram and Google Maps. When you open those links, the privacy policies of those companies apply.',
+          'We link to Facebook, Instagram, WhatsApp and Google Maps. When you open those links, the privacy policies of those companies apply.',
         ],
       },
       {
@@ -154,7 +154,7 @@ export const PRIVACY_POLICY: Record<Locale, LegalContent> = {
           'Como no le rastreamos a lo largo del tiempo ni en otros sitios web, este sitio funciona igual si su navegador envía o no una señal de “No rastrear” (Do Not Track) o de Control Global de Privacidad.',
           'La página de contacto puede mostrar un mapa de Google. Se carga solo si usted selecciona “Mostrar mapa”. En ese caso, Google recibe su dirección IP, puede usar cookies y puede recopilar información sobre su actividad en línea a lo largo del tiempo y en distintos sitios web, conforme a la política de privacidad de Google (policies.google.com/privacy).',
           'La página de citas puede mostrar el calendario de Microsoft Bookings de nuestra oficina de Tijuana (/es/appointments, en español) o de San Diego (/appointments, en inglés). Se carga solo si usted selecciona “Mostrar calendario de citas” o abre el enlace “Agendar en línea”. En ese caso, Microsoft recibe su dirección IP y puede usar cookies, conforme a la declaración de privacidad de Microsoft (privacy.microsoft.com/privacystatement). Si agenda una cita, el nombre, el correo electrónico, el teléfono y las notas que escriba nos llegan a través de Microsoft Bookings.',
-          'Tenemos enlaces a Facebook, Instagram y Google Maps. Cuando abre esos enlaces, se aplican las políticas de privacidad de esas empresas.',
+          'Tenemos enlaces a Facebook, Instagram, WhatsApp y Google Maps. Cuando abre esos enlaces, se aplican las políticas de privacidad de esas empresas.',
         ],
       },
       {

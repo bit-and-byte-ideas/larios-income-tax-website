@@ -7,7 +7,6 @@ import { renderWithProviders } from '../../../test/render';
 import { getLocationData, getSafeMapSrc } from '../location-data';
 import { ContactPage } from './ContactPage';
 
-const digits = (phone: string) => phone.replace(/[^0-9+]/g, '');
 
 describe('ContactPage', () => {
   describe('United States location', () => {
@@ -58,7 +57,7 @@ describe('ContactPage', () => {
     it('should have call button with correct phone link', () => {
       const { container } = renderPage();
       const callButton = container.querySelector('.call-button') as HTMLAnchorElement;
-      expect(callButton.href).toContain('tel:' + digits(BUSINESS_INFO.locations.us.contact.phone));
+      expect(callButton.href).toBe(BUSINESS_INFO.locations.us.contact.phoneLink);
     });
 
     it('should display contact information', () => {
@@ -99,7 +98,7 @@ describe('ContactPage', () => {
       const { container } = renderPage();
       expect(container.querySelector(`.info-item a[href="mailto:${us.email}"]`)).toBeTruthy();
       expect(
-        container.querySelector(`.info-item a[href="tel:${digits(us.phoneFormatted)}"]`),
+        container.querySelector(`.info-item a[href="${us.phoneLink}"]`),
       ).toHaveTextContent(us.phoneFormatted);
     });
   });
@@ -151,9 +150,7 @@ describe('ContactPage', () => {
     it('should have call button with correct phone link for Mexico', () => {
       const { container } = renderPage();
       const callButton = container.querySelector('.call-button') as HTMLAnchorElement;
-      expect(callButton.href).toContain(
-        'tel:' + digits(BUSINESS_INFO.locations.mexico.contact.phone),
-      );
+      expect(callButton.href).toBe(BUSINESS_INFO.locations.mexico.contact.phoneLink);
     });
   });
 

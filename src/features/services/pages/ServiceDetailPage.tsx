@@ -5,6 +5,7 @@ import {
   getLocalizedUrl,
   getOgLocale,
 } from '../../../core/seo/localized-urls';
+import { useNoIndex } from '../../../core/seo/useNoIndex';
 import { usePageSeo, type PageSeo } from '../../../core/seo/usePageSeo';
 import type { Locale } from '../../../i18n/locales';
 import { translate } from '../../../i18n/translate';
@@ -307,6 +308,9 @@ export function ServiceDetailPage() {
   usePageSeo(
     useMemo(() => (service ? getServiceSeo(service, locale) : null), [service, locale]),
   );
+
+  // An unknown service id is a "not found" page: keep it out of search results.
+  useNoIndex(`${t('serviceDetail.notFound')} | ${BUSINESS_INFO.name}`, !service);
 
   if (!service) {
     return (

@@ -6,7 +6,8 @@ export interface LocationData {
   address: string;
   email: string;
   phone: string;
-  phoneRaw: string;
+  /** `tel:` link with the country code, so it also dials from the other side of the border. */
+  phoneLink: string;
   mapSrc: string;
 }
 
@@ -39,7 +40,7 @@ export function getLocationData(locale: Locale): LocationData {
     address: location.address.formatted,
     email: location.contact.email,
     phone: location.contact.phoneFormatted,
-    phoneRaw: location.contact.phone,
+    phoneLink: location.contact.phoneLink,
     mapSrc: location.mapEmbed,
   };
 }

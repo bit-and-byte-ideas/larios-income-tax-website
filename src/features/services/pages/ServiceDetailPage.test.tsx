@@ -91,6 +91,14 @@ describe('ServiceDetailPage', () => {
       );
     });
 
+    it('asks search engines not to index it', () => {
+      renderService('invalid-service');
+      expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute(
+        'content',
+        'noindex',
+      );
+    });
+
     it('should not render service details', () => {
       const { container } = renderService('invalid-service');
       expect(container.querySelector('.service-title')).not.toBeInTheDocument();
